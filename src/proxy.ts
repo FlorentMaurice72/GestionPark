@@ -6,7 +6,10 @@ import { authConfig } from "@/lib/auth.config";
 const { auth } = NextAuth(authConfig);
 
 // Routes accessibles sans abonnement actif (auth requise mais pas d'abo).
-const ROUTES_LIBRES = ["/abonnement", "/login", "/signup", "/admin"];
+// "/" est inclus : la page d'accueil gère elle-même l'affichage (landing ou
+// dashboard) et doit rester accessible après Stripe (?abonnement=actif) et
+// depuis le bouton "Retour à l'accueil" de la page /abonnement.
+const ROUTES_LIBRES = ["/", "/abonnement", "/login", "/signup", "/admin"];
 // Routes publiques (pas d'auth du tout).
 const ROUTES_PUBLIQUES = ["/login", "/signup", "/api/auth", "/api/stripe/webhook", "/videos", "/mentions-legales", "/confidentialite", "/cgu", "/abonnement", "/tarifs", "/blog", "/parrainage", "/guide", "/demo", "/lp"];
 
