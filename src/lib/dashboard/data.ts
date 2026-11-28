@@ -20,7 +20,7 @@ export interface DernierImport {
 export type PrioriteNotification = "haute" | "moyenne";
 
 export interface Notification {
-  type: "impayes" | "relances" | "non_identifiees";
+  type: "impayes" | "non_identifiees";
   priorite: PrioriteNotification;
   message: string;
   lien: string;
@@ -118,12 +118,6 @@ export async function getDashboardPageData(userId: number): Promise<DashboardPag
       type: "impayes",
       priorite: "haute",
       message: `${loyersDuMois.indicateurs.nombreImpayes} impayé${loyersDuMois.indicateurs.nombreImpayes > 1 ? "s" : ""} détecté${loyersDuMois.indicateurs.nombreImpayes > 1 ? "s" : ""}`,
-      lien: "/loyers?statut=impaye",
-    });
-    notifications.push({
-      type: "relances",
-      priorite: "haute",
-      message: `${loyersDuMois.indicateurs.nombreImpayes} locataire${loyersDuMois.indicateurs.nombreImpayes > 1 ? "s" : ""} n'ayant pas payé ce mois — relance à effectuer`,
       lien: "/loyers?statut=impaye",
     });
   }

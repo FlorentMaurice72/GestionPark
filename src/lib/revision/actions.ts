@@ -55,12 +55,47 @@ export async function appliquerRevision(locationId: number): Promise<RevisionSta
 export async function appliquerToutesRevisions(locationIds: number[]): Promise<RevisionState> {
   const session = await auth();
   if (!session?.user?.id) return { success: false, error: "Non authentifié." };
+  const userId = parseInt(session.user.id);
 
-  let applied = 0;
+  // Collecter tous les calculs avant d'écrire en base
+  const updates: Array<{ id: number; loyerActuel: number; dateRevisionIRL: Date }> = [];
+
   for (const id of locationIds) {
-    const r = await appliquerRevision(id);
-    if (r.success) applied++;
+    const location = await prisma.location.findFirst({
+      where: { id, statut: "actif", box: { bien: { utilisateurId: userId } } },
+      select: { id: true, loyerActuel: true, indiceRevision: true, dateRevisionIRL: true },
+    });
+    if (!location?.dateRevisionIRL) continue;
+    if (!["IRL", "ICC"].includes(location.indiceRevision ?? "")) continue;
+
+    const calcul = calculerRevision(
+      Number(location.loyerActuel),
+      location.indiceRevision as IndiceType,
+      new Date(location.dateRevisionIRL),
+    );
+    if (!calcul) continue;
+
+    const nouvelleDate = new Date(location.dateRevisionIRL);
+    nouvelleDate.setFullYear(nouvelleDate.getFullYear() + 1);
+    updates.push({ id, loyerActuel: calcul.loyerRevise, dateRevisionIRL: nouvelleDate });
   }
 
-  return { success: true, applied };
+  if (updates.length === 0) return { success: true, applied: 0 };
+
+  // Appliquer toutes les mises à jour atomiquement
+  await prisma.$transaction(
+    updates.map((u) =>
+      prisma.location.update({
+        where: { id: u.id },
+        data: { loyerActuel: u.loyerActuel, dateRevisionIRL: u.dateRevisionIRL },
+      }),
+    ),
+  );
+
+  revalidatePath("/loyers/revision");
+  revalidatePath("/loyers");
+  revalidatePath("/alertes");
+  revalidatePath("/");
+
+  return { success: true, applied: updates.length };
 }

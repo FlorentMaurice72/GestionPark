@@ -53,7 +53,7 @@ export async function GET(req: Request) {
     const abonnementActif = admin.subscriptionStatus === "active" || trialActif;
     if (!abonnementActif) { skipped++; continue; }
 
-    if (!loc.locataire.email) { skipped++; continue; }
+    if (!loc.locataire.email || loc.locataire.email === "-" || !loc.locataire.email.includes("@")) { skipped++; continue; }
 
     const locPaiements = paiements.filter((p) => p.locationId === loc.id);
     const montantRecu = locPaiements.reduce((s, p) => s + p.montant.toNumber(), 0);

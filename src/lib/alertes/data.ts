@@ -6,7 +6,7 @@ export interface AlerteItem {
   description: string;
   dateEcheance: Date;
   statut: "due" | "a_venir" | "traitee";
-  type: "rappel" | "impaye" | "fin_bail";
+  type: "rappel" | "impaye" | "fin_bail" | "revision";
   lien?: string;
   rappelId?: number;
 }
@@ -99,7 +99,7 @@ export async function getAlertesData(userId: number): Promise<{
           description: `${loc.box.bien.nom} · Box ${loc.box.numero} · révision le ${rev.toLocaleDateString("fr-FR")}`,
           dateEcheance: rev,
           statut: rev <= aujourd ? "due" : "a_venir",
-          type: "fin_bail",
+          type: "revision",
           lien: "/loyers/revision",
         });
       }
@@ -125,9 +125,13 @@ export async function getNombreAlertesUrgentes(userId: number): Promise<number> 
   const mois = aujourd.getMonth() + 1;
   const annee = aujourd.getFullYear();
 
-  const [rappelsDues, impayes, bailsProches] = await Promise.all([
+  const [rappelsDues, importCeMois, impayes, bailsProches] = await Promise.all([
     prisma.rappel.count({
       where: { adminId: userId, traitee: false, dateRappel: { lte: aujourd } },
+    }),
+    prisma.paiement.findFirst({
+      where: { mois, annee, source: "import_csv", location: { box: { bien: { utilisateurId: userId } } } },
+      select: { id: true },
     }),
     prisma.location.count({
       where: {
@@ -145,5 +149,5 @@ export async function getNombreAlertesUrgentes(userId: number): Promise<number> 
     }),
   ]);
 
-  return rappelsDues + impayes + bailsProches;
+  return rappelsDues + (importCeMois ? impayes : 0) + bailsProches;
 }

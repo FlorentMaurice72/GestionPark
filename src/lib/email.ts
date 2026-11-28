@@ -65,7 +65,7 @@ export async function envoyerEmailBienvenue(destinataire: string): Promise<void>
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) return; /* non-bloquant si pas configuré */
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestion-park.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
   await resend.emails.send({
     from: EMAIL_FROM,
     to: destinataire,
@@ -80,7 +80,7 @@ export async function envoyerEmailBienvenue(destinataire: string): Promise<void>
         <!-- Header -->
         <tr><td style="background:#0047AB;padding:28px 32px">
           <p style="margin:0;color:#ffffff;font-size:20px;font-weight:700;letter-spacing:1px">GESTIONPARK</p>
-          <p style="margin:6px 0 0;color:rgba(255,255,255,.75);font-size:13px">Logiciel de gestion de boxs de stockage</p>
+          <p style="margin:6px 0 0;color:rgba(255,255,255,.75);font-size:13px">Application de gestion de boxs de stockage</p>
         </td></tr>
 
         <!-- Body -->
@@ -130,8 +130,8 @@ export async function envoyerEmailBienvenue(destinataire: string): Promise<void>
         <!-- Footer -->
         <tr><td style="background:#F8FAFC;padding:16px 32px;border-top:1px solid #E2E8F0">
           <p style="margin:0;color:#94A3B8;font-size:11px;text-align:center">
-            GestionPark · contact@gestion-park.fr<br>
-            Vous recevez cet email car vous venez de créer un compte sur gestion-park.fr.
+            GestionPark · contact@gestionpark.fr<br>
+            Vous recevez cet email car vous venez de créer un compte sur gestionpark.fr.
           </p>
         </td></tr>
 
@@ -182,7 +182,7 @@ export async function envoyerEmailRappelEssai(
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) return;
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestion-park.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
   const j = opts.joursRestants;
   await resend.emails.send({
     from: EMAIL_FROM,
@@ -196,7 +196,7 @@ export async function envoyerEmailRappelEssai(
       <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)">
         <tr><td style="background:#0047AB;padding:28px 32px">
           <p style="margin:0;color:#ffffff;font-size:20px;font-weight:700;letter-spacing:1px">GESTIONPARK</p>
-          <p style="margin:6px 0 0;color:rgba(255,255,255,.75);font-size:13px">Logiciel de gestion de boxs de stockage</p>
+          <p style="margin:6px 0 0;color:rgba(255,255,255,.75);font-size:13px">Application de gestion de boxs de stockage</p>
         </td></tr>
         <tr><td style="padding:32px">
           <h1 style="margin:0 0 8px;font-size:22px;color:#0F2C59">Votre essai se termine bientôt ⏰</h1>
@@ -219,7 +219,7 @@ export async function envoyerEmailRappelEssai(
         </td></tr>
         <tr><td style="background:#F8FAFC;padding:16px 32px;border-top:1px solid #E2E8F0">
           <p style="margin:0;color:#94A3B8;font-size:11px;text-align:center">
-            GestionPark · contact@gestion-park.fr
+            GestionPark · contact@gestionpark.fr
           </p>
         </td></tr>
       </table>
@@ -293,7 +293,7 @@ export async function envoyerEmailBailSigne(
       <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)">
         <tr><td style="background:#0047AB;padding:28px 32px">
           <p style="margin:0;color:#ffffff;font-size:20px;font-weight:700;letter-spacing:1px">GESTIONPARK</p>
-          <p style="margin:6px 0 0;color:rgba(255,255,255,.75);font-size:13px">Logiciel de gestion de boxs de stockage</p>
+          <p style="margin:6px 0 0;color:rgba(255,255,255,.75);font-size:13px">Application de gestion de boxs de stockage</p>
         </td></tr>
         <tr><td style="padding:32px">
           <h1 style="margin:0 0 8px;font-size:22px;color:#0F2C59">✍️ Bail signé !</h1>
@@ -341,7 +341,7 @@ export async function envoyerEmailPaiementEchoue(destinataire: string): Promise<
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) return;
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestion-park.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
   await resend.emails.send({
     from: EMAIL_FROM,
     to: destinataire,
