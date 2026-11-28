@@ -13,13 +13,13 @@ import {
 } from "./MenuIcons";
 
 const ONGLETS = [
-  { href: "/",           label: "Dashboard" },
-  { href: "/alertes",    label: "Alertes" },
-  { href: "/loyers",     label: "Gestion locative" },
-  { href: "/biens",      label: "Mes biens immobiliers" },
-  { href: "/locataires", label: "Mes locataires" },
-  { href: "/finances",   label: "Finances & Documents" },
-  { href: "/guide",      label: "Guide" },
+  { href: "/",           label: "Dashboard",  Icon: IconHome },
+  { href: "/alertes",    label: "Alertes",    Icon: IconBell },
+  { href: "/loyers",     label: "Loyers",     Icon: IconMoney },
+  { href: "/biens",      label: "Biens",      Icon: IconBuilding },
+  { href: "/locataires", label: "Locataires", Icon: IconPeople },
+  { href: "/finances",   label: "Finances",   Icon: IconBarChart },
+  { href: "/guide",      label: "Guide",      Icon: IconBook },
 ];
 
 const TABS_BOTTOM = [
@@ -84,6 +84,35 @@ function IconGrid({ className }: { className?: string }) {
       <rect x="14" y="3" width="7" height="7" />
       <rect x="3" y="14" width="7" height="7" />
       <rect x="14" y="14" width="7" height="7" />
+    </svg>
+  );
+}
+
+function IconBell({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+    </svg>
+  );
+}
+
+function IconBarChart({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10" />
+      <line x1="12" y1="20" x2="12" y2="4" />
+      <line x1="6" y1="20" x2="6" y2="14" />
+      <line x1="2" y1="20" x2="22" y2="20" />
+    </svg>
+  );
+}
+
+function IconBook({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
     </svg>
   );
 }
@@ -311,26 +340,29 @@ export function AppNav({
   return (
     <>
       {/* ── Desktop top nav ── */}
-      <nav aria-label="Navigation principale" className="flex items-center gap-1 border-b border-neutral-200 bg-white px-4 dark:border-neutral-800 dark:bg-neutral-900">
+      <nav aria-label="Navigation principale" className="flex items-center gap-1 border-b border-neutral-200 bg-white px-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:border-neutral-800 dark:bg-neutral-900">
         <Logo />
-        <div className="hidden flex-1 items-center gap-1 overflow-x-auto md:flex">
+        <div className="mx-2 hidden h-6 w-px flex-shrink-0 bg-neutral-200 dark:bg-neutral-700 md:block" aria-hidden="true" />
+        <div className="hidden flex-1 items-center gap-0.5 overflow-x-auto py-2 md:flex">
           {ONGLETS.map((onglet) => {
             const actif = isActive(onglet.href);
+            const { Icon } = onglet;
             return (
               <Link
                 key={onglet.href}
                 href={onglet.href}
                 {...(onglet.href === "/biens" ? { "data-tour": "nav-biens" } : {})}
-                className={`flex-shrink-0 border-b-2 px-2 py-3 text-sm font-medium transition-colors ${
+                className={`relative flex flex-shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors ${
                   actif
-                    ? "border-brand text-brand dark:border-canard dark:text-canard"
-                    : "border-transparent text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100"
+                    ? "bg-brand/10 font-semibold text-brand dark:bg-canard/10 dark:text-canard"
+                    : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
                 }`}
               >
+                <Icon className="h-[15px] w-[15px] flex-shrink-0" />
                 {onglet.label}
                 {onglet.href === "/alertes" && nombreUrgentes > 0 && (
                   <>
-                    <span aria-hidden="true" className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+                    <span aria-hidden="true" className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
                       {nombreUrgentes > 99 ? "99+" : nombreUrgentes}
                     </span>
                     <span className="sr-only">— {nombreUrgentes} alerte{nombreUrgentes > 1 ? "s" : ""} urgente{nombreUrgentes > 1 ? "s" : ""}</span>
@@ -338,7 +370,7 @@ export function AppNav({
                 )}
                 {onglet.href === "/loyers" && nombreImpayesMois > 0 && (
                   <>
-                    <span aria-hidden="true" className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white">
+                    <span aria-hidden="true" className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white">
                       {nombreImpayesMois > 99 ? "99+" : nombreImpayesMois}
                     </span>
                     <span className="sr-only">— {nombreImpayesMois} impayé{nombreImpayesMois > 1 ? "s" : ""}</span>

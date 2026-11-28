@@ -1,4 +1,4 @@
 import { AppLoadingPage } from "@/components/AppLoadingPage";
 export default function Loading() {
-  return <AppLoadingPage />;
+  return <AppLoadingPage message="Chargement" />;
 }
