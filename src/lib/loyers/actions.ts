@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
 
 export interface CreerPaiementState {
   success: boolean;
@@ -38,7 +39,13 @@ export async function creerPaiement(
     return { success: false, error: "Mode de paiement requis." };
   }
 
-  const location = await prisma.location.findUnique({ where: { id: locationId } });
+  const session = await auth();
+  if (!session?.user?.id) return { success: false, error: "Non authentifié." };
+  const userId = parseInt(session.user.id);
+
+  const location = await prisma.location.findFirst({
+    where: { id: locationId, box: { bien: { utilisateurId: userId } } },
+  });
   if (!location) {
     return { success: false, error: "Location introuvable." };
   }

@@ -17,9 +17,8 @@ interface YouSignEvent {
 async function verifierSignatureYouSign(req: Request, body: string): Promise<boolean> {
   const secret = process.env.YOUSIGN_WEBHOOK_SECRET;
   if (!secret) {
-    // Pas de secret configuré → on accepte mais on log un avertissement
-    console.warn("YOUSIGN_WEBHOOK_SECRET non défini — vérification de signature ignorée");
-    return true;
+    console.error("YOUSIGN_WEBHOOK_SECRET absent — webhook rejeté");
+    return false;
   }
   const signature = req.headers.get("x-yousign-signature-256") ?? "";
   // Format attendu : "sha256=<hex>"

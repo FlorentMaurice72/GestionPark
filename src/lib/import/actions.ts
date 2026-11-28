@@ -46,7 +46,19 @@ export async function importerPaiements(input: ImporterPaiementsInput): Promise<
     }
   }
 
+  const session = await auth();
+  if (!session?.user?.id) return { success: false, error: "Non authentifié." };
+  const userId = parseInt(session.user.id);
+
   const locationIds = Array.from(new Set(entrees.map((e) => e.locationId)));
+
+  const locationsAutorisees = await prisma.location.findMany({
+    where: { id: { in: locationIds }, box: { bien: { utilisateurId: userId } } },
+    select: { id: true },
+  });
+  if (locationsAutorisees.length !== locationIds.length) {
+    return { success: false, error: "Une ou plusieurs locations ne vous appartiennent pas." };
+  }
 
   // Ré-import du même mois : seuls les paiements précédemment importés
   // (source = "import_csv") pour les Locations à nouveau concernées sont
