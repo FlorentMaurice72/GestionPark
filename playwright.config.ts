@@ -27,8 +27,10 @@ export default defineConfig({
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
-        executablePath: process.env.CHROME_PATH ?? "/opt/pw-browsers/chromium",
-        launchOptions: { args: ["--headless", "--no-sandbox"] },
+        launchOptions: {
+          executablePath: process.env.CHROME_PATH ?? "/opt/pw-browsers/chromium",
+          args: ["--headless", "--no-sandbox"],
+        },
       },
       dependencies: ["setup"],
     },
