@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { envoyerEmailRelance } from "@/lib/email";
+import { getLocationIdsPayees } from "@/lib/impayes";
 
 export async function GET(req: Request) {
   if (req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
@@ -35,18 +36,15 @@ export async function GET(req: Request) {
     },
   });
 
-  const [paiementsCeMois, relancesCeMois] = await Promise.all([
-    prisma.paiement.findMany({
-      where: { mois, annee },
-      select: { locationId: true },
-    }),
+  const locationIds = locations.map((l) => l.id);
+  const [locationIdsPayees, relancesCeMois] = await Promise.all([
+    getLocationIdsPayees(mois, annee, locationIds),
     prisma.relance.findMany({
-      where: { canal: "email", dateEnvoi: { gte: debutMois } },
+      where: { canal: "email", dateEnvoi: { gte: debutMois }, locationId: { in: locationIds } },
       select: { locationId: true },
     }),
   ]);
 
-  const locationIdsPayees = new Set(paiementsCeMois.map((p) => p.locationId));
   const locationIdsRelancees = new Set(relancesCeMois.map((r) => r.locationId));
 
   let sent = 0;

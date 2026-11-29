@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { telechargerPdfSigne } from "@/lib/yousign";
-import { uploadFichier as uploadSupabase } from "@/lib/supabase-storage";
+import { uploadFichier as uploadSupabase, genererUrlSignee } from "@/lib/supabase-storage";
 import { envoyerEmailBailSigne } from "@/lib/email";
 
 interface YouSignEvent {
@@ -82,22 +82,12 @@ export async function POST(req: Request) {
     const chemin = `bails-signes/${location.id}/bail-signe.pdf`;
     await uploadSupabase(chemin, new Uint8Array(pdfBuffer), "application/pdf");
 
-    // Générer une URL signée permanente (10 ans)
-    const { createClient } = await import("@supabase/supabase-js");
-    const supabase = createClient(
-      process.env.SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      { auth: { persistSession: false } },
-    );
-    const { data } = await supabase.storage
-      .from("documents")
-      .createSignedUrl(chemin, 60 * 60 * 24 * 365 * 10);
-
+    const signedUrl = await genererUrlSignee(chemin, 60 * 60 * 24 * 365);
     await prisma.location.update({
       where: { id: location.id },
       data: {
         bailStatutSignature: "signe",
-        bailSigneUrl: data?.signedUrl ?? null,
+        bailSigneUrl: signedUrl,
       },
     });
   } catch (err) {

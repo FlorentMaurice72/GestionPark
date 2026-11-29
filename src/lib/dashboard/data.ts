@@ -63,7 +63,7 @@ export async function getDashboardPageData(userId: number): Promise<DashboardPag
         select: { id: true, dateEntree: true, dateFin: true, loyerActuel: true },
       }),
       prisma.paiement.findMany({
-        where: { annee, location: { box: { bien: { utilisateurId: userId } } } },
+        where: { annee, mois: { lte: mois }, location: { box: { bien: { utilisateurId: userId } } } },
         select: { locationId: true, mois: true, montant: true },
       }),
       getRentabiliteParBien(userId),
