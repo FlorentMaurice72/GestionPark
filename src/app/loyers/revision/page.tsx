@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getLocationsDuesRevision } from "@/lib/revision/data";
+import { getDernierIndice, dernierIndicePerime, labelTrimestre } from "@/lib/revision/indices";
 import { AppNavWrapper } from "@/components/AppNavWrapper";
 import { DeconnexionButton } from "@/components/DeconnexionButton";
 import { RevisionTable } from "./_components/RevisionTable";
@@ -13,6 +14,13 @@ export default async function RevisionPage() {
 
   const userId = parseInt(session.user!.id!);
   const locations = await getLocationsDuesRevision(userId);
+
+  const indicesPerimes = (["IRL", "ICC"] as const)
+    .filter((t) => dernierIndicePerime(t))
+    .map((t) => {
+      const dernier = getDernierIndice(t);
+      return dernier ? `${t} (dernier : ${labelTrimestre(dernier)})` : t;
+    });
 
   return (
     <div className="min-h-screen bg-neutral-50 pb-16 dark:bg-neutral-950 md:pb-0">
@@ -32,6 +40,13 @@ export default async function RevisionPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        {indicesPerimes.length > 0 && (
+          <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+            <span className="font-semibold">Indices INSEE périmés</span> — les indices suivants n&apos;ont pas été mis à jour depuis plus de 6 mois : {indicesPerimes.join(", ")}. Les révisions calculées peuvent ne plus être conformes. Mettez à jour{" "}
+            <code className="rounded bg-amber-100 px-1 dark:bg-amber-900/60">src/lib/revision/indices.ts</code>{" "}
+            avec les dernières valeurs publiées sur insee.fr.
+          </div>
+        )}
         <RevisionTable locations={locations} />
       </main>
     </div>

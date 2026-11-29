@@ -19,5 +19,6 @@ declare module "next-auth/jwt" {
     id?: string;
     subscriptionStatus?: string;
     trialEndsAt?: string | null;
+    subscriptionCheckedAt?: number;
   }
 }

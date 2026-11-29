@@ -82,3 +82,16 @@ export function getDernierIndice(type: IndiceType): PointIndice | null {
 export function labelTrimestre(point: PointIndice): string {
   return `T${point.trimestre} ${point.annee}`;
 }
+
+function finTrimestre(point: PointIndice): Date {
+  // new Date(annee, trimestre*3, 0) = dernier jour du mois qui clôt le trimestre
+  return new Date(point.annee, point.trimestre * 3, 0);
+}
+
+export function dernierIndicePerime(type: IndiceType): boolean {
+  const dernier = getDernierIndice(type);
+  if (!dernier) return true;
+  const expiration = finTrimestre(dernier);
+  expiration.setMonth(expiration.getMonth() + 6);
+  return new Date() > expiration;
+}

@@ -5,6 +5,8 @@ import { verifyPassword } from "@/lib/password";
 import { verifierRateLimit, enregistrerTentative, TropDeTentatives } from "@/lib/login-rate-limit";
 import { authConfig } from "@/lib/auth.config";
 
+const UNE_HEURE_MS = 60 * 60 * 1000;
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
   ...authConfig,
   providers: [
@@ -50,4 +52,36 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
     }),
   ],
+  callbacks: {
+    // Recopie les champs custom au login (identique à authConfig)
+    // + rafraîchit subscriptionStatus depuis la DB toutes les heures
+    // pour que les changements de plan Stripe soient visibles sans re-login.
+    async jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+        token.subscriptionStatus = user.subscriptionStatus;
+        token.trialEndsAt = user.trialEndsAt;
+        token.subscriptionCheckedAt = Date.now();
+        return token;
+      }
+      const checkedAt = token.subscriptionCheckedAt ?? 0;
+      if (token.id && Date.now() - checkedAt > UNE_HEURE_MS) {
+        try {
+          const admin = await prisma.admin.findUnique({
+            where: { id: parseInt(token.id) },
+            select: { subscriptionStatus: true, trialEndsAt: true },
+          });
+          if (admin) {
+            token.subscriptionStatus = admin.subscriptionStatus;
+            token.trialEndsAt = admin.trialEndsAt?.toISOString() ?? null;
+            token.subscriptionCheckedAt = Date.now();
+          }
+        } catch {
+          // En cas d'erreur DB, on conserve les données du token existant
+        }
+      }
+      return token;
+    },
+    session: authConfig.callbacks!.session!,
+  },
 });
