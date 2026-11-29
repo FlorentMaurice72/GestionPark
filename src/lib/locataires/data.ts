@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { calculerMoisImpayesCumules, cleMois } from "@/lib/paiements";
+import { calculerProrataEntree, aProrataEntree } from "@/lib/prorata";
 
 export interface OptionSimple {
   id: number;
@@ -97,6 +98,7 @@ export interface PaiementMois {
   mois: number;
   annee: number;
   montant: number;
+  loyerDu: number; // loyer attendu ce mois (proraté pour le 1er mois si entrée en cours de mois)
   statut: "paye" | "partiel" | "impaye" | "futur";
 }
 
@@ -111,6 +113,7 @@ export interface LocationHistorique {
   statut: string;
   loyerActuel: number;
   depotGarantie: number;
+  prorataEntree: number | null; // null = entrée le 1er du mois (loyer plein)
   termeLoyerType: string;
   typeBail: string;
   renouvellementAuto: boolean;
@@ -119,6 +122,13 @@ export interface LocationHistorique {
   quittanceAuto: boolean;
   bailStatutSignature: string | null;
   bailSigneUrl: string | null;
+  depotGarantieVerse: boolean;
+  depotGarantieVerseDate: Date | null;
+  depotGarantieRestitue: boolean;
+  depotGarantieRestitueDate: Date | null;
+  depotGarantieRestitueMontant: number | null;
+  depotGarantieRetenuMontant: number | null;
+  depotGarantieRetenuMotif: string | null;
   totalEncaisse: number;
   totalAttendu: number;
   solde: number;
@@ -182,6 +192,10 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
       sommesParMois.set(cle, (sommesParMois.get(cle) ?? 0) + p.montant.toNumber());
     }
 
+    const prorataEntree = aProrataEntree(location.dateEntree)
+      ? calculerProrataEntree(location.dateEntree, loyer)
+      : null;
+
     if (location.statut === "actif") {
       moisImpayesCumules = calculerMoisImpayesCumules(location.dateEntree, loyer, sommesParMois, today);
     }
@@ -191,25 +205,28 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
     const paiementsParMois: PaiementMois[] = [];
     let totalAttendu = 0;
 
-    const debut = new Date(Date.UTC(location.dateEntree.getUTCFullYear(), location.dateEntree.getUTCMonth(), 1));
+    const debutMois = new Date(Date.UTC(location.dateEntree.getUTCFullYear(), location.dateEntree.getUTCMonth(), 1));
     const finMois = new Date(Date.UTC(fin.getUTCFullYear(), fin.getUTCMonth(), 1));
     const todayMois = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+    const premierMoisKey = cleMois(location.dateEntree.getUTCFullYear(), location.dateEntree.getUTCMonth() + 1);
 
-    for (let d = new Date(debut); d <= finMois; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
+    for (let d = new Date(debutMois); d <= finMois; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
       const mois = d.getUTCMonth() + 1;
       const annee = d.getUTCFullYear();
       const estFutur = d > todayMois;
       const montant = sommesParMois.get(cleMois(annee, mois)) ?? 0;
+      const estPremierMois = cleMois(annee, mois) === premierMoisKey;
+      const loyerDu = estPremierMois && prorataEntree !== null ? prorataEntree : loyer;
       let statut: PaiementMois["statut"];
       if (estFutur) {
         statut = "futur";
       } else {
-        totalAttendu += loyer;
-        if (montant >= loyer) statut = "paye";
+        totalAttendu += loyerDu;
+        if (montant >= loyerDu) statut = "paye";
         else if (montant > 0) statut = "partiel";
         else statut = "impaye";
       }
-      paiementsParMois.push({ mois, annee, montant, statut });
+      paiementsParMois.push({ mois, annee, montant, loyerDu, statut });
     }
 
     const solde = totalAttendu - totalEncaisse;
@@ -225,6 +242,7 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
       statut: location.statut,
       loyerActuel: loyer,
       depotGarantie: location.depotGarantie.toNumber(),
+      prorataEntree,
       termeLoyerType: location.termeLoyerType,
       typeBail: location.typeBail,
       renouvellementAuto: location.renouvellementAuto,
@@ -233,6 +251,13 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
       quittanceAuto: location.quittanceAuto,
       bailStatutSignature: location.bailStatutSignature ?? null,
       bailSigneUrl: location.bailSigneUrl ?? null,
+      depotGarantieVerse: location.depotGarantieVerse,
+      depotGarantieVerseDate: location.depotGarantieVerseDate ?? null,
+      depotGarantieRestitue: location.depotGarantieRestitue,
+      depotGarantieRestitueDate: location.depotGarantieRestitueDate ?? null,
+      depotGarantieRestitueMontant: location.depotGarantieRestitueMontant?.toNumber() ?? null,
+      depotGarantieRetenuMontant: location.depotGarantieRetenuMontant?.toNumber() ?? null,
+      depotGarantieRetenuMotif: location.depotGarantieRetenuMotif ?? null,
       totalEncaisse,
       totalAttendu,
       solde,

@@ -136,6 +136,16 @@ model Location {
   relanceActive      Boolean   @default(true) @map("relance_active")
   avisLoyerAuto      Boolean   @default(true) @map("avis_loyer_auto")
   quittanceAuto      Boolean   @default(true) @map("quittance_auto")
+  // Dépôt de garantie — cycle de vie (versement → restitution)
+  // Statuts possibles via les champs : non versé (défaut), versé, restitué partiel, restitué total.
+  depotGarantieVerse         Boolean   @default(false) @map("depot_garantie_verse")
+  depotGarantieVerseDate     DateTime? @map("depot_garantie_verse_date") @db.Date
+  depotGarantieRestitue      Boolean   @default(false) @map("depot_garantie_restitue")
+  depotGarantieRestitueDate  DateTime? @map("depot_garantie_restitue_date") @db.Date
+  depotGarantieRestitueMontant Decimal? @map("depot_garantie_restitue_montant") @db.Decimal(10, 2)
+  depotGarantieRetenuMontant Decimal?  @map("depot_garantie_retenu_montant") @db.Decimal(10, 2)
+  depotGarantieRetenuMotif   String?   @map("depot_garantie_retenu_motif")
+
   // Signature électronique (Universign)
   bailTransactionId   String?   @map("bail_transaction_id")
   bailStatutSignature String?   @map("bail_statut_signature") // null | "en_attente" | "signe" | "expire"

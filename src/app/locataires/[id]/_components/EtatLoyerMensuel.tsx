@@ -19,13 +19,17 @@ const ICONES: Record<PaiementMois["statut"], string> = {
 interface Props {
   paiementsParMois: PaiementMois[];
   loyerActuel: number;
+  prorataEntree: number | null;
 }
 
 function formaterMontant(n: number) {
   return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 }
 
-export function EtatLoyerMensuel({ paiementsParMois, loyerActuel }: Props) {
+export function EtatLoyerMensuel({ paiementsParMois, loyerActuel, prorataEntree }: Props) {
+  const premierMoisKey = paiementsParMois.length > 0
+    ? `${paiementsParMois[0].annee}-${paiementsParMois[0].mois}`
+    : null;
   const [moisActif, setMoisActif] = useState<string | null>(null);
 
   const total = paiementsParMois.length;
@@ -81,12 +85,17 @@ export function EtatLoyerMensuel({ paiementsParMois, loyerActuel }: Props) {
               {MOIS_COURT[actif.mois - 1]} {actif.annee}
             </p>
             {actif.statut === "futur" ? (
-              <p className="text-neutral-500">Mois à venir — loyer prévu : {formaterMontant(loyerActuel)}</p>
+              <p className="text-neutral-500">Mois à venir — loyer prévu : {formaterMontant(actif.loyerDu)}</p>
             ) : (
               <>
+                {prorataEntree !== null && `${actif.annee}-${actif.mois}` === premierMoisKey && (
+                  <p className="text-xs text-blue-600 dark:text-blue-400">
+                    1er mois proraté — attendu : {formaterMontant(prorataEntree)}
+                  </p>
+                )}
                 <p className="text-neutral-500">Encaissé : <span className="font-medium text-neutral-900 dark:text-neutral-100">{formaterMontant(actif.montant)}</span></p>
                 {actif.statut === "partiel" && (
-                  <p className="text-amber-600">Reste dû : {formaterMontant(loyerActuel - actif.montant)}</p>
+                  <p className="text-amber-600">Reste dû : {formaterMontant(actif.loyerDu - actif.montant)}</p>
                 )}
                 {actif.statut === "impaye" && (
                   <p className="text-red-600">Aucun paiement enregistré ce mois</p>

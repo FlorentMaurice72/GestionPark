@@ -11,6 +11,7 @@ import { AnonymiserSection } from "./_components/AnonymiserSection";
 import { EtatLoyerMensuel } from "./_components/EtatLoyerMensuel";
 import { AutomatisationToggles } from "./_components/AutomatisationToggles";
 import { BailSignatureSection } from "./_components/BailSignatureSection";
+import { DepotGarantieSection } from "./_components/DepotGarantieSection";
 
 const TERME_LABELS: Record<string, string> = {
   a_echoir: "À échoir (début de mois)",
@@ -134,9 +135,9 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
                   sous={TERME_LABELS[loc.termeLoyerType] ?? loc.termeLoyerType}
                 />
                 <KPITile
-                  label="Dépôt de garantie"
-                  valeur={formaterMontant(loc.depotGarantie)}
-                  sous={`= ${loc.depotGarantie > 0 ? Math.round(loc.depotGarantie / loc.loyerActuel * 10) / 10 : 0} mois de loyer`}
+                  label="Loyer 1er mois"
+                  valeur={loc.prorataEntree !== null ? formaterMontant(loc.prorataEntree) : formaterMontant(loc.loyerActuel)}
+                  sous={loc.prorataEntree !== null ? `Proraté (entrée le ${formaterDate(loc.dateEntree)})` : "Mois complet"}
                 />
                 <KPITile
                   label="Type de bail"
@@ -174,8 +175,27 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
                 />
               </div>
 
+              {/* Dépôt de garantie */}
+              <DepotGarantieSection
+                locationId={loc.id}
+                locataireId={locataire.id}
+                depotGarantie={loc.depotGarantie}
+                statutLocation={loc.statut}
+                depotGarantieVerse={loc.depotGarantieVerse}
+                depotGarantieVerseDate={loc.depotGarantieVerseDate}
+                depotGarantieRestitue={loc.depotGarantieRestitue}
+                depotGarantieRestitueDate={loc.depotGarantieRestitueDate}
+                depotGarantieRestitueMontant={loc.depotGarantieRestitueMontant}
+                depotGarantieRetenuMontant={loc.depotGarantieRetenuMontant}
+                depotGarantieRetenuMotif={loc.depotGarantieRetenuMotif}
+              />
+
               {/* Grille mensuelle */}
-              <EtatLoyerMensuel paiementsParMois={loc.paiementsParMois} loyerActuel={loc.loyerActuel} />
+              <EtatLoyerMensuel
+                paiementsParMois={loc.paiementsParMois}
+                loyerActuel={loc.loyerActuel}
+                prorataEntree={loc.prorataEntree}
+              />
 
               {/* Automatisations */}
               <AutomatisationToggles

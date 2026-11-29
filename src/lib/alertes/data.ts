@@ -21,7 +21,7 @@ export async function getAlertesData(userId: number): Promise<{
   const mois = aujourd.getMonth() + 1;
   const annee = aujourd.getFullYear();
 
-  const [rappels, locations, paiementsCeMois, importCeMois] = await Promise.all([
+  const [rappels, locations, paiementsCeMois, importCeMois, depotsARestituer] = await Promise.all([
     prisma.rappel.findMany({
       where: { adminId: userId },
       orderBy: { dateRappel: "asc" },
@@ -40,6 +40,22 @@ export async function getAlertesData(userId: number): Promise<{
     prisma.paiement.findFirst({
       where: { mois, annee, source: "import_csv", location: { box: { bien: { utilisateurId: userId } } } },
       select: { id: true },
+    }),
+    prisma.location.findMany({
+      where: {
+        statut: "terminé",
+        depotGarantieVerse: true,
+        depotGarantieRestitue: false,
+        depotGarantie: { gt: 0 },
+        box: { bien: { utilisateurId: userId } },
+      },
+      select: {
+        id: true,
+        dateFin: true,
+        depotGarantie: true,
+        locataire: { select: { id: true, nom: true, prenom: true } },
+        box: { select: { numero: true, bien: { select: { nom: true } } } },
+      },
     }),
   ]);
 
@@ -108,6 +124,20 @@ export async function getAlertesData(userId: number): Promise<{
         });
       }
     }
+  }
+
+  // Dépôts de garantie versés sur baux terminés mais pas encore restitués
+  for (const depot of depotsARestituer) {
+    const dateFin = depot.dateFin ? new Date(depot.dateFin) : aujourd;
+    items.push({
+      id: `system-depot-${depot.id}`,
+      titre: `Dépôt à restituer — ${depot.locataire.prenom} ${depot.locataire.nom}`,
+      description: `${depot.box.bien.nom} · Box ${depot.box.numero} · ${depot.depotGarantie.toNumber()}€`,
+      dateEcheance: dateFin,
+      statut: "due",
+      type: "impaye",
+      lien: `/locataires/${depot.locataire.id}`,
+    });
   }
 
   return {
