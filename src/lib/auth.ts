@@ -64,11 +64,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.subscriptionCheckedAt = Date.now();
         return token;
       }
-      const checkedAt = token.subscriptionCheckedAt ?? 0;
+      const checkedAt = (token.subscriptionCheckedAt as number | undefined) ?? 0;
       if (token.id && Date.now() - checkedAt > UNE_HEURE_MS) {
         try {
           const admin = await prisma.admin.findUnique({
-            where: { id: parseInt(token.id) },
+            where: { id: parseInt(token.id as string) },
             select: { subscriptionStatus: true, trialEndsAt: true },
           });
           if (admin) {
