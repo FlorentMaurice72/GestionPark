@@ -50,7 +50,18 @@ export async function envoyerAvisLoyer(
       bailleurNom: admin?.nomBailleur,
       bailleurEmail: admin?.email ?? "",
     });
+    const MOIS_LABELS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+    await prisma.relance.create({
+      data: {
+        locationId,
+        dateEnvoi: new Date(),
+        canal: "avis_loyer",
+        contenuTexte: `Avis de loyer — ${MOIS_LABELS[mois - 1]} ${annee}`,
+        niveau: 1,
+      },
+    });
     revalidatePath("/loyers");
+    revalidatePath(`/locataires/${location.locataireId}`);
     return { success: true, emailEnvoye: true };
   } catch (err) {
     if (err instanceof EmailNonConfigure) return { success: true, emailEnvoye: false };

@@ -12,6 +12,7 @@ import { EtatLoyerMensuel } from "./_components/EtatLoyerMensuel";
 import { AutomatisationToggles } from "./_components/AutomatisationToggles";
 import { BailSignatureSection } from "./_components/BailSignatureSection";
 import { DepotGarantieSection } from "./_components/DepotGarantieSection";
+import { HistoriqueEnvois } from "./_components/HistoriqueEnvois";
 
 const TERME_LABELS: Record<string, string> = {
   a_echoir: "À échoir (début de mois)",
@@ -205,6 +206,13 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
                 relanceActive={loc.relanceActive}
                 avisLoyerAuto={loc.avisLoyerAuto}
                 quittanceAuto={loc.quittanceAuto}
+              />
+
+              {/* Historique des envois — relances + avis de loyer + quittances */}
+              <HistoriqueEnvois
+                locationId={loc.id}
+                relances={loc.relances}
+                paiementsParMois={loc.paiementsParMois}
               />
             </div>
           );

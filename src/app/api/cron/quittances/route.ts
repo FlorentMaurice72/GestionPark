@@ -93,6 +93,17 @@ export async function GET(req: Request) {
         bailleurEmail: admin.email,
       });
 
+      const MOIS_LABELS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+      await prisma.relance.create({
+        data: {
+          locationId: loc.id,
+          dateEnvoi: now,
+          canal: "quittance",
+          contenuTexte: `Quittance automatique — ${MOIS_LABELS[mois - 1]} ${annee}`,
+          niveau: 1,
+        },
+      });
+
       sent++;
     } catch {
       errors++;
