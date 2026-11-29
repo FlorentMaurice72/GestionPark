@@ -44,14 +44,18 @@ ALTER TABLE "locations"
 ALTER TABLE "relances"
   ADD COLUMN IF NOT EXISTS "niveau" INTEGER NOT NULL DEFAULT 1;
 
--- ── Enregistrement dans la table Prisma _prisma_migrations ───────────────────
--- (optionnel mais recommandé pour que prisma migrate status soit cohérent)
-INSERT INTO "_prisma_migrations" (id, checksum, finished_at, migration_name, logs, rolled_back_at, started_at, applied_steps_count)
-VALUES
-  (gen_random_uuid(), 'manual', NOW(), '20261129000000_fix_box_numero_unique_per_bien',   NULL, NULL, NOW(), 1),
-  (gen_random_uuid(), 'manual', NOW(), '20261129000001_add_performance_indexes',           NULL, NULL, NOW(), 1),
-  (gen_random_uuid(), 'manual', NOW(), '20261129000002_depot_garantie_lifecycle',          NULL, NULL, NOW(), 1),
-  (gen_random_uuid(), 'manual', NOW(), '20261129000003_relance_niveau',                    NULL, NULL, NOW(), 1)
-ON CONFLICT (migration_name) DO NOTHING;
+-- ── Enregistrement dans la table Prisma _prisma_migrations (optionnel) ───────
+DO $$
+BEGIN
+  IF EXISTS (SELECT FROM information_schema.tables WHERE table_name = '_prisma_migrations') THEN
+    INSERT INTO "_prisma_migrations" (id, checksum, finished_at, migration_name, logs, rolled_back_at, started_at, applied_steps_count)
+    VALUES
+      (gen_random_uuid(), 'manual', NOW(), '20261129000000_fix_box_numero_unique_per_bien',   NULL, NULL, NOW(), 1),
+      (gen_random_uuid(), 'manual', NOW(), '20261129000001_add_performance_indexes',           NULL, NULL, NOW(), 1),
+      (gen_random_uuid(), 'manual', NOW(), '20261129000002_depot_garantie_lifecycle',          NULL, NULL, NOW(), 1),
+      (gen_random_uuid(), 'manual', NOW(), '20261129000003_relance_niveau',                    NULL, NULL, NOW(), 1)
+    ON CONFLICT (migration_name) DO NOTHING;
+  END IF;
+END $$;
 
 COMMIT;

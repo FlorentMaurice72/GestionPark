@@ -151,6 +151,13 @@ model Location {
   bailStatutSignature String?   @map("bail_statut_signature") // null | "en_attente" | "signe" | "expire"
   bailSigneUrl        String?   @map("bail_signe_url")
 
+  // Entrée Express : prorata stocké, accès, regroupement multi-lots
+  prorataPremierMois   Decimal?  @map("prorata_premier_mois") @db.Decimal(10, 2)
+  codeAcces            String?   @map("code_acces")
+  numeroBadge          String?   @map("numero_badge")
+  // Relie plusieurs lots créés dans la même opération (optionnel, progressif)
+  groupeBailId         String?   @map("groupe_bail_id")
+
   // Cascade côté box : la suppression d'un bien entraîne celle de ses boxes,
   // qui doit pouvoir purger leur historique de location (cf. journal de
   // décisions Phase 5). Restrict côté locataire : on ne supprime jamais un
