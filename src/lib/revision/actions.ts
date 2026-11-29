@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { calculerRevision } from "./calculs";
 import type { IndiceType } from "./indices";
+import { envoyerEmailConfirmationRevision } from "@/lib/email";
 
 export interface RevisionState {
   success: boolean;
@@ -19,7 +20,19 @@ export async function appliquerRevision(locationId: number): Promise<RevisionSta
 
   const location = await prisma.location.findFirst({
     where: { id: locationId, statut: "actif", box: { bien: { utilisateurId: userId } } },
-    select: { id: true, loyerActuel: true, indiceRevision: true, dateRevisionIRL: true },
+    select: {
+      id: true,
+      loyerActuel: true,
+      indiceRevision: true,
+      dateRevisionIRL: true,
+      locataire: { select: { nom: true, prenom: true, email: true } },
+      box: {
+        select: {
+          numero: true,
+          bien: { select: { nom: true, admin: { select: { email: true, nomBailleur: true } } } },
+        },
+      },
+    },
   });
 
   if (!location) return { success: false, error: "Location introuvable." };
@@ -38,11 +51,24 @@ export async function appliquerRevision(locationId: number): Promise<RevisionSta
 
   const nouvelleDate = new Date(location.dateRevisionIRL);
   nouvelleDate.setFullYear(nouvelleDate.getFullYear() + 1);
+  const dateApplication = new Date();
 
   await prisma.location.update({
     where: { id: locationId },
     data: { loyerActuel: calcul.loyerRevise, dateRevisionIRL: nouvelleDate },
   });
+
+  void envoyerEmailConfirmationRevision(location.locataire.email, {
+    locataireNom: location.locataire.nom,
+    locatairePrenom: location.locataire.prenom,
+    bienNom: location.box.bien.nom,
+    boxNumero: location.box.numero,
+    ancienLoyer: Number(location.loyerActuel),
+    nouveauLoyer: calcul.loyerRevise,
+    dateApplication,
+    bailleurNom: location.box.bien.admin?.nomBailleur ?? location.box.bien.admin?.email,
+    indiceRevision: location.indiceRevision ?? undefined,
+  }).catch(() => {/* email non bloquant */});
 
   revalidatePath("/loyers/revision");
   revalidatePath("/loyers");
@@ -59,11 +85,26 @@ export async function appliquerToutesRevisions(locationIds: number[]): Promise<R
 
   // Collecter tous les calculs avant d'écrire en base
   const updates: Array<{ id: number; loyerActuel: number; dateRevisionIRL: Date }> = [];
+  type EmailParams = Parameters<typeof envoyerEmailConfirmationRevision>;
+  const emailQueue: Array<[EmailParams[0], EmailParams[1]]> = [];
+  const dateApplication = new Date();
 
   for (const id of locationIds) {
     const location = await prisma.location.findFirst({
       where: { id, statut: "actif", box: { bien: { utilisateurId: userId } } },
-      select: { id: true, loyerActuel: true, indiceRevision: true, dateRevisionIRL: true },
+      select: {
+        id: true,
+        loyerActuel: true,
+        indiceRevision: true,
+        dateRevisionIRL: true,
+        locataire: { select: { nom: true, prenom: true, email: true } },
+        box: {
+          select: {
+            numero: true,
+            bien: { select: { nom: true, admin: { select: { email: true, nomBailleur: true } } } },
+          },
+        },
+      },
     });
     if (!location?.dateRevisionIRL) continue;
     if (!["IRL", "ICC"].includes(location.indiceRevision ?? "")) continue;
@@ -78,6 +119,17 @@ export async function appliquerToutesRevisions(locationIds: number[]): Promise<R
     const nouvelleDate = new Date(location.dateRevisionIRL);
     nouvelleDate.setFullYear(nouvelleDate.getFullYear() + 1);
     updates.push({ id, loyerActuel: calcul.loyerRevise, dateRevisionIRL: nouvelleDate });
+    emailQueue.push([location.locataire.email, {
+      locataireNom: location.locataire.nom,
+      locatairePrenom: location.locataire.prenom,
+      bienNom: location.box.bien.nom,
+      boxNumero: location.box.numero,
+      ancienLoyer: Number(location.loyerActuel),
+      nouveauLoyer: calcul.loyerRevise,
+      dateApplication,
+      bailleurNom: location.box.bien.admin?.nomBailleur ?? location.box.bien.admin?.email,
+      indiceRevision: location.indiceRevision ?? undefined,
+    }]);
   }
 
   if (updates.length === 0) return { success: true, applied: 0 };
@@ -91,6 +143,9 @@ export async function appliquerToutesRevisions(locationIds: number[]): Promise<R
       }),
     ),
   );
+
+  // Envoyer les emails de confirmation (non bloquant)
+  void Promise.allSettled(emailQueue.map(([dest, opts]) => envoyerEmailConfirmationRevision(dest, opts)));
 
   revalidatePath("/loyers/revision");
   revalidatePath("/loyers");

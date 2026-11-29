@@ -438,3 +438,48 @@ export async function envoyerEmailResetMotDePasse(destinataire: string, lien: st
     `,
   });
 }
+
+export async function envoyerEmailConfirmationRevision(
+  destinataire: string,
+  opts: {
+    locataireNom: string;
+    locatairePrenom: string;
+    bienNom: string;
+    boxNumero: string;
+    ancienLoyer: number;
+    nouveauLoyer: number;
+    dateApplication: Date;
+    bailleurNom?: string | null;
+    indiceRevision?: string;
+  },
+): Promise<void> {
+  if (isDemoAddress(destinataire)) return;
+  if (!process.env.RESEND_API_KEY) return;
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const fmt = (n: number) =>
+    new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
+  const dateLabel = new Date(opts.dateApplication).toLocaleDateString("fr-FR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+  const indiceLabel =
+    opts.indiceRevision === "IRL"
+      ? "l'Indice de Référence des Loyers (IRL)"
+      : "l'Indice du Coût de la Construction (ICC)";
+  const subject = `Révision de loyer appliquée — ${dateLabel}`;
+  const html = `
+    <p>Bonjour ${opts.locatairePrenom} ${opts.locataireNom},</p>
+    <p>Nous vous confirmons que la révision annuelle de votre loyer pour le box <strong>${opts.boxNumero}</strong> (${opts.bienNom}) a été appliquée conformément à ${indiceLabel}.</p>
+    <p>Votre nouveau loyer à compter du <strong>${dateLabel}</strong> est de <strong>${fmt(opts.nouveauLoyer)}/mois</strong> (ancien loyer : ${fmt(opts.ancienLoyer)}/mois).</p>
+    <br>
+    <p>${opts.bailleurNom ?? "Votre bailleur"}</p>
+  `;
+  await resend.emails.send({
+    from: EMAIL_FROM,
+    to: destinataire,
+    subject,
+    html,
+    text: html.replace(/<[^>]+>/g, ""),
+  });
+}
