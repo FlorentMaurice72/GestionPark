@@ -1,6 +1,10 @@
 "use server";
 
-import { randomBytes } from "node:crypto";
+import { randomBytes, createHash } from "node:crypto";
+
+function sha256(valeur: string): string {
+  return createHash("sha256").update(valeur).digest("hex");
+}
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -34,10 +38,16 @@ export async function demanderResetMotDePasse(
   const admin = await prisma.admin.findUnique({ where: { email } });
 
   if (admin) {
+    // Throttle : ne pas émettre un nouveau token si le précédent est encore valide.
+    if (admin.resetToken && admin.resetTokenExpiresAt && admin.resetTokenExpiresAt > new Date()) {
+      return { success: true };
+    }
+
     const token = randomBytes(32).toString("hex");
+    const tokenHash = sha256(token);
     await prisma.admin.update({
       where: { id: admin.id },
-      data: { resetToken: token, resetTokenExpiresAt: new Date(Date.now() + DUREE_VALIDITE_MS) },
+      data: { resetToken: tokenHash, resetTokenExpiresAt: new Date(Date.now() + DUREE_VALIDITE_MS) },
     });
 
     const origine = await origineRequete();
@@ -75,7 +85,8 @@ export async function reinitialiserMotDePasse(
     return { success: false, error: "Les mots de passe ne correspondent pas." };
   }
 
-  const admin = await prisma.admin.findUnique({ where: { resetToken: token } });
+  const tokenHash = sha256(token);
+  const admin = await prisma.admin.findUnique({ where: { resetToken: tokenHash } });
   if (!admin || !admin.resetTokenExpiresAt || admin.resetTokenExpiresAt < new Date()) {
     return { success: false, error: "Ce lien est invalide ou a expiré. Refaites une demande." };
   }

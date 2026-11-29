@@ -26,12 +26,16 @@ async function crediterParrain(filleulAdminId: number): Promise<void> {
   if (!parrain?.stripeSubscriptionId) return;
 
   // Crée un coupon 100 % pendant 1 mois et l'applique à l'abonnement du parrain.
-  const coupon = await stripe.coupons.create({
-    percent_off: 100,
-    duration: "once",
-    name: "1 mois offert — parrainage",
-    max_redemptions: 1,
-  });
+  // Idempotency key : garantit qu'un double-appel (retry webhook) ne crédite pas 2×.
+  const coupon = await stripe.coupons.create(
+    {
+      percent_off: 100,
+      duration: "once",
+      name: "1 mois offert — parrainage",
+      max_redemptions: 1,
+    },
+    { idempotencyKey: `parrainage-${filleulAdminId}` },
+  );
   await stripe.subscriptions.update(parrain.stripeSubscriptionId, {
     discounts: [{ coupon: coupon.id }],
   });

@@ -163,74 +163,102 @@ export async function getFinancesPageData(filtres: FinancesFiltres, userId: numb
     resultatNet: revenusAnnee - (chargesFixesAnneeTotal + chargesVariablesAnneeTotal) - mensualiteTotale * 12,
   };
 
-  // Détail par bien
-  const detailsBiens: DetailBienFinances[] = await Promise.all(
-    biensActifs.map(async (bien) => {
-      const [revenusMensuelAgg, revenusAnnuelAgg] = await Promise.all([
-        prisma.paiement.aggregate({
-          _sum: { montant: true },
-          where: { mois: filtres.mois, annee: filtres.annee, location: { box: { bienId: bien.id } } },
-        }),
-        prisma.paiement.aggregate({
-          _sum: { montant: true },
-          where: { annee: filtres.annee, location: { box: { bienId: bien.id } } },
-        }),
-      ]);
-
-      const intervallesParBox: IntervalleOccupation[][] = bien.boxes.map((box) =>
-        box.locations.map((l) => ({ debut: l.dateEntree, fin: l.dateFin })),
-      );
-
-      const taxeFonciere = bien.taxeFonciere.toNumber();
-      const assurance = bien.assurance.toNumber();
-      const montantEmprunt = bien.montantEmprunt?.toNumber() ?? null;
-      const tauxEmprunt = bien.tauxEmprunt?.toNumber() ?? null;
-      const mensualiteEmprunt = bien.mensualiteEmprunt?.toNumber() ?? null;
-      const dureeEmprunt = bien.dureeEmprunt ?? null;
-      const valeurEstimee = bien.valeurEstimee?.toNumber() ?? null;
-
-      const revenusAnnuel = revenusAnnuelAgg._sum.montant?.toNumber() ?? 0;
-      const chargesFixesAnnuelles = taxeFonciere + assurance;
-      const chargesVariablesAnnuelles = chargesVariablesDocs
-        .filter((d) => d.bienId === bien.id)
-        .reduce((acc, d) => acc + (d.chargeMontant?.toNumber() ?? 0), 0);
-      const mensualitesAnnuelles = (mensualiteEmprunt ?? 0) * 12;
-
-      return {
-        bienId: bien.id,
-        bienNom: bien.nom,
-        montantEmprunt,
-        tauxEmprunt,
-        mensualiteEmprunt,
-        dureeEmprunt,
-        etatEmprunt: calculerEtatEmprunt({
-          montantEmprunt: montantEmprunt ?? 0,
-          tauxEmprunt: tauxEmprunt ?? 0,
-          mensualiteEmprunt: mensualiteEmprunt ?? 0,
-          dateDebutEmprunt: bien.dateDebutEmprunt ?? new Date(),
-          dureeEmprunt: dureeEmprunt ?? 0,
-        }),
-        revenusMensuel: revenusMensuelAgg._sum.montant?.toNumber() ?? 0,
-        revenusAnnuel,
-        tauxOccupation: calculerTauxOccupation(intervallesParBox, filtres.annee, bien.boxes.length),
-        chargesFixesAnnuelles,
-        chargesVariablesAnnuelles,
-        valeurEstimee,
-        rentabiliteBrute: calculerRentabiliteBrute(revenusAnnuel, valeurEstimee),
-        rentabiliteNette: calculerRentabiliteNette(
-          revenusAnnuel,
-          chargesFixesAnnuelles + chargesVariablesAnnuelles,
-          mensualitesAnnuelles,
-          valeurEstimee,
-        ),
-        cashFlowMensuel: calculerCashFlowMensuel(
-          revenusMensuelAgg._sum.montant?.toNumber() ?? 0,
-          mensualiteEmprunt ?? 0,
-          (chargesFixesAnnuelles + chargesVariablesAnnuelles) / 12,
-        ),
-      };
+  // Revenus par bien — 2 groupBy + résolution locationId→bienId remplacent N×2 aggregates
+  const [revenusMensuelGroupBien, revenusAnnuelGroupBien] = await Promise.all([
+    prisma.paiement.groupBy({
+      by: ["locationId"],
+      _sum: { montant: true },
+      where: { mois: filtres.mois, annee: filtres.annee, location: { box: { bienId: { in: bienIds } } } },
+    }).then(async (rows) => {
+      if (rows.length === 0) return new Map<number, number>();
+      const locs = await prisma.location.findMany({
+        where: { id: { in: rows.map((r) => r.locationId) } },
+        select: { id: true, box: { select: { bienId: true } } },
+      });
+      const result = new Map<number, number>();
+      for (const row of rows) {
+        const loc = locs.find((l) => l.id === row.locationId);
+        if (!loc) continue;
+        result.set(loc.box.bienId, (result.get(loc.box.bienId) ?? 0) + (row._sum.montant?.toNumber() ?? 0));
+      }
+      return result;
     }),
-  );
+    prisma.paiement.groupBy({
+      by: ["locationId"],
+      _sum: { montant: true },
+      where: { annee: filtres.annee, location: { box: { bienId: { in: bienIds } } } },
+    }).then(async (rows) => {
+      if (rows.length === 0) return new Map<number, number>();
+      const locs = await prisma.location.findMany({
+        where: { id: { in: rows.map((r) => r.locationId) } },
+        select: { id: true, box: { select: { bienId: true } } },
+      });
+      const result = new Map<number, number>();
+      for (const row of rows) {
+        const loc = locs.find((l) => l.id === row.locationId);
+        if (!loc) continue;
+        result.set(loc.box.bienId, (result.get(loc.box.bienId) ?? 0) + (row._sum.montant?.toNumber() ?? 0));
+      }
+      return result;
+    }),
+  ]);
+
+  // Détail par bien
+  const detailsBiens: DetailBienFinances[] = biensActifs.map((bien) => {
+    const intervallesParBox: IntervalleOccupation[][] = bien.boxes.map((box) =>
+      box.locations.map((l) => ({ debut: l.dateEntree, fin: l.dateFin })),
+    );
+
+    const taxeFonciere = bien.taxeFonciere.toNumber();
+    const assurance = bien.assurance.toNumber();
+    const montantEmprunt = bien.montantEmprunt?.toNumber() ?? null;
+    const tauxEmprunt = bien.tauxEmprunt?.toNumber() ?? null;
+    const mensualiteEmprunt = bien.mensualiteEmprunt?.toNumber() ?? null;
+    const dureeEmprunt = bien.dureeEmprunt ?? null;
+    const valeurEstimee = bien.valeurEstimee?.toNumber() ?? null;
+
+    const revenusMensuel = revenusMensuelGroupBien.get(bien.id) ?? 0;
+    const revenusAnnuel = revenusAnnuelGroupBien.get(bien.id) ?? 0;
+    const chargesFixesAnnuelles = taxeFonciere + assurance;
+    const chargesVariablesAnnuelles = chargesVariablesDocs
+      .filter((d) => d.bienId === bien.id)
+      .reduce((acc, d) => acc + (d.chargeMontant?.toNumber() ?? 0), 0);
+    const mensualitesAnnuelles = (mensualiteEmprunt ?? 0) * 12;
+
+    return {
+      bienId: bien.id,
+      bienNom: bien.nom,
+      montantEmprunt,
+      tauxEmprunt,
+      mensualiteEmprunt,
+      dureeEmprunt,
+      etatEmprunt: calculerEtatEmprunt({
+        montantEmprunt: montantEmprunt ?? 0,
+        tauxEmprunt: tauxEmprunt ?? 0,
+        mensualiteEmprunt: mensualiteEmprunt ?? 0,
+        dateDebutEmprunt: bien.dateDebutEmprunt ?? new Date(),
+        dureeEmprunt: dureeEmprunt ?? 0,
+      }),
+      revenusMensuel,
+      revenusAnnuel,
+      tauxOccupation: calculerTauxOccupation(intervallesParBox, filtres.annee, bien.boxes.length),
+      chargesFixesAnnuelles,
+      chargesVariablesAnnuelles,
+      valeurEstimee,
+      rentabiliteBrute: calculerRentabiliteBrute(revenusAnnuel, valeurEstimee),
+      rentabiliteNette: calculerRentabiliteNette(
+        revenusAnnuel,
+        chargesFixesAnnuelles + chargesVariablesAnnuelles,
+        mensualitesAnnuelles,
+        valeurEstimee,
+      ),
+      cashFlowMensuel: calculerCashFlowMensuel(
+        revenusMensuel,
+        mensualiteEmprunt ?? 0,
+        (chargesFixesAnnuelles + chargesVariablesAnnuelles) / 12,
+      ),
+    };
+  });
 
   // Graphique 12 mois : revenus réellement encaissés vs charges totales
   // (fixes mensualisées + variables du mois), sur l'année sélectionnée.

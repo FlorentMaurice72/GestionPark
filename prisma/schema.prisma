@@ -68,6 +68,7 @@ model Box {
   locations  Location[]
 
   @@unique([bienId, numero])
+  @@index([statut])
   @@map("boxes")
 }
 
@@ -102,6 +103,7 @@ model Locataire {
   utilisateurId Int        @map("utilisateur_id")
   admin         Admin      @relation(fields: [utilisateurId], references: [id], onDelete: Restrict)
 
+  @@index([statut])
   @@map("locataires")
 }
 
@@ -149,6 +151,7 @@ model Location {
   relances  Relance[]
   rappels   Rappel[]
 
+  @@index([statut])
   @@map("locations")
 }
 
@@ -171,6 +174,7 @@ model Paiement {
 
   location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
 
+  @@index([mois, annee])
   @@map("paiements")
 }
 
@@ -307,6 +311,7 @@ model TransactionNonIdentifiee {
   utilisateurId Int      @map("utilisateur_id")
   admin         Admin    @relation(fields: [utilisateurId], references: [id], onDelete: Restrict)
 
+  @@index([utilisateurId])
   @@map("transactions_non_identifiees")
 }
 
@@ -345,6 +350,7 @@ model Rappel {
   admin    Admin     @relation(fields: [adminId], references: [id], onDelete: Cascade)
   location Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
 
+  @@index([traitee, dateRappel])
   @@map("rappels")
 }
 
