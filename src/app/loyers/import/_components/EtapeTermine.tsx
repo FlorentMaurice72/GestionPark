@@ -4,6 +4,7 @@ export interface ResultatImportAffichage {
   total: number;
   parBien: { label: string; count: number }[];
   nonIdentifies: number;
+  doublons: number;
 }
 
 interface Props {
@@ -24,6 +25,12 @@ export function EtapeTermine({ resultat, onNouvelImport }: Props) {
         <p className="mt-2 text-sm text-orange-700 dark:text-orange-300">
           {resultat.nonIdentifies} transaction{resultat.nonIdentifies > 1 ? "s" : ""} non identifiée
           {resultat.nonIdentifies > 1 ? "s" : ""}, laissée{resultat.nonIdentifies > 1 ? "s" : ""} de côté.
+        </p>
+      )}
+      {resultat.doublons > 0 && (
+        <p className="mt-2 text-sm text-orange-700 dark:text-orange-300">
+          {resultat.doublons} ligne{resultat.doublons > 1 ? "s" : ""} en doublon ignorée
+          {resultat.doublons > 1 ? "s" : ""} (même bail, même mois).
         </p>
       )}
 
