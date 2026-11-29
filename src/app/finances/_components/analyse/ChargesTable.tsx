@@ -42,13 +42,13 @@ export function ChargesTable({ charges }: { charges: LigneCharge[] }) {
         </div>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
-          <table className="w-full min-w-[560px] text-sm">
+          <table className="w-full min-w-[380px] text-sm sm:min-w-[560px]">
             <thead>
               <tr className="border-b border-neutral-200 text-left text-xs font-medium text-neutral-500 dark:border-neutral-800">
                 <th scope="col" className="px-4 py-3">Date</th>
                 <th scope="col" className="px-4 py-3">Bien</th>
                 <th scope="col" className="px-4 py-3">Type</th>
-                <th scope="col" className="px-4 py-3">Description</th>
+                <th scope="col" className="hidden px-4 py-3 sm:table-cell">Description</th>
                 <th scope="col" className="px-4 py-3">Montant</th>
               </tr>
             </thead>
@@ -58,16 +58,17 @@ export function ChargesTable({ charges }: { charges: LigneCharge[] }) {
                   <td className="px-4 py-3">{formaterDate(c.dateDocument)}</td>
                   <td className="px-4 py-3">{c.bienNom}</td>
                   <td className="px-4 py-3">{libelleTypeDocument(c.type)}</td>
-                  <td className="px-4 py-3 text-neutral-500">{c.description ?? "—"}</td>
+                  <td className="hidden px-4 py-3 text-neutral-500 sm:table-cell">{c.description ?? "—"}</td>
                   <td className="px-4 py-3">{formaterMontant(c.chargeMontant)}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
               <tr className="border-t border-neutral-200 font-medium dark:border-neutral-800">
-                <td className="px-4 py-3" colSpan={4}>
+                <td className="px-4 py-3" colSpan={3}>
                   Total
                 </td>
+                <td className="hidden px-4 py-3 sm:table-cell" />
                 <td className="px-4 py-3">{formaterMontant(total)}</td>
               </tr>
             </tfoot>

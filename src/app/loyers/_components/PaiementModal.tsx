@@ -34,7 +34,7 @@ export function PaiementModal({ locationId, locataireLabel, boxNumero, mois, ann
       <button
         type="button"
         onClick={() => setOuvert(true)}
-        className="rounded-md border border-neutral-300 px-2 py-1 text-xs font-medium hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
+        className="rounded-md border border-neutral-300 px-3 py-2 text-sm font-medium hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
       >
         Ajouter un paiement
       </button>

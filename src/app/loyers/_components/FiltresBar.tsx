@@ -64,7 +64,7 @@ export function FiltresBar({
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-4 rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
+    <div className="flex flex-nowrap items-end gap-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:flex-wrap">
       <div>
         <label className="mb-1 block text-xs font-medium text-neutral-500">Vue</label>
         <select
@@ -88,7 +88,7 @@ export function FiltresBar({
             type="button"
             onClick={allerMoisPrecedent}
             aria-label="Mois précédent"
-            className="rounded-md border border-neutral-300 px-2 py-1.5 text-sm hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="rounded-md border border-neutral-300 px-3 py-2.5 text-sm hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
           >
             ←
           </button>
@@ -99,7 +99,7 @@ export function FiltresBar({
             type="button"
             onClick={allerMoisSuivant}
             aria-label="Mois suivant"
-            className="rounded-md border border-neutral-300 px-2 py-1.5 text-sm hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="rounded-md border border-neutral-300 px-3 py-2.5 text-sm hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
           >
             →
           </button>

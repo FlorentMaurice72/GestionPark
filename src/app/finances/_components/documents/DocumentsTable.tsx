@@ -18,14 +18,14 @@ export function DocumentsTable({ documents }: { documents: DocumentListItem[] })
 
   return (
     <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
-      <table className="w-full min-w-[720px] text-sm">
+      <table className="w-full min-w-[480px] text-sm sm:min-w-[720px]">
         <thead>
           <tr className="border-b border-neutral-200 text-left text-xs font-medium text-neutral-500 dark:border-neutral-800">
             <th scope="col" className="px-4 py-3">Date</th>
             <th scope="col" className="px-4 py-3">Type</th>
             <th scope="col" className="px-4 py-3">Nom</th>
-            <th scope="col" className="px-4 py-3">Bien</th>
-            <th scope="col" className="px-4 py-3">Locataire</th>
+            <th scope="col" className="hidden px-4 py-3 sm:table-cell">Bien</th>
+            <th scope="col" className="hidden px-4 py-3 sm:table-cell">Locataire</th>
             <th scope="col" className="px-4 py-3">Montant</th>
             <th scope="col" className="px-4 py-3">Actions</th>
           </tr>
@@ -43,8 +43,8 @@ export function DocumentsTable({ documents }: { documents: DocumentListItem[] })
                 {doc.nomFichier}
                 {doc.description && <p className="text-xs text-neutral-500">{doc.description}</p>}
               </td>
-              <td className="px-4 py-3">{doc.bienNom}</td>
-              <td className="px-4 py-3">{doc.locataireNom ?? "—"}</td>
+              <td className="hidden px-4 py-3 sm:table-cell">{doc.bienNom}</td>
+              <td className="hidden px-4 py-3 sm:table-cell">{doc.locataireNom ?? "—"}</td>
               <td className="px-4 py-3">{doc.chargeMontant !== null ? formaterMontant(doc.chargeMontant) : "—"}</td>
               <td className="px-4 py-3">
                 <LigneDocumentActions id={doc.id} nomFichier={doc.nomFichier} contenuTexte={doc.contenuTexte} aUnFichierReel={doc.aUnFichierReel} />

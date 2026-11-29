@@ -136,7 +136,8 @@ function RevisionRows({
   variant: "retard" | "avenir";
 }) {
   return (
-    <table className="w-full text-sm">
+    <div className="overflow-x-auto">
+    <table className="w-full min-w-[640px] text-sm">
       <thead>
         <tr className="border-b border-neutral-100 dark:border-neutral-800">
           <th className="px-4 py-3 text-left text-xs font-semibold text-neutral-500">Locataire · Bien</th>
@@ -210,5 +211,6 @@ function RevisionRows({
         })}
       </tbody>
     </table>
+    </div>
   );
 }
