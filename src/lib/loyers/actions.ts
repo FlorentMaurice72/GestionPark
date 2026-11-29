@@ -35,6 +35,10 @@ export async function creerPaiement(
   if (typeof datePaiement !== "string" || !datePaiement) {
     return { success: false, error: "Date invalide." };
   }
+  const dateParsee = new Date(datePaiement);
+  if (isNaN(dateParsee.getTime())) {
+    return { success: false, error: "Date invalide." };
+  }
   if (typeof mode !== "string" || !mode.trim()) {
     return { success: false, error: "Mode de paiement requis." };
   }
@@ -56,7 +60,7 @@ export async function creerPaiement(
       mois,
       annee,
       montant,
-      datePaiement: new Date(datePaiement),
+      datePaiement: dateParsee,
       mode: mode.trim(),
     },
   });

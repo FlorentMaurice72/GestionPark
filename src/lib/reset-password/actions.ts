@@ -15,8 +15,9 @@ export interface ActionState {
 const DUREE_VALIDITE_MS = 60 * 60 * 1000;
 
 async function origineRequete(): Promise<string> {
+  if (process.env.NEXTAUTH_URL) return process.env.NEXTAUTH_URL.replace(/\/$/, "");
   const enTetes = await headers();
-  const hote = enTetes.get("host");
+  const hote = enTetes.get("host") ?? "localhost:3000";
   const protocole = process.env.NODE_ENV === "production" ? "https" : "http";
   return `${protocole}://${hote}`;
 }

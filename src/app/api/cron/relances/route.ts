@@ -55,10 +55,8 @@ export async function GET(req: Request) {
 
   for (const loc of locations) {
     const admin = loc.box.bien.admin;
-    const trialActif =
-      admin.subscriptionStatus === "trialing" && admin.trialEndsAt
-        ? new Date(admin.trialEndsAt) > now
-        : false;
+    const enEssai = admin.subscriptionStatus === "trialing" || admin.subscriptionStatus === "trial";
+    const trialActif = enEssai && admin.trialEndsAt ? new Date(admin.trialEndsAt) > now : false;
     const abonnementActif = admin.subscriptionStatus === "active" || trialActif;
     if (!abonnementActif) { skipped++; continue; }
 

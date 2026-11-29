@@ -166,8 +166,7 @@ export async function archiverLocataire(_prevState: ActionState, formData: FormD
       data: { statut: "archivé", dateArchivage: new Date() },
     });
 
-    const locationActive = locataire.locations[0];
-    if (locationActive) {
+    for (const locationActive of locataire.locations) {
       await tx.location.update({
         where: { id: locationActive.id },
         data: { statut: "terminé", dateFin: new Date() },

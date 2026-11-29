@@ -58,8 +58,7 @@ model Bien {
 model Box {
   id         Int      @id @default(autoincrement())
   bienId     Int      @map("bien_id")
-  // Unicité globale tous biens confondus (décision produit confirmée).
-  numero     String   @unique
+  numero     String
   superficie Decimal  @db.Decimal(10, 2)
   // "loué" | "vacant"
   statut     String   @default("vacant")
@@ -68,6 +67,7 @@ model Box {
   bien       Bien       @relation(fields: [bienId], references: [id], onDelete: Cascade)
   locations  Location[]
 
+  @@unique([bienId, numero])
   @@map("boxes")
 }
 

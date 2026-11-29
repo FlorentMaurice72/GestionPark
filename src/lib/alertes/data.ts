@@ -21,7 +21,7 @@ export async function getAlertesData(userId: number): Promise<{
   const mois = aujourd.getMonth() + 1;
   const annee = aujourd.getFullYear();
 
-  const [rappels, locations, paiementsCeMois] = await Promise.all([
+  const [rappels, locations, paiementsCeMois, importCeMois] = await Promise.all([
     prisma.rappel.findMany({
       where: { adminId: userId },
       orderBy: { dateRappel: "asc" },
@@ -36,6 +36,10 @@ export async function getAlertesData(userId: number): Promise<{
     prisma.paiement.findMany({
       where: { mois, annee, location: { box: { bien: { utilisateurId: userId } } } },
       select: { locationId: true },
+    }),
+    prisma.paiement.findFirst({
+      where: { mois, annee, source: "import_csv", location: { box: { bien: { utilisateurId: userId } } } },
+      select: { id: true },
     }),
   ]);
 
@@ -57,7 +61,7 @@ export async function getAlertesData(userId: number): Promise<{
   }
 
   for (const loc of locations) {
-    if (!payes.has(loc.id)) {
+    if (!payes.has(loc.id) && importCeMois) {
       const nom = `${loc.locataire.prenom} ${loc.locataire.nom}`;
       const d = new Date(annee, mois - 1, 5);
       items.push({

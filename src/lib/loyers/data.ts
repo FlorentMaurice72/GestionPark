@@ -87,7 +87,7 @@ export async function getLoyersPageData(filtres: LoyersFiltres, userId: number):
         locataire: true,
       },
     }),
-    prisma.location.aggregate({ _min: { dateEntree: true } }),
+    prisma.location.aggregate({ _min: { dateEntree: true }, where: { box: { bien: { utilisateurId: userId } } } }),
   ]);
 
   const locationIds = locationsActives.map((l) => l.id);
