@@ -169,6 +169,8 @@ model Location {
   rappels   Rappel[]
 
   @@index([statut])
+  // Partial unique index "locations_box_actif_unique" sur (box_id) WHERE statut='actif'
+  // défini en SQL dans la migration 20261129000005 (non supporté nativement par Prisma).
   @@map("locations")
 }
 
@@ -191,6 +193,7 @@ model Paiement {
 
   location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
 
+  @@unique([locationId, mois, annee, source])
   @@index([mois, annee])
   @@map("paiements")
 }
