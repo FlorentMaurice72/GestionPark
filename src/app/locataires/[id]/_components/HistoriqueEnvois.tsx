@@ -2,6 +2,7 @@
 import { useActionState } from "react";
 import { envoyerAvisLoyer } from "@/lib/loyers/avis-actions";
 import { envoyerQuittanceManuellement } from "@/lib/loyers/quittance-actions";
+import { declencherRelanceManuellement, type RelanceManuellleState } from "@/lib/relances/actions";
 import type { EnvoyerAvisState } from "@/lib/loyers/avis-actions";
 import type { EnvoyerQuittanceState } from "@/lib/loyers/quittance-actions";
 import type { RelanceItem, PaiementMois } from "@/lib/locataires/data";
@@ -92,15 +93,53 @@ export function HistoriqueEnvois({ locationId, relances, paiementsParMois }: Pro
     envoyerQuittanceManuellement,
     { success: false },
   );
+  const [relanceState, relanceAction, relancePending] = useActionState<RelanceManuellleState, FormData>(
+    declencherRelanceManuellement,
+    { success: false },
+  );
+
+  // Prochain niveau à envoyer (basé sur les relances du mois en cours)
+  const relancesCeMois = relancesImpaye.filter((r) => {
+    const d = new Date(r.dateEnvoi);
+    return d.getMonth() + 1 === moisActuel && d.getFullYear() === anneeActuelle;
+  });
+  const maxNiveauCeMois = relancesCeMois.length > 0
+    ? Math.max(...relancesCeMois.map((r) => r.niveau))
+    : 0;
+  const prochainNiveau = maxNiveauCeMois < 3 ? maxNiveauCeMois + 1 : null;
 
   return (
     <div className="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
       <h2 className="mb-4 text-sm font-semibold text-neutral-900 dark:text-neutral-100">Courriers envoyés</h2>
 
       <div className="flex flex-col gap-5">
-        {/* ── Relances impayés (feature 3) ── */}
+        {/* ── Relances impayés ── */}
         <section>
-          <SectionHeader titre="Relances impayés" count={relancesImpaye.length} />
+          <SectionHeader
+            titre="Relances impayés"
+            count={relancesImpaye.length}
+            action={
+              prochainNiveau !== null ? (
+                <form action={relanceAction}>
+                  <input type="hidden" name="locationId" value={locationId} />
+                  <EnvoiButton
+                    pending={relancePending}
+                    label={`Envoyer relance N${prochainNiveau}`}
+                  />
+                </form>
+              ) : undefined
+            }
+          />
+          {relanceState.error && (
+            <p className="mt-1 text-xs text-red-600 dark:text-red-400">{relanceState.error}</p>
+          )}
+          {relanceState.success && (
+            <p className="mt-1 text-xs text-green-600 dark:text-green-400">
+              {relanceState.emailEnvoye
+                ? `Relance N${relanceState.niveau} envoyée par email.`
+                : `Relance N${relanceState.niveau} tracée (email non configuré ou indisponible).`}
+            </p>
+          )}
           <div className="mt-2">
             {relancesImpaye.length === 0 ? (
               <p className="text-xs text-neutral-400">Aucune relance envoyée.</p>
