@@ -200,6 +200,8 @@ model Relance {
   // "email" | "sms"
   canal        String
   contenuTexte String   @map("contenu_texte")
+  // Niveau d'escalade : 1 (J+5 rappel), 2 (J+15 ferme), 3 (J+30 urgent)
+  niveau       Int      @default(1)
 
   location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
 
