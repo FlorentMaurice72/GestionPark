@@ -24,6 +24,7 @@ export interface TuileBox {
   typeBail: string | null;
   moyenPaiement: string | null;
   groupeBailId: string | null;
+  niveauRelance: number | null;
 }
 
 export interface GrilleBien {
@@ -54,6 +55,7 @@ export async function getGrilleParcData(
   importFaitCeMois: boolean,
 ): Promise<GrilleBien[]> {
   const today = new Date();
+  const debutMois = new Date(annee, mois - 1, 1);
 
   const biens = await prisma.bien.findMany({
     where: { statut: "actif", utilisateurId: userId },
@@ -72,6 +74,12 @@ export async function getGrilleParcData(
               paiements: {
                 where: { mois, annee },
                 select: { montant: true },
+              },
+              relances: {
+                where: { canal: "email", dateEnvoi: { gte: debutMois } },
+                orderBy: { niveau: "desc" },
+                take: 1,
+                select: { niveau: true },
               },
             },
           },
@@ -117,6 +125,7 @@ export async function getGrilleParcData(
         typeBail: loc?.typeBail ?? null,
         moyenPaiement: loc?.moyenPaiement ?? null,
         groupeBailId: loc?.groupeBailId ?? null,
+        niveauRelance: loc?.relances[0]?.niveau ?? null,
       };
     }),
   }));

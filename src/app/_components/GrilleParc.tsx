@@ -279,6 +279,11 @@ export function GrilleParc({ biens, importFaitCeMois, mois, annee }: Props) {
                     + Louer
                   </span>
                 )}
+                {tuile.statutTuile === "loue_impaye" && tuile.niveauRelance !== null && (
+                  <span className="mt-1 inline-flex self-start rounded-full bg-red-200 px-1.5 py-0.5 text-[9px] font-bold text-red-800 dark:bg-red-900/60 dark:text-red-300">
+                    N{tuile.niveauRelance}
+                  </span>
+                )}
               </button>
             );
           })}
