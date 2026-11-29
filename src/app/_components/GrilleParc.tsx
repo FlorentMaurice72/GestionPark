@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition, useActionState } from "react";
 import type { GrilleBien, StatutTuile, TuileBox } from "@/lib/grille/data";
 import { BoutonTelechargerBail } from "@/app/locataires/[id]/_components/BoutonTelechargerBail";
+import { enregistrerPaiementRapide, type PaiementRapideState } from "@/lib/paiements/actions";
+import { resilierLocation, type ResilierState } from "@/lib/locations/resilier-actions";
 
 const fmtDate = (d: Date) =>
   new Date(d).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -45,14 +47,75 @@ type FiltreStatut = "tous" | StatutTuile;
 interface Props {
   biens: GrilleBien[];
   importFaitCeMois: boolean;
+  mois: number;
+  annee: number;
 }
 
-export function GrilleParc({ biens, importFaitCeMois }: Props) {
+export function GrilleParc({ biens, importFaitCeMois, mois, annee }: Props) {
   const [bienId, setBienId] = useState<number | null>(null);
   const [filtreStatut, setFiltreStatut] = useState<FiltreStatut>("tous");
   const [recherche, setRecherche] = useState("");
   const [drawer, setDrawer] = useState<TuileBox | null>(null);
   const [copie, setCopie] = useState<"code" | "badge" | null>(null);
+
+  // Paiement rapide
+  const [showPaiementForm, setShowPaiementForm] = useState(false);
+  const [montantPaiement, setMontantPaiement] = useState("");
+  const [modePaiement, setModePaiement] = useState("virement");
+  const [paiementState, paiementAction] = useActionState<PaiementRapideState, FormData>(
+    enregistrerPaiementRapide,
+    { success: false },
+  );
+  const [isPaiementPending, startPaiementTransition] = useTransition();
+
+  // Résiliation
+  const [confirmResilier, setConfirmResilier] = useState(false);
+  const [resilierState, resilierAction] = useActionState<ResilierState, FormData>(
+    resilierLocation,
+    { success: false },
+  );
+  const [isResilierPending, startResilierTransition] = useTransition();
+
+  function ouvrirDrawer(tuile: TuileBox) {
+    setDrawer(tuile);
+    setShowPaiementForm(false);
+    setMontantPaiement(
+      tuile.loyerActuel !== null && tuile.montantRecu !== null
+        ? String(Math.max(0, tuile.loyerActuel - tuile.montantRecu))
+        : String(tuile.loyerActuel ?? ""),
+    );
+    setModePaiement("virement");
+    setConfirmResilier(false);
+  }
+
+  function fermerDrawer() {
+    setDrawer(null);
+    setShowPaiementForm(false);
+    setConfirmResilier(false);
+  }
+
+  function soumettreRapide(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    startPaiementTransition(async () => {
+      const result = await enregistrerPaiementRapide({ success: false }, fd);
+      if (result.success) {
+        setShowPaiementForm(false);
+        setDrawer(null);
+      }
+    });
+  }
+
+  function soumettreResilier(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    startResilierTransition(async () => {
+      const result = await resilierLocation({ success: false }, fd);
+      if (result.success) {
+        fermerDrawer();
+      }
+    });
+  }
 
   const toutesLesTuiles: TuileBox[] = biens.flatMap((b) => b.boxes);
 
@@ -84,7 +147,7 @@ export function GrilleParc({ biens, importFaitCeMois }: Props) {
     if (tuile.statutTuile === "vacant") {
       window.location.href = `/locations/nouvelle?boxId=${tuile.boxId}`;
     } else {
-      setDrawer(tuile);
+      ouvrirDrawer(tuile);
     }
   }
 
@@ -228,14 +291,14 @@ export function GrilleParc({ biens, importFaitCeMois }: Props) {
           {/* Overlay */}
           <div
             className="fixed inset-0 z-40 bg-black/40 dark:bg-black/60"
-            onClick={() => setDrawer(null)}
+            onClick={fermerDrawer}
             aria-hidden
           />
 
           {/* Panneau */}
           <div
             role="dialog"
-            aria-label={`Détail box ${drawer.boxNumero}`}
+            aria-label={`Détail lot ${drawer.boxNumero}`}
             className="fixed inset-y-0 right-0 z-50 flex w-80 flex-col overflow-y-auto bg-white shadow-2xl dark:bg-neutral-900 sm:w-96"
           >
             {/* Header */}
@@ -255,7 +318,7 @@ export function GrilleParc({ biens, importFaitCeMois }: Props) {
               </div>
               <button
                 type="button"
-                onClick={() => setDrawer(null)}
+                onClick={fermerDrawer}
                 className="rounded-md p-1 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
                 aria-label="Fermer"
               >
@@ -441,10 +504,120 @@ export function GrilleParc({ biens, importFaitCeMois }: Props) {
                     >
                       Fiche locataire →
                     </a>
+
+                    {/* Enregistrer un paiement */}
+                    {!showPaiementForm ? (
+                      <button
+                        type="button"
+                        onClick={() => setShowPaiementForm(true)}
+                        className="inline-flex items-center justify-center rounded-md bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300"
+                      >
+                        + Enregistrer un paiement
+                      </button>
+                    ) : (
+                      <form onSubmit={soumettreRapide} className="rounded-md border border-neutral-200 p-3 dark:border-neutral-700">
+                        <p className="mb-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                          Paiement manuel — {new Date().toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}
+                        </p>
+                        <input type="hidden" name="locationId" value={drawer.locationId} />
+                        <input type="hidden" name="mois" value={mois} />
+                        <input type="hidden" name="annee" value={annee} />
+                        <div className="mb-2 flex gap-2">
+                          <div className="flex-1">
+                            <label className="mb-1 block text-[10px] font-medium uppercase text-neutral-500 dark:text-neutral-400">
+                              Montant (€)
+                            </label>
+                            <input
+                              type="number"
+                              name="montant"
+                              min="0.01"
+                              step="0.01"
+                              value={montantPaiement}
+                              onChange={(e) => setMontantPaiement(e.target.value)}
+                              className="w-full rounded border border-neutral-300 px-2 py-1 text-sm dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+                              required
+                            />
+                          </div>
+                          <div className="flex-1">
+                            <label className="mb-1 block text-[10px] font-medium uppercase text-neutral-500 dark:text-neutral-400">
+                              Mode
+                            </label>
+                            <select
+                              name="mode"
+                              value={modePaiement}
+                              onChange={(e) => setModePaiement(e.target.value)}
+                              className="w-full rounded border border-neutral-300 px-2 py-1 text-sm dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+                            >
+                              <option value="virement">Virement</option>
+                              <option value="prelevement">Prélèvement</option>
+                              <option value="cheque">Chèque</option>
+                              <option value="especes">Espèces</option>
+                            </select>
+                          </div>
+                        </div>
+                        {paiementState.error && (
+                          <p className="mb-2 text-xs text-red-600 dark:text-red-400">{paiementState.error}</p>
+                        )}
+                        <div className="flex gap-2">
+                          <button
+                            type="submit"
+                            disabled={isPaiementPending}
+                            className="flex-1 rounded bg-neutral-900 px-2 py-1.5 text-xs font-medium text-white hover:bg-neutral-700 disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900"
+                          >
+                            {isPaiementPending ? "Enregistrement…" : "Confirmer"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setShowPaiementForm(false)}
+                            className="rounded border border-neutral-300 px-2 py-1.5 text-xs text-neutral-600 hover:bg-neutral-50 dark:border-neutral-600 dark:text-neutral-400"
+                          >
+                            Annuler
+                          </button>
+                        </div>
+                      </form>
+                    )}
+
+                    {/* Résilier / Libérer le lot */}
+                    {!confirmResilier ? (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmResilier(true)}
+                        className="inline-flex items-center justify-center rounded-md border border-red-200 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/40"
+                      >
+                        Résilier / Libérer le lot
+                      </button>
+                    ) : (
+                      <form onSubmit={soumettreResilier} className="rounded-md border border-red-200 bg-red-50 p-3 dark:border-red-800 dark:bg-red-950/30">
+                        <p className="mb-1 text-xs font-semibold text-red-700 dark:text-red-400">
+                          Confirmer la résiliation ?
+                        </p>
+                        <p className="mb-2 text-[10px] text-red-600 dark:text-red-500">
+                          Le bail sera terminé et le lot repassera en vacant.
+                          {drawer.groupeBailId && " Ce lot fait partie d'un bail multi-lots — les autres lots ne seront pas affectés."}
+                        </p>
+                        <input type="hidden" name="locationId" value={drawer.locationId} />
+                        {resilierState.error && (
+                          <p className="mb-2 text-xs text-red-700 dark:text-red-400">{resilierState.error}</p>
+                        )}
+                        <div className="flex gap-2">
+                          <button
+                            type="submit"
+                            disabled={isResilierPending}
+                            className="flex-1 rounded bg-red-700 px-2 py-1.5 text-xs font-medium text-white hover:bg-red-800 disabled:opacity-50"
+                          >
+                            {isResilierPending ? "En cours…" : "Confirmer la résiliation"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmResilier(false)}
+                            className="rounded border border-red-200 px-2 py-1.5 text-xs text-red-700 hover:bg-white dark:border-red-700 dark:text-red-400"
+                          >
+                            Annuler
+                          </button>
+                        </div>
+                      </form>
+                    )}
                   </div>
-                  <p className="mt-3 text-xs text-neutral-400 dark:text-neutral-600">
-                    Enregistrement de paiement et résiliation disponibles bientôt.
-                  </p>
                 </section>
               )}
             </div>

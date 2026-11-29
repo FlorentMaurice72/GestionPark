@@ -23,6 +23,7 @@ export interface TuileBox {
   numeroBadge: string | null;
   typeBail: string | null;
   moyenPaiement: string | null;
+  groupeBailId: string | null;
 }
 
 export interface GrilleBien {
@@ -115,6 +116,7 @@ export async function getGrilleParcData(
         numeroBadge: loc?.numeroBadge ?? null,
         typeBail: loc?.typeBail ?? null,
         moyenPaiement: loc?.moyenPaiement ?? null,
+        groupeBailId: loc?.groupeBailId ?? null,
       };
     }),
   }));

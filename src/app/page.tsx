@@ -156,7 +156,7 @@ export default async function DashboardPage({
 
         <ProchainesEcheances echeances={prochainesEcheances} />
 
-        <GrilleParc biens={grilleParcData} importFaitCeMois={data.importFaitCeMois} />
+        <GrilleParc biens={grilleParcData} importFaitCeMois={data.importFaitCeMois} mois={mois} annee={annee} />
 
         <GraphiqueLoyers12Mois points={data.historique} annee={data.annee} />
 
