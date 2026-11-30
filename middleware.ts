@@ -1,5 +1,6 @@
 import NextAuth from "next-auth";
 import { authConfig } from "@/lib/auth.config";
+import { NextResponse } from "next/server";
 
 const { auth } = NextAuth(authConfig);
 
@@ -36,7 +37,7 @@ export default auth(function middleware(req) {
 
   // Non connecté → page de connexion
   if (!session?.user) {
-    return Response.redirect(new URL("/login", nextUrl));
+    return NextResponse.redirect(new URL("/login", nextUrl));
   }
 
   // Routes exemptées du contrôle d'abonnement (facturation, Stripe, profil)
@@ -53,7 +54,7 @@ export default auth(function middleware(req) {
   if (status === "trial" && trialEndsAt && new Date(trialEndsAt) > new Date()) return;
 
   // Essai expiré ou abonnement inactif → page d'abonnement
-  return Response.redirect(new URL("/abonnement", nextUrl));
+  return NextResponse.redirect(new URL("/abonnement", nextUrl));
 });
 
 export const config = {
