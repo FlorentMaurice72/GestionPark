@@ -14,12 +14,11 @@ function loadCrisp(websiteId: string) {
   window.$crisp = [];
   window.CRISP_WEBSITE_ID = websiteId;
 
-  // Décaler le bouton Crisp au-dessus de la barre de navigation mobile (64px + marge)
-  if (!document.getElementById("crisp-mobile-offset")) {
-    const style = document.createElement("style");
-    style.id = "crisp-mobile-offset";
-    style.textContent = `@media (max-width: 767px) { #crisp-chatbox { bottom: 80px !important; } }`;
-    document.head.appendChild(style);
+  // Sur mobile, décaler le bouton Crisp au-dessus de la barre de navigation (64px + marge).
+  // On utilise l'API native $crisp (config avant chargement du script) — plus fiable
+  // que du CSS externe qui ne pénètre pas l'iframe de Crisp.
+  if (window.innerWidth < 768) {
+    window.$crisp.push(["config", "chat:offset", { bottom: 80 }]);
   }
 
   const script = document.createElement("script");
