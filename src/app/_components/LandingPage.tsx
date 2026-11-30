@@ -270,7 +270,7 @@ export function LandingPage() {
               {
                 icon: "⟳",
                 titre: "Import CSV bancaire",
-                desc: "Collez votre relevé Crédit Mutuel, BNP, LCL ou Société Générale. GestionPark identifie automatiquement les loyers et les affecte au bon locataire.",
+                desc: "Importez votre relevé Crédit Mutuel, BNP, LCL ou Société Générale. GestionPark identifie les loyers, les affecte automatiquement et détecte les doublons pour éviter les saisies en double.",
               },
               {
                 icon: "◎",
@@ -285,12 +285,17 @@ export function LandingPage() {
               {
                 icon: "✦",
                 titre: "Révision de loyer (IRL / ICC)",
-                desc: "GestionPark suit les dates de révision de chaque bail — IRL pour les logements, ICC pour les boxs commerciaux — et envoie un rappel automatique 30 jours avant l'échéance.",
+                desc: "GestionPark suit les dates de révision de chaque bail — ICC pour les boxs — et propose une révision guidée : ancien loyer, indice, nouveau montant calculé automatiquement, avec rappel 30 jours avant l'échéance.",
               },
               {
                 icon: "◑",
                 titre: "Rentabilité & statistiques",
                 desc: "Pour chaque bien : loyers mensuels, charges, résultat net, et évolution sur 12 mois. Des chiffres clairs pour prendre les bonnes décisions.",
+              },
+              {
+                icon: "▦",
+                titre: "Grille du parc",
+                desc: "Visualisez l'état de chaque box en un coup d'œil : vert = payé, rouge = impayé, gris = vacant. Idéal pour repérer les trous et les relances prioritaires.",
               },
             ].map((f) => (
               <div

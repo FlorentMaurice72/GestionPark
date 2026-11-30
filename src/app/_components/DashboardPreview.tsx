@@ -3,10 +3,10 @@
 import { useState } from "react";
 
 const ONGLETS = [
-  { id: "dashboard", label: "Dashboard",   icon: "⊞" },
-  { id: "locataires", label: "Locataires", icon: "◉" },
-  { id: "loyers",     label: "Loyers",     icon: "€"  },
-  { id: "biens",      label: "Biens",      icon: "◈" },
+  { id: "dashboard",  label: "Dashboard",   icon: "⊞" },
+  { id: "locataires", label: "Locataires",  icon: "◉" },
+  { id: "loyers",     label: "Loyers",      icon: "€"  },
+  { id: "grille",     label: "Grille",      icon: "▦" },
 ] as const;
 
 type Onglet = (typeof ONGLETS)[number]["id"];
@@ -22,12 +22,30 @@ const LOCATAIRES = [
 ];
 
 const LOYERS = [
-  { locataire: "Martin Dupont",  box: "A3", montant: 65,  date: "02 nov.", statut: "payé"       },
-  { locataire: "Sophie Bernard", box: "B1", montant: 70,  date: "03 nov.", statut: "payé"       },
-  { locataire: "Jean Moreau",    box: "A7", montant: 55,  date: "05 nov.", statut: "payé"       },
-  { locataire: "Pierre Leclerc", box: "A2", montant: 65,  date: "07 nov.", statut: "payé"       },
-  { locataire: "Isabelle Roy",   box: "C2", montant: 80,  date: "—",      statut: "impayé"     },
-  { locataire: "Nathalie Blanc", box: "B4", montant: 60,  date: "—",      statut: "impayé"     },
+  { locataire: "Martin Dupont",  box: "A3", montant: 65,  date: "02 nov.", statut: "payé",   relance: 0 },
+  { locataire: "Sophie Bernard", box: "B1", montant: 70,  date: "03 nov.", statut: "payé",   relance: 0 },
+  { locataire: "Jean Moreau",    box: "A7", montant: 55,  date: "05 nov.", statut: "payé",   relance: 0 },
+  { locataire: "Pierre Leclerc", box: "A2", montant: 65,  date: "07 nov.", statut: "payé",   relance: 0 },
+  { locataire: "Isabelle Roy",   box: "C2", montant: 80,  date: "—",      statut: "impayé", relance: 1 },
+  { locataire: "Nathalie Blanc", box: "B4", montant: 60,  date: "—",      statut: "impayé", relance: 2 },
+];
+
+type StatutBox = "payé" | "impayé" | "vacant";
+const COULEUR_BOX: Record<StatutBox, { bg: string; text: string; border: string }> = {
+  payé:    { bg: "#f0fdf4", text: "#16a34a", border: "#86efac" },
+  impayé:  { bg: "#fef2f2", text: "#dc2626", border: "#fca5a5" },
+  vacant:  { bg: "#f9fafb", text: "#9ca3af", border: "#e5e7eb" },
+};
+const BOXES_NORD: { id: string; statut: StatutBox }[] = [
+  { id: "A1", statut: "payé" }, { id: "A2", statut: "payé" }, { id: "A3", statut: "payé" },
+  { id: "A4", statut: "payé" }, { id: "A5", statut: "payé" }, { id: "A6", statut: "payé" },
+  { id: "A7", statut: "payé" }, { id: "A8", statut: "payé" }, { id: "A9", statut: "impayé" },
+  { id: "A10", statut: "vacant" },
+];
+const BOXES_CENTRE: { id: string; statut: StatutBox }[] = [
+  { id: "B1", statut: "payé" }, { id: "B2", statut: "payé" },
+  { id: "B3", statut: "payé" }, { id: "B4", statut: "impayé" },
+  { id: "B5", statut: "payé" }, { id: "B6", statut: "vacant" },
 ];
 
 const BIENS = [
@@ -135,7 +153,13 @@ function VueLoyers() {
             <div className="col-span-2 flex items-center gap-1.5">
               <div className={`h-1.5 w-1.5 rounded-full flex-shrink-0 ${l.statut === "payé" ? "bg-green-400" : "bg-red-400"}`} />
               <span className="text-neutral-700 truncate dark:text-neutral-200">{l.locataire}</span>
-              <span className="text-neutral-400">· {l.box}</span>
+              <span className="text-neutral-400 hidden sm:inline">· {l.box}</span>
+              {l.relance > 0 && (
+                <span className="rounded-full px-1.5 py-0.5 text-[8px] font-bold text-white flex-shrink-0"
+                  style={{ backgroundColor: l.relance === 1 ? "#F59E0B" : "#EF4444" }}>
+                  R{l.relance}
+                </span>
+              )}
             </div>
             <span className="font-semibold" style={{ color: l.statut === "payé" ? "#0097A7" : "#EF4444" }}>{l.montant} €</span>
             <span className="text-neutral-400">{l.date}</span>
@@ -156,43 +180,46 @@ function VueLoyers() {
   );
 }
 
-function VueBiens() {
+function VueGrille() {
+  const biens = [
+    { nom: "Entrepôt Nord", boxes: BOXES_NORD },
+    { nom: "Centre-Ville",  boxes: BOXES_CENTRE },
+  ];
   return (
     <div className="p-4 sm:p-5 space-y-3">
-      {BIENS.map((b) => {
-        const taux = Math.round((b.loues / b.total) * 100);
-        return (
-          <div key={b.nom} className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm dark:border-neutral-700 dark:bg-neutral-900">
-            <div className="flex items-start justify-between mb-2">
-              <div>
-                <p className="text-xs font-bold text-neutral-800 dark:text-neutral-100">{b.nom}</p>
-                <p className="text-[10px] text-neutral-400">{b.adresse}</p>
-              </div>
-              <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold text-white" style={{ backgroundColor: taux >= 85 ? "#0097A7" : "#F59E0B" }}>
-                {taux} %
-              </span>
-            </div>
-            <div className="grid grid-cols-3 gap-2 mb-3">
-              {[
-                { label: "Boxs total",  val: String(b.total) },
-                { label: "Loués",       val: String(b.loues) },
-                { label: "Loyers/mois", val: `${b.loyer} €`  },
-              ].map((s) => (
-                <div key={s.label} className="rounded bg-neutral-50 p-2 text-center dark:bg-neutral-800">
-                  <p className="text-sm font-bold" style={{ color: "#0047AB" }}>{s.val}</p>
-                  <p className="text-[9px] text-neutral-400">{s.label}</p>
+      {biens.map((bien) => (
+        <div key={bien.nom} className="rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900">
+          <p className="mb-2 text-xs font-semibold text-neutral-700 dark:text-neutral-200">{bien.nom}</p>
+          <div className="grid grid-cols-5 gap-1.5">
+            {bien.boxes.map((box) => {
+              const c = COULEUR_BOX[box.statut];
+              return (
+                <div
+                  key={box.id}
+                  className="flex flex-col items-center justify-center rounded-md border py-1.5"
+                  style={{ backgroundColor: c.bg, borderColor: c.border }}
+                >
+                  <span className="text-[9px] font-bold leading-none" style={{ color: c.text }}>{box.id}</span>
+                  <span className="text-[9px] mt-0.5" style={{ color: c.text }}>
+                    {box.statut === "payé" ? "✓" : box.statut === "impayé" ? "!" : "○"}
+                  </span>
                 </div>
-              ))}
-            </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
-              <div className="h-full rounded-full" style={{ width: `${taux}%`, background: "linear-gradient(to right, #0097A7, #0047AB)" }} />
-            </div>
-            <p className="mt-1 text-[9px] text-neutral-400">{b.loues}/{b.total} boxs occupés</p>
+              );
+            })}
           </div>
-        );
-      })}
-      <div className="rounded-lg border border-neutral-100 bg-neutral-50 p-3 text-center dark:border-neutral-800 dark:bg-neutral-900">
-        <p className="text-[10px] text-neutral-400">Total · 2 biens · 16 boxs · <strong style={{ color: "#0047AB" }}>920 €/mois</strong></p>
+        </div>
+      ))}
+      <div className="flex items-center justify-center gap-4 text-[9px]">
+        {(["payé", "impayé", "vacant"] as StatutBox[]).map((s) => {
+          const c = COULEUR_BOX[s];
+          const labels = { payé: "Payé", impayé: "Impayé", vacant: "Vacant" };
+          return (
+            <div key={s} className="flex items-center gap-1">
+              <div className="h-2.5 w-2.5 rounded-sm border" style={{ backgroundColor: c.bg, borderColor: c.border }} />
+              <span style={{ color: c.text }}>{labels[s]}</span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -346,7 +373,7 @@ export function DashboardPreview() {
             {ongletActif === "dashboard"  && <VueDashboard />}
             {ongletActif === "locataires" && <VueLocataires />}
             {ongletActif === "loyers"     && <VueLoyers />}
-            {ongletActif === "biens"      && <VueBiens />}
+            {ongletActif === "grille"     && <VueGrille />}
           </div>
         </div>
       </div>
