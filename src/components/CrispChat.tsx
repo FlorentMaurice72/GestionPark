@@ -9,38 +9,14 @@ declare global {
   }
 }
 
-function pushOffset(el: HTMLElement) {
-  el.style.setProperty("bottom", "80px", "important");
-}
-
-function applyMobileCrispOffset(box: HTMLElement) {
-  // Le container lui-même (si c'est lui qui est fixed)
-  pushOffset(box);
-  // Les iframes à l'intérieur (Crisp rend le launcher dans une iframe fixe)
-  box.querySelectorAll<HTMLElement>("iframe, div[class*='cc-']").forEach(pushOffset);
-}
-
 function loadCrisp(websiteId: string) {
   if (document.getElementById("crisp-script")) return;
   window.$crisp = [];
   window.CRISP_WEBSITE_ID = websiteId;
 
+  // Masquer le widget sur mobile : il chevauche la barre de navigation inférieure.
   if (window.innerWidth < 768) {
-    // Observateur de niveau 1 : attend que #crisp-chatbox apparaisse dans le DOM
-    const bodyObserver = new MutationObserver(() => {
-      const box = document.getElementById("crisp-chatbox");
-      if (!box) return;
-      bodyObserver.disconnect();
-
-      applyMobileCrispOffset(box);
-
-      // Observateur de niveau 2 : surveille les enfants ajoutés ensuite (iframes chargées tardivement)
-      const boxObserver = new MutationObserver(() => applyMobileCrispOffset(box));
-      boxObserver.observe(box, { childList: true, subtree: true });
-      setTimeout(() => boxObserver.disconnect(), 15000);
-    });
-    bodyObserver.observe(document.body, { childList: true, subtree: true });
-    setTimeout(() => bodyObserver.disconnect(), 15000);
+    window.$crisp.push(["do", "chat:hide"]);
   }
 
   const script = document.createElement("script");
