@@ -9,16 +9,29 @@ declare global {
   }
 }
 
+function applyMobileCrispOffset() {
+  const box = document.getElementById("crisp-chatbox");
+  if (!box) return false;
+  box.style.setProperty("bottom", "80px", "important");
+  return true;
+}
+
 function loadCrisp(websiteId: string) {
   if (document.getElementById("crisp-script")) return;
   window.$crisp = [];
   window.CRISP_WEBSITE_ID = websiteId;
 
-  // Sur mobile, décaler le bouton Crisp au-dessus de la barre de navigation (64px + marge).
-  // On utilise l'API native $crisp (config avant chargement du script) — plus fiable
-  // que du CSS externe qui ne pénètre pas l'iframe de Crisp.
+  // Sur mobile : décaler le container Crisp au-dessus de la barre de navigation (64 px + 16 px marge).
+  // On utilise un MutationObserver pour forcer le style inline dès que Crisp
+  // ajoute son container au DOM — c'est la seule méthode fiable car les styles
+  // CSS du parent ne pénètrent pas l'iframe interne de Crisp.
   if (window.innerWidth < 768) {
-    window.$crisp.push(["config", "chat:offset", { bottom: 80 }]);
+    const observer = new MutationObserver(() => {
+      if (applyMobileCrispOffset()) observer.disconnect();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    // Désactiver l'observateur après 15 s pour ne pas fuir
+    setTimeout(() => observer.disconnect(), 15000);
   }
 
   const script = document.createElement("script");
