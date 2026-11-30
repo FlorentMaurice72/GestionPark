@@ -191,9 +191,10 @@ export function ImportWizard({ presets: presetsProp, locations }: Props) {
       await enregistrerTransactionsNonIdentifiees(mois, annee, nonIdentifiees);
 
       setResultat({
-        total: entrees.length,
+        total: reponse.count ?? entrees.length,
         parBien: Array.from(compteParBien.entries()).map(([label, count]) => ({ label, count })),
         nonIdentifies: nonIdentifiees.length,
+        doublons: reponse.doublons ?? 0,
       });
       setEnCoursImport(false);
       setEtape("termine");

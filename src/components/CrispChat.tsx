@@ -13,6 +13,15 @@ function loadCrisp(websiteId: string) {
   if (document.getElementById("crisp-script")) return;
   window.$crisp = [];
   window.CRISP_WEBSITE_ID = websiteId;
+
+  // Décaler le bouton Crisp au-dessus de la barre de navigation mobile (64px + marge)
+  if (!document.getElementById("crisp-mobile-offset")) {
+    const style = document.createElement("style");
+    style.id = "crisp-mobile-offset";
+    style.textContent = `@media (max-width: 767px) { #crisp-chatbox { bottom: 80px !important; } }`;
+    document.head.appendChild(style);
+  }
+
   const script = document.createElement("script");
   script.id = "crisp-script";
   script.src = "https://client.crisp.chat/l.js";

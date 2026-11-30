@@ -61,6 +61,51 @@ export async function envoyerEmailAvisLoyer(
   await resend.emails.send({ from: EMAIL_FROM, to: destinataire, subject, html, text: html.replace(/<[^>]+>/g, "") });
 }
 
+export async function envoyerEmailBienvenueLocataire(
+  destinataire: string,
+  opts: {
+    locataireNom: string;
+    locatairePrenom: string;
+    bienNom: string;
+    boxNumeros: string[];
+    dateEntree: Date;
+    loyerTotal: number;
+    bailleurNom?: string | null;
+    bailleurEmail: string;
+    pdfBuffers?: { filename: string; content: Buffer }[];
+  }
+): Promise<void> {
+  if (isDemoAddress(destinataire)) return;
+  if (!process.env.RESEND_API_KEY) throw new EmailNonConfigure("RESEND_API_KEY absente.");
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const dateLabel = new Date(opts.dateEntree).toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+  const lotsLabel = opts.boxNumeros.length > 1
+    ? `Boxes ${opts.boxNumeros.join(", ")}`
+    : `Box ${opts.boxNumeros[0] ?? ""}`;
+  const loyerLabel = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(opts.loyerTotal);
+  const subject = `Bienvenue — votre bail de location · ${opts.bienNom}`;
+  const html = `
+    <p>Bonjour ${opts.locatairePrenom} ${opts.locataireNom},</p>
+    <p>Votre bail de location vient d'être créé. Voici le récapitulatif :</p>
+    <ul>
+      <li><strong>Bien :</strong> ${opts.bienNom}</li>
+      <li><strong>${lotsLabel}</strong></li>
+      <li><strong>Date d'entrée :</strong> ${dateLabel}</li>
+      <li><strong>Loyer mensuel :</strong> ${loyerLabel}</li>
+    </ul>
+    ${opts.pdfBuffers && opts.pdfBuffers.length > 0 ? "<p>Vous trouverez ci-joint votre contrat de location.</p>" : ""}
+    <p>Cordialement,<br>${opts.bailleurNom ?? opts.bailleurEmail}</p>
+  `;
+  await resend.emails.send({
+    from: EMAIL_FROM,
+    to: destinataire,
+    subject,
+    html,
+    text: html.replace(/<[^>]+>/g, ""),
+    attachments: opts.pdfBuffers ?? [],
+  });
+}
+
 export async function envoyerEmailBienvenue(destinataire: string): Promise<void> {
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) return; /* non-bloquant si pas configuré */
@@ -391,5 +436,50 @@ export async function envoyerEmailResetMotDePasse(destinataire: string, lien: st
       <p><a href="${lien}">Cliquez ici pour choisir un nouveau mot de passe</a></p>
       <p>Ce lien expire dans 1 heure. Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.</p>
     `,
+  });
+}
+
+export async function envoyerEmailConfirmationRevision(
+  destinataire: string,
+  opts: {
+    locataireNom: string;
+    locatairePrenom: string;
+    bienNom: string;
+    boxNumero: string;
+    ancienLoyer: number;
+    nouveauLoyer: number;
+    dateApplication: Date;
+    bailleurNom?: string | null;
+    indiceRevision?: string;
+  },
+): Promise<void> {
+  if (isDemoAddress(destinataire)) return;
+  if (!process.env.RESEND_API_KEY) return;
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const fmt = (n: number) =>
+    new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
+  const dateLabel = new Date(opts.dateApplication).toLocaleDateString("fr-FR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+  const indiceLabel =
+    opts.indiceRevision === "IRL"
+      ? "l'Indice de Référence des Loyers (IRL)"
+      : "l'Indice du Coût de la Construction (ICC)";
+  const subject = `Révision de loyer appliquée — ${dateLabel}`;
+  const html = `
+    <p>Bonjour ${opts.locatairePrenom} ${opts.locataireNom},</p>
+    <p>Nous vous confirmons que la révision annuelle de votre loyer pour le box <strong>${opts.boxNumero}</strong> (${opts.bienNom}) a été appliquée conformément à ${indiceLabel}.</p>
+    <p>Votre nouveau loyer à compter du <strong>${dateLabel}</strong> est de <strong>${fmt(opts.nouveauLoyer)}/mois</strong> (ancien loyer : ${fmt(opts.ancienLoyer)}/mois).</p>
+    <br>
+    <p>${opts.bailleurNom ?? "Votre bailleur"}</p>
+  `;
+  await resend.emails.send({
+    from: EMAIL_FROM,
+    to: destinataire,
+    subject,
+    html,
+    text: html.replace(/<[^>]+>/g, ""),
   });
 }

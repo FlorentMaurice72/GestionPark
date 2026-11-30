@@ -53,6 +53,7 @@ export const INDICES_ICC: PointIndice[] = [
   { annee: 2025, trimestre: 4, valeur: 2058 },
   { annee: 2026, trimestre: 1, valeur: 2084 },
   { annee: 2026, trimestre: 2, valeur: 2103 },
+  // TODO: ICC T3 2026 — à renseigner dès publication officielle INSEE (https://www.insee.fr/fr/statistiques/serie/010543209)
 ];
 
 function trimestreDuMois(mois: number): Trimestre {

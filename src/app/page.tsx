@@ -20,6 +20,8 @@ import { DemoTour } from "./_components/DemoTour";
 import { TourStarter } from "./_components/TourStarter";
 import type { TourStep } from "@/lib/tour/useTour";
 import { getNombreRevisionsDues } from "@/lib/revision/data";
+import { getGrilleParcData } from "@/lib/grille/data";
+import { GrilleParc } from "./_components/GrilleParc";
 
 const formatteurDate = new Intl.DateTimeFormat("fr-FR", {
   weekday: "long",
@@ -56,6 +58,9 @@ export default async function DashboardPage({
     }),
     getNombreRevisionsDues(userId),
   ]);
+
+  const { mois, annee } = data;
+  const grilleParcData = await getGrilleParcData(userId, mois, annee, data.importFaitCeMois);
 
   const compteAgeH = admin ? (Date.now() - admin.createdAt.getTime()) / 36e5 : 999;
   const isNouveauCompte = !isDemo && compteAgeH < 48 && data.kpiOccupation.boxesTotal === 0;
@@ -150,6 +155,8 @@ export default async function DashboardPage({
         />
 
         <ProchainesEcheances echeances={prochainesEcheances} />
+
+        <GrilleParc biens={grilleParcData} importFaitCeMois={data.importFaitCeMois} mois={mois} annee={annee} />
 
         <GraphiqueLoyers12Mois points={data.historique} annee={data.annee} />
 

@@ -20,6 +20,7 @@ export interface ImporterPaiementsResult {
   success: boolean;
   error?: string;
   count?: number;
+  doublons?: number;
 }
 
 export async function importerPaiements(input: ImporterPaiementsInput): Promise<ImporterPaiementsResult> {
@@ -50,7 +51,15 @@ export async function importerPaiements(input: ImporterPaiementsInput): Promise<
   if (!session?.user?.id) return { success: false, error: "Non authentifié." };
   const userId = parseInt(session.user.id);
 
-  const locationIds = Array.from(new Set(entrees.map((e) => e.locationId)));
+  // Dédupliquer par locationId : si deux lignes CSV matchent le même bail,
+  // on garde la dernière (index le plus élevé) et on compte les doublons.
+  const parLocation = new Map<number, EntreeImport>();
+  for (const entree of entrees) {
+    parLocation.set(entree.locationId, entree);
+  }
+  const doublons = entrees.length - parLocation.size;
+  const entreesDedup = Array.from(parLocation.values());
+  const locationIds = Array.from(parLocation.keys());
 
   const locationsAutorisees = await prisma.location.findMany({
     where: { id: { in: locationIds }, box: { bien: { utilisateurId: userId } } },
@@ -63,31 +72,43 @@ export async function importerPaiements(input: ImporterPaiementsInput): Promise<
   // Ré-import du même mois : seuls les paiements précédemment importés
   // (source = "import_csv") pour les Locations à nouveau concernées sont
   // remplacés. Les saisies manuelles ne sont jamais touchées.
-  await prisma.$transaction([
-    prisma.paiement.deleteMany({
-      where: {
-        locationId: { in: locationIds },
-        mois,
-        annee,
-        source: "import_csv",
-      },
-    }),
-    prisma.paiement.createMany({
-      data: entrees.map((entree) => ({
-        locationId: entree.locationId,
-        mois,
-        annee,
-        montant: entree.montant,
-        datePaiement: new Date(entree.datePaiement),
-        mode: "virement",
-        source: "import_csv",
-      })),
-    }),
-  ]);
+  try {
+    await prisma.$transaction([
+      prisma.paiement.deleteMany({
+        where: {
+          locationId: { in: locationIds },
+          mois,
+          annee,
+          source: "import_csv",
+        },
+      }),
+      prisma.paiement.createMany({
+        data: entreesDedup.map((entree) => ({
+          locationId: entree.locationId,
+          mois,
+          annee,
+          montant: entree.montant,
+          datePaiement: new Date(entree.datePaiement),
+          mode: "virement",
+          source: "import_csv",
+        })),
+      }),
+    ]);
+  } catch (err: unknown) {
+    if (
+      typeof err === "object" &&
+      err !== null &&
+      "code" in err &&
+      (err as { code: string }).code === "P2002"
+    ) {
+      return { success: false, error: "Doublon détecté en base lors de l'import — rechargez la page et réessayez." };
+    }
+    throw err;
+  }
 
   revalidatePath("/loyers");
 
-  return { success: true, count: entrees.length };
+  return { success: true, count: entreesDedup.length, doublons };
 }
 
 export interface EntreeNonIdentifiee {

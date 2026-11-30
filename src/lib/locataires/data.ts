@@ -305,3 +305,64 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
     })),
   };
 }
+
+// ---------------------------------------------------------------------------
+// Entrée Express : boxs vacants groupés par bien + locataires actifs simples
+// ---------------------------------------------------------------------------
+
+export interface BoxVacantDetail {
+  id: number;
+  numero: string;
+  superficie: number;
+}
+
+export interface BoxesVacantsGroupe {
+  bienId: number;
+  bienNom: string;
+  bienAdresse: string;
+  boxes: BoxVacantDetail[];
+}
+
+export async function getBoxesVacantsGroupees(userId: number): Promise<BoxesVacantsGroupe[]> {
+  const boxes = await prisma.box.findMany({
+    where: { statut: "vacant", bien: { utilisateurId: userId, statut: "actif" } },
+    include: { bien: { select: { id: true, nom: true, adresseComplete: true } } },
+    orderBy: [{ bien: { nom: "asc" } }, { numero: "asc" }],
+  });
+
+  const grouped = new Map<number, BoxesVacantsGroupe>();
+  for (const box of boxes) {
+    if (!grouped.has(box.bienId)) {
+      grouped.set(box.bienId, {
+        bienId: box.bienId,
+        bienNom: box.bien.nom,
+        bienAdresse: box.bien.adresseComplete,
+        boxes: [],
+      });
+    }
+    grouped.get(box.bienId)!.boxes.push({
+      id: box.id,
+      numero: box.numero,
+      superficie: Number(box.superficie),
+    });
+  }
+
+  return Array.from(grouped.values());
+}
+
+export interface LocataireActifSimple {
+  id: number;
+  nom: string;
+  prenom: string;
+  societe: string | null;
+  email: string;
+}
+
+export async function getLocatairesActifsSimple(userId: number): Promise<LocataireActifSimple[]> {
+  const locataires = await prisma.locataire.findMany({
+    where: { utilisateurId: userId, statut: "actif", anonymise: false },
+    select: { id: true, nom: true, prenom: true, societe: true, email: true },
+    orderBy: [{ nom: "asc" }, { prenom: "asc" }],
+  });
+  return locataires;
+}
