@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { BoxDetail } from "@/lib/biens/data";
+import { getUnitLabel } from "@/lib/biens/unit-label";
 
 interface Props {
   boxes: BoxDetail[];
@@ -50,6 +51,8 @@ function getIcon(typeBien: string) {
 
 export function PlanBoxes({ boxes, typeBien }: Props) {
   const [hovered, setHovered] = useState<number | null>(null);
+  const unit = getUnitLabel(typeBien);
+  const capUnit = unit.singulier.charAt(0).toUpperCase() + unit.singulier.slice(1);
 
   if (boxes.length === 0) return null;
 
@@ -96,7 +99,7 @@ export function PlanBoxes({ boxes, typeBien }: Props) {
               {/* Tooltip */}
               {isHovered && (
                 <div className="pointer-events-none absolute -top-2 left-1/2 z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-2 text-xs text-white shadow-xl dark:bg-neutral-100 dark:text-neutral-900">
-                  <div className="font-semibold">Box {box.numero}</div>
+                  <div className="font-semibold">{capUnit} {box.numero}</div>
                   <div className="text-neutral-400 dark:text-neutral-500">{box.superficie} m²</div>
                   <div className={isLoue ? "text-green-400 dark:text-green-600" : "text-red-400 dark:text-red-500"}>
                     {isLoue ? (box.locataireActuel ?? "Loué") : "Vacant"}

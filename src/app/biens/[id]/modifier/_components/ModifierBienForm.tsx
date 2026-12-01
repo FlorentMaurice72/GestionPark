@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { modifierBien, type ActionState } from "@/lib/biens/actions";
 import type { BienDetail } from "@/lib/biens/data";
+import { TYPES_BIEN } from "@/lib/biens/unit-label";
 
 const ETAT_INITIAL: ActionState = { success: false };
 
@@ -29,7 +30,15 @@ export function ModifierBienForm({ bien }: { bien: BienDetail }) {
             <input name="nom" defaultValue={bien.nom} required className={champClasses} />
           </Champ>
           <Champ label="Type de bien">
-            <input name="typeBien" defaultValue={bien.typeBien} required className={champClasses} />
+            <select name="typeBien" defaultValue={bien.typeBien} required className={champClasses}>
+              {TYPES_BIEN.map((t) => (
+                <option key={t.value} value={t.value}>{t.value}</option>
+              ))}
+              {/* Valeur héritée non standard : on l'ajoute pour ne pas perdre la donnée */}
+              {!TYPES_BIEN.some((t) => t.value === bien.typeBien) && (
+                <option value={bien.typeBien}>{bien.typeBien}</option>
+              )}
+            </select>
           </Champ>
           <Champ label="Adresse complète" pleineLargeur>
             <input name="adresseComplete" defaultValue={bien.adresseComplete} required className={champClasses} />

@@ -5,7 +5,7 @@ import { PricingSection } from "@/app/_components/PricingSection";
 export const metadata: Metadata = {
   title: "Tarifs — GestionPark",
   description:
-    "Plans Essentiel (9,90 €/mois) et Pro (24,90 €/mois). 14 jours d'essai gratuit sans carte bancaire. Logiciel de gestion de boxs de stockage.",
+    "Plans Essentiel (9,90 €/mois) et Pro (24,90 €/mois). 14 jours d'essai gratuit sans carte bancaire. Gestion de boxs de stockage, places de parking et garages.",
 };
 
 function Nav() {
@@ -51,7 +51,7 @@ const COMPARAISON: { categorie: string; items: { label: string; essentiel: Valeu
   {
     categorie: "Gestion des biens",
     items: [
-      { label: "Nombre de boxs", essentiel: "Jusqu'à 30", pro: "Illimité" },
+      { label: "Nombre d'unités (boxs, places, garages)", essentiel: "Jusqu'à 30", pro: "Illimité" },
       { label: "Multi-biens / multi-bâtiments", essentiel: true, pro: true },
       { label: "Tableau de bord et KPIs", essentiel: true, pro: true },
       { label: "Rentabilité par bien (loyers/charges)", essentiel: true, pro: true },
@@ -104,7 +104,7 @@ const FAQ_TARIFS = [
     r: "Non. Les 14 jours d'essai sont 100 % gratuits, sans carte bancaire requise. Vous ne serez prélevé qu'à la fin de la période d'essai, si vous choisissez de continuer.",
   },
   {
-    q: "Que se passe-t-il si je dépasse 30 boxs avec l'Essentiel ?",
+    q: "Que se passe-t-il si je dépasse 30 unités avec l'Essentiel ?",
     r: "Vous recevrez une notification et pourrez passer au Pro en un clic depuis votre espace. Vos données sont conservées et aucune migration n'est nécessaire.",
   },
   {

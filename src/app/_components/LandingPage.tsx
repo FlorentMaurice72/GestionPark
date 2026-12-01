@@ -13,12 +13,12 @@ const SOFTWARE_APP_LD = {
   operatingSystem: "Web",
   url: SITE_URL,
   description:
-    "Application SaaS de gestion de boxs de stockage pour propriétaires bailleurs. Suivi des loyers, impayés, révision ICC/IRL, import CSV bancaire et quittances PDF automatiques.",
+    "Application SaaS de gestion de boxs de stockage, places de parking et garages pour propriétaires bailleurs. Suivi des loyers, impayés, révision ICC/IRL, import CSV bancaire et quittances PDF automatiques.",
   offers: {
     "@type": "Offer",
     price: "9.90",
     priceCurrency: "EUR",
-    description: "Plan Essentiel — jusqu'à 30 boxs",
+    description: "Plan Essentiel — jusqu'à 30 unités (boxs, places, garages)",
   },
   featureList: [
     "Gestion multi-biens",
@@ -45,8 +45,8 @@ const FAQ_QUESTIONS = [
     r: "Oui, 14 jours d'essai complet sans carte bancaire. Aucun prélèvement pendant la période d'essai. Un email de rappel est envoyé 3 jours avant la fin.",
   },
   {
-    q: "Combien de boxs puis-je gérer ?",
-    r: "Le plan Essentiel (9,90 €/mois) gère jusqu'à 30 boxs. Le plan Pro (24,90 €/mois) est illimité, avec relances email automatiques, avis d'échéance mensuel et export comptable complet.",
+    q: "Combien d'unités puis-je gérer ?",
+    r: "Le plan Essentiel (9,90 €/mois) gère jusqu'à 30 unités (boxs de stockage, places de parking, garages). Le plan Pro (24,90 €/mois) est illimité, avec relances email automatiques, avis d'échéance mensuel et export comptable complet.",
   },
   {
     q: "Mon relevé bancaire est-il compatible ?",
@@ -160,10 +160,10 @@ export function LandingPage() {
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
              style={{ borderColor: "#0097A7", color: "#0097A7", backgroundColor: "#f0fbfc" }}>
           <LogoSVG size={16} />
-          Spécialisé boxs de stockage
+          Boxs · Places de parking · Garages
         </div>
         <h1 className="mb-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-          Gérez vos boxs de stockage.
+          Gérez vos boxs, places&nbsp;de&nbsp;parking et garages.
           <br />
           <span style={{ color: "#0047AB" }}>En toute autonomie.</span>
         </h1>
@@ -202,12 +202,12 @@ export function LandingPage() {
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-medium text-red-600 dark:border-red-900 dark:bg-red-950 dark:text-red-400">
               <span>✕</span> Le problème
             </div>
-            <h2 className="mb-4 text-xl font-bold">Beaucoup de boxs = beaucoup de gestion.</h2>
+            <h2 className="mb-4 text-xl font-bold">Beaucoup d'unités = beaucoup de gestion.</h2>
             <ul className="space-y-3 text-sm text-neutral-600 dark:text-neutral-400">
               {[
                 "Suivre qui a payé, qui ne paie plus",
                 "Relancer les impayés à la main chaque mois",
-                "Retrouver quel box appartient à quel locataire",
+                "Retrouver quelle unité appartient à quel locataire",
                 "Importer les relevés bancaires et les rapprocher",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
@@ -326,7 +326,7 @@ export function LandingPage() {
       <section className="bg-neutral-50 px-6 py-16 dark:bg-neutral-900">
         <div className="mx-auto max-w-4xl">
           <div className="mb-12 text-center">
-            <h2 className="mb-3 text-3xl font-bold">Vos boxs se gèrent tout seuls</h2>
+            <h2 className="mb-3 text-3xl font-bold">Vos biens se gèrent tout seuls</h2>
             <p className="text-neutral-500 dark:text-neutral-400">
               Démarrez en quelques minutes.
             </p>
@@ -334,7 +334,7 @@ export function LandingPage() {
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
             {[
               { n: "1", titre: "Créez votre compte", desc: "Inscription en 2 minutes, aucune carte bancaire requise." },
-              { n: "2", titre: "Ajoutez vos biens et boxs", desc: "Saisissez vos bâtiments, vos boxs et vos locataires." },
+              { n: "2", titre: "Ajoutez vos biens et unités", desc: "Saisissez vos bâtiments, vos boxs, places ou garages, et vos locataires." },
               { n: "3", titre: "Gérez depuis le tableau de bord", desc: "Importez vos relevés, suivez les paiements, relancez les impayés." },
             ].map((e) => (
               <div key={e.n} className="text-center">
@@ -387,7 +387,7 @@ export function LandingPage() {
           <LogoSVG size={48} />
         </div>
         <h2 className="mb-3 text-3xl font-bold text-white">
-          Prêt à automatiser la gestion de vos boxs ?
+          Prêt à automatiser la gestion de vos biens ?
         </h2>
         <p className="mb-8" style={{ color: "rgba(255,255,255,0.55)" }}>
           Rejoignez les loueurs qui pilotent leur activité sans agence.

@@ -10,6 +10,7 @@ import { SupprimerBoxButton } from "./_components/SupprimerBoxButton";
 import { SupprimerBienSection } from "./_components/SupprimerBienSection";
 import { ExportCSVButton } from "@/app/loyers/_components/ExportCSVButton";
 import { PlanBoxes } from "./_components/PlanBoxes";
+import { getUnitLabel } from "@/lib/biens/unit-label";
 
 export default async function BienDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -22,6 +23,9 @@ export default async function BienDetailPage({ params }: { params: Promise<{ id:
 
   const bien = await getBienDetail(bienId, userId);
   if (!bien) notFound();
+
+  const unit = getUnitLabel(bien.typeBien);
+  const capUnit = unit.pluriel.charAt(0).toUpperCase() + unit.pluriel.slice(1);
 
   return (
     <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
@@ -61,9 +65,9 @@ export default async function BienDetailPage({ params }: { params: Promise<{ id:
 
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-            Boxs ({bien.boxes.length})
+            {capUnit} ({bien.boxes.length})
           </h2>
-          <AjouterBoxesModal bienId={bien.id} />
+          <AjouterBoxesModal bienId={bien.id} typeBien={bien.typeBien} />
         </div>
 
         <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">

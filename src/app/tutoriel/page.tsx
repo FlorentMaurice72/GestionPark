@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Comment fonctionne GestionPark — Tutoriel",
   description:
-    "Du compte créé au premier bilan : découvrez les 7 étapes pour gérer vos boxs de stockage avec GestionPark. Démarrez en 7 minutes.",
+    "Du compte créé au premier bilan : découvrez les 7 étapes pour gérer vos boxs, places de parking et garages avec GestionPark. Démarrez en 7 minutes.",
 };
 
 function Nav() {
@@ -54,14 +54,14 @@ const ETAPES = [
     duree: "2 min",
     titre: "Ajouter votre premier entrepôt",
     intro:
-      "Renseignez le nom, l'adresse et le type de bien — GestionPark génère automatiquement vos boxs et leur numérotation.",
+      "Renseignez le nom, l'adresse et le type de bien — GestionPark génère automatiquement vos unités et leur numérotation.",
     points: [
       { label: "Nom et adresse", detail: "Un nom court (ex. : « Entrepôt Nord ») et l'adresse complète du site." },
-      { label: "Type de bien", detail: "Entrepôt de stockage, parking couvert, terrain — plusieurs configurations supportées." },
-      { label: "Génération des boxs", detail: "Indiquez le nombre de boxs : GestionPark les crée et les numérote (A01, A02… ou Box 1, Box 2…)." },
+      { label: "Type de bien", detail: "Boxs de stockage, places de parking, garages — choisissez le type et les labels s'adaptent automatiquement." },
+      { label: "Génération des unités", detail: "Indiquez le nombre d'unités : GestionPark les crée et les numérote (A01, A02… ou P-1, P-2… selon le type)." },
       { label: "Charges annuelles", detail: "Taxe foncière, assurance, emprunt — saisies une fois, utilisées dans tous les calculs de rendement." },
     ],
-    benefice: "Tous vos boxs au même endroit, avec leur statut (libre / occupé) visible d'un coup d'œil.",
+    benefice: "Toutes vos unités (boxs, places, garages) au même endroit, avec leur statut (libre / occupé) visible d'un coup d'œil.",
     illustrationId: "bien",
   },
   {
@@ -70,10 +70,10 @@ const ETAPES = [
     duree: "3 min",
     titre: "Créer votre premier locataire",
     intro:
-      "Coordonnées, box attribué, loyer mensuel, dépôt de garantie — tout ce qu'il faut pour démarrer la location.",
+      "Coordonnées, unité attribuée, loyer mensuel, dépôt de garantie — tout ce qu'il faut pour démarrer la location.",
     points: [
       { label: "Identité et contact", detail: "Nom, prénom, email et téléphone. L'email servira pour les envois automatiques de quittances." },
-      { label: "Box attribué", detail: "Sélectionnez un ou plusieurs boxs libres parmi votre parc. Le statut passe automatiquement à « Occupé »." },
+      { label: "Unité attribuée", detail: "Sélectionnez un ou plusieurs unités libres parmi votre parc (box, place, garage). Le statut passe automatiquement à « Occupé »." },
       { label: "Loyer et dépôt de garantie", detail: "Montant mensuel, date de début, dépôt de garantie encaissé et préavis applicable." },
       { label: "Date d'entrée", detail: "GestionPark calcule le prorata du premier mois si l'entrée n'est pas le 1er." },
     ],
@@ -88,7 +88,7 @@ const ETAPES = [
     intro:
       "« Le loyer du mois est-il payé ? » Un bouton, et GestionPark génère la quittance. Il prend le relais pour les mois suivants.",
     points: [
-      { label: "Suivi mensuel automatique", detail: "GestionPark crée chaque mois un appel de loyer pour chaque box occupé, au bon montant." },
+      { label: "Suivi mensuel automatique", detail: "GestionPark crée chaque mois un appel de loyer pour chaque unité occupée, au bon montant." },
       { label: "Quittance en un clic", detail: "Dès le paiement marqué reçu, la quittance PDF est générée et envoyée automatiquement par email." },
       { label: "Détection des impayés", detail: "Si aucun paiement n'est enregistré après le délai configuré, une alerte apparaît dans le tableau de bord." },
       { label: "Paiement partiel", detail: "Enregistrez un montant inférieur — GestionPark suit le solde restant dû mois par mois." },
@@ -168,7 +168,7 @@ function IllustrationBien() {
       <rect x="40" y="138" width="320" height="28" rx="6" fill="#F8FAFC" stroke="#0047AB" strokeWidth="1.5" />
       <text x="52" y="156" fill="#0F2C59" fontSize="11">12 rue des Artisans, 69003 Lyon</text>
       {/* Box count */}
-      <text x="40" y="186" fill="#6B7280" fontSize="10">Nombre de boxs</text>
+      <text x="40" y="186" fill="#6B7280" fontSize="10">Nombre d&apos;unités</text>
       <rect x="40" y="192" width="80" height="28" rx="6" fill="#EFF6FF" stroke="#0047AB" strokeWidth="1.5" />
       <text x="80" y="210" textAnchor="middle" fill="#0047AB" fontSize="14" fontWeight="700">24</text>
       {/* Box grid preview */}
@@ -578,7 +578,7 @@ export default function TutorielPage() {
             Prêt à démarrer&nbsp;?
           </h2>
           <p className="mb-8 text-lg leading-relaxed text-blue-100">
-            Les 3 premières étapes prennent 5 minutes. Vos boxs, locataires et loyers
+            Les 3 premières étapes prennent 5 minutes. Vos boxs, places de parking, garages, locataires et loyers
             au même endroit — dès aujourd&apos;hui.
           </p>
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">

@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { creerBien, type ActionState } from "@/lib/biens/actions";
+import { TYPES_BIEN, getUnitLabel } from "@/lib/biens/unit-label";
 
 const ETAT_INITIAL: ActionState = { success: false };
 
@@ -11,6 +12,8 @@ function todayISO(): string {
 
 export function NouveauBienForm() {
   const [etat, formAction, enCours] = useActionState(creerBien, ETAT_INITIAL);
+  const [typeBien, setTypeBien] = useState<string>(TYPES_BIEN[0].value);
+  const unit = getUnitLabel(typeBien);
 
   return (
     <form action={formAction} data-tour="nouveau-bien-form" className="flex flex-col gap-6">
@@ -23,7 +26,17 @@ export function NouveauBienForm() {
             <input name="nom" required className={champClasses} />
           </Champ>
           <Champ label="Type de bien">
-            <input name="typeBien" placeholder="boxes" required className={champClasses} />
+            <select
+              name="typeBien"
+              value={typeBien}
+              onChange={(e) => setTypeBien(e.target.value)}
+              required
+              className={champClasses}
+            >
+              {TYPES_BIEN.map((t) => (
+                <option key={t.value} value={t.value}>{t.value}</option>
+              ))}
+            </select>
           </Champ>
           <Champ label="Adresse complète" pleineLargeur>
             <input name="adresseComplete" required className={champClasses} />
@@ -72,7 +85,7 @@ export function NouveauBienForm() {
 
       <fieldset className="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
         <legend className="px-1 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-          Boxs initiaux
+          {unit.pluriel.charAt(0).toUpperCase() + unit.pluriel.slice(1)} initiaux
         </legend>
         <p className="mb-3 text-xs text-neutral-500">
           Numérotation séquentielle : préfixe + numéro + suffixe (ex. &quot;1&quot; à &quot;22&quot;, ou
@@ -85,13 +98,13 @@ export function NouveauBienForm() {
           <Champ label="Numéro de départ">
             <input name="numeroDebut" type="number" step="1" min="0" defaultValue={1} required className={champClasses} />
           </Champ>
-          <Champ label="Nombre de boxs">
+          <Champ label={`Nombre de ${unit.pluriel}`}>
             <input name="nombreBoxes" type="number" step="1" min="1" required className={champClasses} />
           </Champ>
           <Champ label="Suffixe (optionnel)">
             <input name="suffixeBox" className={champClasses} />
           </Champ>
-          <Champ label="Superficie par box (m²)">
+          <Champ label={`Superficie par ${unit.singulier} (m²)`}>
             <input name="superficieBox" type="number" step="0.01" min="0.01" required className={champClasses} />
           </Champ>
         </div>
