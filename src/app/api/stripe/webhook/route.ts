@@ -64,6 +64,7 @@ export async function POST(req: NextRequest) {
 
       const plan = sub.metadata?.plan ?? "essentiel";
       const periodEnd = (sub as unknown as { current_period_end?: number }).current_period_end;
+      const trialEnd = (sub as unknown as { trial_end?: number | null }).trial_end;
       const numericAdminId = parseInt(adminId);
       await prisma.admin.update({
         where: { id: numericAdminId },
@@ -72,6 +73,8 @@ export async function POST(req: NextRequest) {
           subscriptionStatus: sub.status,
           subscriptionPlan: plan,
           subscriptionCurrentPeriodEnd: periodEnd ? new Date(periodEnd * 1000) : null,
+          // Synchronise la fin d'essai avec la date réelle Stripe (peut différer de l'inscription)
+          ...(trialEnd ? { trialEndsAt: new Date(trialEnd * 1000) } : {}),
         },
       });
       // Crédite le parrain si le filleul vient de souscrire.

@@ -50,7 +50,8 @@ export async function middleware(req: NextRequest) {
   const trialEndsAt = token.trialEndsAt as string | null | undefined;
 
   if (status === "active") return NextResponse.next();
-  if (status === "trial" && trialEndsAt && new Date(trialEndsAt) > new Date()) {
+  // "trial" = défaut Prisma sans Stripe, "trialing" = status Stripe pendant l'essai
+  if ((status === "trial" || status === "trialing") && trialEndsAt && new Date(trialEndsAt) > new Date()) {
     return NextResponse.next();
   }
 
