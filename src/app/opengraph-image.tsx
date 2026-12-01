@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const alt = "GestionPark — Logiciel de gestion de boxs de stockage";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -75,6 +75,9 @@ export default function OgImage() {
         {/* Accroche principale */}
         <div
           style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
             fontSize: 52,
             fontWeight: 700,
             color: "white",
@@ -84,8 +87,7 @@ export default function OgImage() {
             marginBottom: 24,
           }}
         >
-          Gérez vos boxs de stockage
-          <br />
+          <span>Gérez vos boxs de stockage</span>
           <span style={{ color: "#7DD3FC" }}>en toute autonomie</span>
         </div>
 
