@@ -16,6 +16,8 @@ export async function GET(req: Request) {
   const admins = await prisma.admin.findMany({
     where: {
       subscriptionStatus: { in: ["trial", "trialing"] },
+      // Exclure les abonnés Stripe en essai géré (Stripe prélèvera automatiquement)
+      stripeSubscriptionId: null,
       OR: [
         { trialEndsAt: { gte: dans2Jours, lte: dans3Jours } },
         { trialEndsAt: { gte: maintenant, lte: dans1Jour } },

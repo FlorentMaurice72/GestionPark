@@ -26,7 +26,7 @@ export function subscriptionActive(admin: {
   trialEndsAt: Date | null;
 }): boolean {
   if (admin.subscriptionStatus === "active") return true;
-  if (admin.subscriptionStatus === "trial" && admin.trialEndsAt) {
+  if ((admin.subscriptionStatus === "trial" || admin.subscriptionStatus === "trialing") && admin.trialEndsAt) {
     return admin.trialEndsAt > new Date();
   }
   return false;
