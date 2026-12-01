@@ -27,6 +27,9 @@ function Nav() {
         </span>
       </Link>
       <div className="flex items-center gap-3">
+        <Link href="/tutoriel" className="hidden text-sm text-neutral-600 hover:text-neutral-900 sm:block">
+          Tutoriel
+        </Link>
         <Link href="/login" className="text-sm text-neutral-600 hover:text-neutral-900">
           Se connecter
         </Link>

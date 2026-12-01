@@ -122,6 +122,12 @@ export function LandingPage() {
         </div>
         <div className="flex items-center gap-2 md:gap-3">
           <Link
+            href="/tutoriel"
+            className="hidden text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 sm:block"
+          >
+            Tutoriel
+          </Link>
+          <Link
             href="/tarifs"
             className="hidden text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 sm:block"
           >
