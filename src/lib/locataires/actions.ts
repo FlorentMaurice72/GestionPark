@@ -264,3 +264,37 @@ export async function modifierAutomatisationsLocation(
   revalidatePath(`/locataires/${locataireId}`);
   return { success: true };
 }
+
+export async function creerEtatDesLieux(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const locationId = Number(formData.get("locationId"));
+  const type = String(formData.get("type") ?? "").trim();
+  const dateRaw = String(formData.get("date") ?? "").trim();
+  const etatGeneral = String(formData.get("etatGeneral") ?? "").trim();
+  const cles = String(formData.get("cles") ?? "").trim();
+  const notes = String(formData.get("notes") ?? "").trim();
+
+  if (!Number.isInteger(locationId) || locationId <= 0) return { success: false, error: "Location invalide." };
+  if (!["entree", "sortie"].includes(type)) return { success: false, error: "Type invalide." };
+  if (!dateRaw) return { success: false, error: "Date requise." };
+
+  const session = await auth();
+  if (!session?.user?.id) return { success: false, error: "Non authentifié." };
+  const userId = parseInt(session.user.id);
+
+  const location = await prisma.location.findUnique({
+    where: { id: locationId },
+    include: { box: { include: { bien: { select: { utilisateurId: true } } } } },
+  });
+  if (!location || location.box.bien.utilisateurId !== userId) {
+    return { success: false, error: "Location introuvable." };
+  }
+
+  const contenu = JSON.stringify({ etatGeneral, cles, notes });
+
+  await prisma.etatDesLieux.create({
+    data: { locationId, type, date: new Date(dateRaw), contenu },
+  });
+
+  revalidatePath(`/locataires/${location.locataireId}`);
+  return { success: true };
+}

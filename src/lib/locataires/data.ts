@@ -134,6 +134,7 @@ export interface LocationHistorique {
   solde: number;
   paiementsParMois: PaiementMois[];
   relances: RelanceItem[];
+  etatsDesLieux: EtatDesLieuxItem[];
 }
 
 export interface RelanceItem {
@@ -142,6 +143,14 @@ export interface RelanceItem {
   canal: string;
   contenuTexte: string;
   niveau: number;
+}
+
+export interface EtatDesLieuxItem {
+  id: number;
+  type: string;
+  date: Date;
+  contenu: string;
+  createdAt: Date;
 }
 
 export interface DocumentItem {
@@ -182,6 +191,7 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
           box: { include: { bien: true } },
           paiements: true,
           relances: { orderBy: { dateEnvoi: "desc" }, take: 100 },
+          etatsDesLieux: { orderBy: { date: "desc" } },
         },
       },
       documents: { orderBy: { createdAt: "desc" } },
@@ -276,6 +286,7 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
       solde,
       paiementsParMois,
       relances: location.relances,
+      etatsDesLieux: location.etatsDesLieux,
     };
   });
 

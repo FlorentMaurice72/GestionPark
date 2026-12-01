@@ -60,7 +60,7 @@ model Box {
   bienId     Int      @map("bien_id")
   numero     String
   superficie Decimal  @db.Decimal(10, 2)
-  // "loué" | "vacant"
+  // "loué" | "vacant" | "réservé" | "indisponible"
   statut     String   @default("vacant")
   createdAt  DateTime @default(now()) @map("created_at")
 
@@ -157,9 +157,10 @@ model Location {
   // Locataire par cascade, seulement par archivage.
   box       Box        @relation(fields: [boxId], references: [id], onDelete: Cascade)
   locataire Locataire  @relation(fields: [locataireId], references: [id], onDelete: Restrict)
-  paiements Paiement[]
-  relances  Relance[]
-  rappels   Rappel[]
+  paiements     Paiement[]
+  relances      Relance[]
+  rappels       Rappel[]
+  etatsDesLieux EtatDesLieux[]
 
   @@index([statut])
   @@map("locations")
@@ -411,4 +412,22 @@ model BankTransaction {
 
   @@unique([connectionId, externalId])
   @@map("bank_transactions")
+}
+
+// ---------------------------------------------------------------------------
+// EtatDesLieux — état des lieux d'entrée ou de sortie, lié à une location
+// ---------------------------------------------------------------------------
+model EtatDesLieux {
+  id         Int      @id @default(autoincrement())
+  locationId Int      @map("location_id")
+  // "entree" | "sortie"
+  type       String
+  date       DateTime @db.Date
+  // JSON : { etatGeneral, cles, notes }
+  contenu    String   @default("{}")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@map("etats_des_lieux")
 }

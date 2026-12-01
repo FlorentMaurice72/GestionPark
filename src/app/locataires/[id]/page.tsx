@@ -13,6 +13,7 @@ import { AutomatisationToggles } from "./_components/AutomatisationToggles";
 import { BailSignatureSection } from "./_components/BailSignatureSection";
 import { DepotGarantieSection } from "./_components/DepotGarantieSection";
 import { HistoriqueEnvois } from "./_components/HistoriqueEnvois";
+import { EtatDesLieuxSection } from "./_components/EtatDesLieuxSection";
 
 const TERME_LABELS: Record<string, string> = {
   a_echoir: "À échoir (début de mois)",
@@ -175,6 +176,12 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
                   bailSigneUrl={loc.bailSigneUrl ?? null}
                 />
               </div>
+
+              {/* États des lieux */}
+              <EtatDesLieuxSection
+                locationId={loc.id}
+                etatsDesLieux={loc.etatsDesLieux}
+              />
 
               {/* Dépôt de garantie */}
               <DepotGarantieSection

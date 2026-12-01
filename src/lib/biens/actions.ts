@@ -302,6 +302,36 @@ export async function supprimerBox(_prevState: ActionState, formData: FormData):
   return { success: true };
 }
 
+export async function changerStatutBox(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const boxId = Number(formData.get("boxId"));
+  const statut = String(formData.get("statut") ?? "").trim();
+
+  const STATUTS_MANUELS = ["vacant", "réservé", "indisponible"] as const;
+  if (!STATUTS_MANUELS.includes(statut as (typeof STATUTS_MANUELS)[number])) {
+    return { success: false, error: "Statut invalide." };
+  }
+
+  if (!Number.isInteger(boxId) || boxId <= 0) return { success: false, error: "Box invalide." };
+
+  const session = await auth();
+  if (!session?.user?.id) return { success: false, error: "Non authentifié." };
+  const userId = parseInt(session.user.id);
+
+  const box = await prisma.box.findUnique({
+    where: { id: boxId },
+    include: { bien: { select: { utilisateurId: true, id: true } } },
+  });
+  if (!box || box.bien.utilisateurId !== userId) return { success: false, error: "Box introuvable." };
+  if (box.statut === "loué") {
+    return { success: false, error: "Impossible de modifier le statut d'un box actuellement loué." };
+  }
+
+  await prisma.box.update({ where: { id: boxId }, data: { statut } });
+
+  revalidatePath(`/biens/${box.bien.id}`);
+  return { success: true };
+}
+
 export async function supprimerBien(_prevState: ActionState, formData: FormData): Promise<ActionState> {
   const id = Number(formData.get("id"));
   const confirmation = String(formData.get("confirmation") ?? "");

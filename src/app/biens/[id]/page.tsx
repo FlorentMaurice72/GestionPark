@@ -7,6 +7,7 @@ import { DeconnexionButton } from "@/components/DeconnexionButton";
 import { formaterMontant } from "@/lib/format";
 import { AjouterBoxesModal } from "./_components/AjouterBoxesModal";
 import { SupprimerBoxButton } from "./_components/SupprimerBoxButton";
+import { ChangerStatutBoxButton } from "./_components/ChangerStatutBoxButton";
 import { SupprimerBienSection } from "./_components/SupprimerBienSection";
 import { ExportCSVButton } from "@/app/loyers/_components/ExportCSVButton";
 import { PlanBoxes } from "./_components/PlanBoxes";
@@ -91,15 +92,32 @@ export default async function BienDetailPage({ params }: { params: Promise<{ id:
                       className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
                         box.statut === "loué"
                           ? "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300"
+                          : box.statut === "réservé"
+                          ? "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300"
+                          : box.statut === "indisponible"
+                          ? "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300"
                           : "bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200"
                       }`}
                     >
-                      {box.statut === "loué" ? "Loué" : "Vacant"}
+                      {box.statut === "loué"
+                        ? "Loué"
+                        : box.statut === "réservé"
+                        ? "Réservé"
+                        : box.statut === "indisponible"
+                        ? "Indisponible"
+                        : "Vacant"}
                     </span>
                   </td>
                   <td className="px-4 py-3">{box.locataireActuel ?? "—"}</td>
                   <td className="px-4 py-3">
-                    {box.statut === "vacant" && <SupprimerBoxButton boxId={box.id} numero={box.numero} />}
+                    <div className="flex items-center gap-2">
+                      {box.statut !== "loué" && (
+                        <ChangerStatutBoxButton boxId={box.id} statutActuel={box.statut} />
+                      )}
+                      {box.statut === "vacant" && (
+                        <SupprimerBoxButton boxId={box.id} numero={box.numero} />
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

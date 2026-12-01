@@ -374,6 +374,70 @@ export async function envoyerEmailPaiementEchoue(destinataire: string): Promise<
   });
 }
 
+export async function envoyerEmailAlerteFinContrat(
+  destinataire: string,
+  opts: {
+    locataireNom: string;
+    locatairePrenom: string;
+    bienNom: string;
+    boxNumero: string;
+    dateFin: Date;
+    joursRestants: number;
+  }
+): Promise<void> {
+  if (isDemoAddress(destinataire)) return;
+  if (!process.env.RESEND_API_KEY) return;
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+  const dateLabel = opts.dateFin.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+  const j = opts.joursRestants;
+  const subject = `⏰ Contrat expire dans ${j} jour${j > 1 ? "s" : ""} — ${opts.locatairePrenom} ${opts.locataireNom}`;
+  const html = `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#F4F8FF;font-family:Arial,sans-serif">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F4F8FF;padding:32px 16px">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)">
+        <tr><td style="background:#0047AB;padding:28px 32px">
+          <p style="margin:0;color:#ffffff;font-size:20px;font-weight:700;letter-spacing:1px">GESTIONPARK</p>
+          <p style="margin:6px 0 0;color:rgba(255,255,255,.75);font-size:13px">Application de gestion de boxs de stockage</p>
+        </td></tr>
+        <tr><td style="padding:32px">
+          <h1 style="margin:0 0 8px;font-size:22px;color:#0F2C59">⏰ Fin de contrat dans ${j} jour${j > 1 ? "s" : ""}</h1>
+          <p style="margin:0 0 20px;color:#64748B;font-size:14px;line-height:1.6">
+            Le bail de <strong>${opts.locatairePrenom} ${opts.locataireNom}</strong> pour le box <strong>${opts.boxNumero}</strong> (${opts.bienNom})
+            arrive à échéance le <strong>${dateLabel}</strong>, soit dans <strong>${j} jour${j > 1 ? "s" : ""}</strong>.
+          </p>
+          <p style="margin:0 0 16px;color:#64748B;font-size:14px;line-height:1.6">
+            Pensez à contacter votre locataire pour organiser l'état des lieux de sortie ou le renouvellement du bail.
+          </p>
+          <table cellpadding="0" cellspacing="0" style="margin:0 0 24px">
+            <tr><td style="border-radius:8px;background:#0047AB">
+              <a href="${siteUrl}/locataires" style="display:inline-block;padding:14px 28px;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">
+                Gérer dans GestionPark →
+              </a>
+            </td></tr>
+          </table>
+        </td></tr>
+        <tr><td style="background:#F8FAFC;padding:16px 32px;border-top:1px solid #E2E8F0">
+          <p style="margin:0;color:#94A3B8;font-size:11px;text-align:center">
+            GestionPark · contact@gestionpark.fr<br>
+            Alerte automatique — vous recevez cet email car une date de fin de contrat approche dans votre portefeuille.
+          </p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
+  await resend.emails.send({
+    from: EMAIL_FROM,
+    to: destinataire,
+    subject,
+    html,
+    text: `Le bail de ${opts.locatairePrenom} ${opts.locataireNom} (box ${opts.boxNumero}, ${opts.bienNom}) expire le ${dateLabel} (dans ${j} jour${j > 1 ? "s" : ""}). Connectez-vous sur ${siteUrl} pour gérer le renouvellement ou l'état des lieux de sortie.`,
+  });
+}
+
 export async function envoyerEmailResetMotDePasse(destinataire: string, lien: string): Promise<void> {
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) {
