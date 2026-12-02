@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 function Nav() {
   return (
-    <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-neutral-100 bg-white/95 px-6 py-3 backdrop-blur-sm dark:border-neutral-800 dark:bg-neutral-950/95">
+    <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-neutral-100 bg-white/95 px-6 py-3 backdrop-blur-sm">
       <Link href="/" className="flex items-center gap-2">
         <svg width="26" height="20" viewBox="0 0 80 60" aria-hidden="true">
           <polygon points="30,4 50,14 30,24 10,14" fill="#20B2AA" />
@@ -22,17 +22,17 @@ function Nav() {
           <rect x="32" y="37" width="17" height="5" rx="2" fill="#0097A7" />
         </svg>
         <span
-          className="text-sm font-bold tracking-wide text-[#0F2C59] dark:text-white"
+          className="text-sm font-bold tracking-wide text-[#0F2C59]"
           style={{ fontFamily: "var(--font-space-grotesk, sans-serif)" }}
         >
           GESTIONPARK
         </span>
       </Link>
       <div className="flex items-center gap-3">
-        <Link href="/tarifs" className="hidden text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 sm:block">
+        <Link href="/tarifs" className="hidden text-sm text-neutral-600 hover:text-neutral-900 sm:block">
           Tarifs
         </Link>
-        <Link href="/login" className="text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
+        <Link href="/login" className="text-sm text-neutral-600 hover:text-neutral-900">
           Connexion
         </Link>
         <Link
@@ -151,27 +151,22 @@ const ETAPES = [
 function IllustrationBien() {
   return (
     <svg viewBox="0 0 400 240" className="w-full" aria-hidden="true">
-      {/* Card */}
       <rect x="20" y="10" width="360" height="220" rx="12" fill="white" stroke="#E2E8F0" strokeWidth="1.5" />
-      {/* Header */}
       <rect x="20" y="10" width="360" height="44" rx="12" fill="#0047AB" />
       <rect x="20" y="38" width="360" height="16" fill="#0047AB" />
       <circle cx="48" cy="32" r="12" fill="rgba(255,255,255,0.15)" />
       <text x="48" y="37" textAnchor="middle" fill="white" fontSize="12" fontWeight="bold">GP</text>
       <text x="70" y="30" fill="white" fontSize="13" fontWeight="600">Nouvel entrepôt</text>
       <text x="70" y="45" fill="rgba(255,255,255,0.7)" fontSize="10">Étape 1 sur 2</text>
-      {/* Form fields */}
       <text x="40" y="80" fill="#6B7280" fontSize="10">Nom du bien</text>
       <rect x="40" y="86" width="200" height="28" rx="6" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
       <text x="52" y="104" fill="#0F2C59" fontSize="11">Entrepôt Nord — Zone A</text>
       <text x="40" y="132" fill="#6B7280" fontSize="10">Adresse</text>
       <rect x="40" y="138" width="320" height="28" rx="6" fill="#F8FAFC" stroke="#0047AB" strokeWidth="1.5" />
       <text x="52" y="156" fill="#0F2C59" fontSize="11">12 rue des Artisans, 69003 Lyon</text>
-      {/* Box count */}
       <text x="40" y="186" fill="#6B7280" fontSize="10">Nombre d&apos;unités</text>
       <rect x="40" y="192" width="80" height="28" rx="6" fill="#EFF6FF" stroke="#0047AB" strokeWidth="1.5" />
       <text x="80" y="210" textAnchor="middle" fill="#0047AB" fontSize="14" fontWeight="700">24</text>
-      {/* Box grid preview */}
       {[0,1,2,3,4,5].map((i) => (
         <rect key={i} x={160 + (i % 3) * 38} y={192 + Math.floor(i / 3) * 16} width="30" height="12" rx="3"
           fill={i < 4 ? "#DCFCE7" : "#F1F5F9"} stroke={i < 4 ? "#86EFAC" : "#E2E8F0"} strokeWidth="1" />
@@ -190,31 +185,26 @@ function IllustrationLocataire() {
       <rect x="20" y="10" width="360" height="44" rx="12" fill="#0047AB" />
       <rect x="20" y="38" width="360" height="16" fill="#0047AB" />
       <text x="40" y="37" fill="white" fontSize="13" fontWeight="600">Nouveau locataire</text>
-      {/* Avatar */}
       <circle cx="340" cy="32" r="16" fill="rgba(255,255,255,0.2)" />
       <circle cx="340" cy="28" r="6" fill="rgba(255,255,255,0.6)" />
       <ellipse cx="340" cy="40" rx="10" ry="6" fill="rgba(255,255,255,0.4)" />
-      {/* Fields */}
       <text x="40" y="76" fill="#6B7280" fontSize="10">Prénom &amp; Nom</text>
       <rect x="40" y="82" width="150" height="26" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
       <text x="52" y="98" fill="#0F2C59" fontSize="11">Martin Lefebvre</text>
       <text x="210" y="76" fill="#6B7280" fontSize="10">Email</text>
       <rect x="210" y="82" width="150" height="26" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
       <text x="222" y="98" fill="#0F2C59" fontSize="11">m.lefebvre@…</text>
-      {/* Box selector */}
       <text x="40" y="126" fill="#6B7280" fontSize="10">Box attribué</text>
       <rect x="40" y="132" width="80" height="26" rx="5" fill="#EFF6FF" stroke="#0047AB" strokeWidth="1.5" />
       <text x="80" y="148" textAnchor="middle" fill="#0047AB" fontSize="11" fontWeight="600">Box A03</text>
       <rect x="130" y="132" width="80" height="26" rx="5" fill="#F1F5F9" stroke="#E2E8F0" strokeWidth="1" />
       <text x="170" y="148" textAnchor="middle" fill="#94A3B8" fontSize="11">+ Ajouter</text>
-      {/* Loyer */}
       <text x="40" y="176" fill="#6B7280" fontSize="10">Loyer mensuel (€)</text>
       <rect x="40" y="182" width="100" height="26" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
       <text x="90" y="198" textAnchor="middle" fill="#0F2C59" fontSize="12" fontWeight="600">120,00</text>
       <text x="160" y="176" fill="#6B7280" fontSize="10">Dépôt de garantie (€)</text>
       <rect x="160" y="182" width="100" height="26" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
       <text x="210" y="198" textAnchor="middle" fill="#0F2C59" fontSize="12">240,00</text>
-      {/* CTA */}
       <rect x="280" y="182" width="100" height="26" rx="5" fill="#0047AB" />
       <text x="330" y="198" textAnchor="middle" fill="white" fontSize="11" fontWeight="600">Créer →</text>
     </svg>
@@ -225,7 +215,6 @@ function IllustrationLoyer() {
   return (
     <svg viewBox="0 0 400 240" className="w-full" aria-hidden="true">
       <rect x="20" y="10" width="360" height="220" rx="12" fill="white" stroke="#E2E8F0" strokeWidth="1.5" />
-      {/* Stats row */}
       <rect x="20" y="10" width="114" height="70" rx="8" fill="#EFF6FF" stroke="#BFDBFE" strokeWidth="1" />
       <text x="77" y="34" textAnchor="middle" fill="#6B7280" fontSize="9">Encaissé</text>
       <text x="77" y="56" textAnchor="middle" fill="#0047AB" fontSize="20" fontWeight="700">1 440</text>
@@ -238,13 +227,11 @@ function IllustrationLoyer() {
       <text x="323" y="34" textAnchor="middle" fill="#6B7280" fontSize="9">Taux paiement</text>
       <text x="323" y="56" textAnchor="middle" fill="#16A34A" fontSize="20" fontWeight="700">86%</text>
       <text x="323" y="72" textAnchor="middle" fill="#6B7280" fontSize="9">ce mois</text>
-      {/* Table header */}
       <rect x="20" y="88" width="360" height="22" fill="#F8FAFC" />
       <text x="36" y="102" fill="#94A3B8" fontSize="10">Locataire</text>
       <text x="180" y="102" fill="#94A3B8" fontSize="10">Box</text>
       <text x="250" y="102" fill="#94A3B8" fontSize="10">Loyer</text>
       <text x="320" y="102" fill="#94A3B8" fontSize="10">Statut</text>
-      {/* Rows */}
       {[
         { nom: "M. Lefebvre", box: "A03", loyer: "120 €", statut: "Payé", color: "#16A34A", bg: "#F0FDF4" },
         { nom: "Mme Dupont", box: "B01", loyer: "95 €", statut: "Payé", color: "#16A34A", bg: "#F0FDF4" },
@@ -269,7 +256,6 @@ function IllustrationImport() {
   return (
     <svg viewBox="0 0 400 240" className="w-full" aria-hidden="true">
       <rect x="20" y="10" width="360" height="220" rx="12" fill="white" stroke="#E2E8F0" strokeWidth="1.5" />
-      {/* Steps bar */}
       <rect x="40" y="20" width="320" height="30" rx="8" fill="#F1F5F9" />
       {[0,1,2].map((i) => (
         <g key={i}>
@@ -280,7 +266,6 @@ function IllustrationImport() {
       <text x="80" y="62" textAnchor="middle" fill="#0097A7" fontSize="9">Chargement</text>
       <text x="200" y="62" textAnchor="middle" fill="#0047AB" fontSize="9" fontWeight="600">Vérification</text>
       <text x="320" y="62" textAnchor="middle" fill="#94A3B8" fontSize="9">Confirmation</text>
-      {/* Matching lines */}
       <text x="40" y="88" fill="#6B7280" fontSize="10" fontWeight="600">Rapprochements détectés (4/5)</text>
       {[
         { lib: "Virt. LEFEBVRE M 120€", nom: "M. Lefebvre — Box A03", ok: true },
@@ -319,17 +304,13 @@ function IllustrationAuto() {
           <rect x="20" y={68 + i * 42} width="360" height="38" rx="8"
             fill={item.actif ? (i % 2 === 0 ? "#F8FAFF" : "white") : "#FAFAFA"}
             stroke={item.actif ? "#BFDBFE" : "#E2E8F0"} strokeWidth="1" />
-          {/* Toggle */}
           <rect x="334" y={79 + i * 42} width="32" height="16" rx="8" fill={item.actif ? item.color : "#E2E8F0"} />
           <circle cx={item.actif ? 357 : 343} cy={87 + i * 42} r="6" fill="white" />
-          {/* Icon dot */}
           <circle cx="40" cy={87 + i * 42} r="5" fill={item.actif ? item.color : "#E2E8F0"} />
           <text x="54" y={84 + i * 42} fill={item.actif ? "#0F2C59" : "#94A3B8"} fontSize="11" fontWeight="600">{item.titre}</text>
           <text x="54" y={97 + i * 42} fill="#94A3B8" fontSize="9">{item.sous}</text>
         </g>
       ))}
-      {/* Activity badge */}
-      <rect x="40" y="238" width="0" height="0" />
     </svg>
   );
 }
@@ -338,7 +319,6 @@ function IllustrationFinances() {
   return (
     <svg viewBox="0 0 400 240" className="w-full" aria-hidden="true">
       <rect x="20" y="10" width="360" height="220" rx="12" fill="white" stroke="#E2E8F0" strokeWidth="1.5" />
-      {/* KPI row */}
       {[
         { label: "Revenus / mois", val: "2 160 €", trend: "+3,2%", tcolor: "#16A34A", bg: "#F0FDF4" },
         { label: "Cash-flow net", val: "890 €", trend: "+12%", tcolor: "#16A34A", bg: "#EFF6FF" },
@@ -351,7 +331,6 @@ function IllustrationFinances() {
           <text x={82 + i * 118} y="66" textAnchor="middle" fill={kpi.tcolor} fontSize="8">{kpi.trend}</text>
         </g>
       ))}
-      {/* Bar chart */}
       <text x="40" y="92" fill="#6B7280" fontSize="10">Revenus mensuels (€)</text>
       {[1800, 2100, 1950, 2160, 2160, 2040].map((v, i) => {
         const h = (v / 2400) * 80;
@@ -365,7 +344,6 @@ function IllustrationFinances() {
           </g>
         );
       })}
-      {/* Rendement badge */}
       <rect x="280" y="100" width="90" height="52" rx="8" fill="#0F2C59" />
       <text x="325" y="118" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="9">Rendement net</text>
       <text x="325" y="138" textAnchor="middle" fill="white" fontSize="18" fontWeight="700">7,4%</text>
@@ -385,55 +363,57 @@ const ILLUSTRATIONS: Record<string, React.ReactNode> = {
 
 export default function TutorielPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-neutral-950">
+    <div className="min-h-screen bg-white">
       <Nav />
 
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
-      <section className="border-b border-neutral-100 bg-gradient-to-b from-[#F4F8FF] to-white px-6 py-16 text-center dark:border-neutral-800 dark:from-neutral-900 dark:to-neutral-950">
+      <section
+        className="px-6 py-20 text-center"
+        style={{ background: "linear-gradient(to bottom, #0F2C59 0%, #152E5B 50%, #0047AB 100%)" }}
+      >
         <div className="mx-auto max-w-2xl">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-sm font-medium text-[#0047AB] dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M7 1L8.8 5.2L13.4 5.5L10 8.6L11 13.2L7 10.8L3 13.2L4 8.6L0.6 5.5L5.2 5.2L7 1Z" fill="currentColor" />
             </svg>
             Tutoriel · 6 étapes · démarrez en 7 minutes
           </div>
           <h1
-            className="mb-4 text-4xl font-extrabold tracking-tight text-[#0F2C59] dark:text-white sm:text-5xl"
+            className="mb-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl"
             style={{ fontFamily: "var(--font-space-grotesk, sans-serif)" }}
           >
             Comment fonctionne<br />
-            <span style={{ color: "#0047AB" }}>GestionPark&nbsp;?</span>
+            <span style={{ color: "#20B2AA" }}>GestionPark&nbsp;?</span>
           </h1>
-          <p className="mb-8 text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="mb-8 text-lg leading-relaxed text-blue-100">
             Du compte créé à votre premier bilan financier&nbsp;: voici tout le parcours,
             étape par étape. Les 3 premières suffisent pour démarrer.
           </p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/signup"
-              className="rounded-lg px-6 py-3 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90"
-              style={{ backgroundColor: "#0047AB" }}
+              className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0047AB] shadow-sm transition-opacity hover:opacity-90"
             >
               Créer un compte gratuit →
             </Link>
             <Link
               href="#etape-1"
-              className="rounded-lg border border-neutral-200 bg-white px-6 py-3 text-sm font-semibold text-neutral-700 shadow-sm transition-colors hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+              className="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
             >
               Voir les 6 étapes
             </Link>
           </div>
-          <div className="mt-6 flex items-center justify-center gap-6 text-xs text-neutral-500 dark:text-neutral-500">
+          <div className="mt-6 flex items-center justify-center gap-6 text-xs text-blue-200">
             <span className="flex items-center gap-1.5">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#16A34A" strokeWidth="1.5"/><path d="M3.5 6L5.5 8L8.5 4.5" stroke="#16A34A" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#20B2AA" strokeWidth="1.5"/><path d="M3.5 6L5.5 8L8.5 4.5" stroke="#20B2AA" strokeWidth="1.5" strokeLinecap="round"/></svg>
               30 jours d&apos;essai gratuit
             </span>
             <span className="flex items-center gap-1.5">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#16A34A" strokeWidth="1.5"/><path d="M3.5 6L5.5 8L8.5 4.5" stroke="#16A34A" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#20B2AA" strokeWidth="1.5"/><path d="M3.5 6L5.5 8L8.5 4.5" stroke="#20B2AA" strokeWidth="1.5" strokeLinecap="round"/></svg>
               Sans carte bancaire
             </span>
             <span className="flex items-center gap-1.5">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#16A34A" strokeWidth="1.5"/><path d="M3.5 6L5.5 8L8.5 4.5" stroke="#16A34A" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#20B2AA" strokeWidth="1.5"/><path d="M3.5 6L5.5 8L8.5 4.5" stroke="#20B2AA" strokeWidth="1.5" strokeLinecap="round"/></svg>
               Données hébergées en France
             </span>
           </div>
@@ -441,25 +421,25 @@ export default function TutorielPage() {
       </section>
 
       {/* ── Aperçu des 6 étapes ───────────────────────────────────────────── */}
-      <section className="border-b border-neutral-100 px-6 py-12 dark:border-neutral-800">
+      <section className="border-b border-neutral-100 px-6 py-12">
         <div className="mx-auto max-w-4xl">
-          <p className="mb-6 text-center text-sm font-medium uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+          <p className="mb-6 text-center text-sm font-medium uppercase tracking-widest text-neutral-400">
             Les 6 étapes en un coup d&apos;œil
           </p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {ETAPES.map((e, i) => (
+            {ETAPES.map((e) => (
               <a
                 key={e.id}
                 href={`#${e.id}`}
-                className="group flex flex-col rounded-xl border border-neutral-200 bg-white p-4 transition-all hover:border-blue-300 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-blue-700"
+                className="group flex flex-col rounded-xl border border-neutral-200 bg-white p-4 transition-all hover:border-blue-300 hover:shadow-md"
               >
-                <span className="mb-2 text-xs font-bold tracking-widest text-neutral-400 dark:text-neutral-500">
+                <span className="mb-2 text-xs font-bold tracking-widest text-neutral-400">
                   ÉTAPE {e.numero}
                 </span>
-                <span className="mb-1 flex-1 text-sm font-semibold leading-snug text-[#0F2C59] group-hover:text-[#0047AB] dark:text-neutral-200 dark:group-hover:text-blue-400">
+                <span className="mb-1 flex-1 text-sm font-semibold leading-snug text-[#0F2C59] group-hover:text-[#0047AB]">
                   {e.titre}
                 </span>
-                <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-xs text-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-400">
+                <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-xs text-neutral-500">
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                     <circle cx="5" cy="5" r="4" stroke="currentColor" strokeWidth="1.2"/>
                     <path d="M5 3V5.5L6.5 7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
@@ -481,21 +461,19 @@ export default function TutorielPage() {
               id={e.id}
               className="scroll-mt-20 py-14 first:pt-6"
             >
-              {/* Separator between steps */}
               {i > 0 && (
                 <div className="mb-14 flex items-center gap-4">
-                  <div className="flex-1 border-t border-neutral-100 dark:border-neutral-800" />
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900">
+                  <div className="flex-1 border-t border-neutral-100" />
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200 bg-white">
                     <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
                       <path d="M5 1V11M5 11L1.5 7.5M5 11L8.5 7.5" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                   </div>
-                  <div className="flex-1 border-t border-neutral-100 dark:border-neutral-800" />
+                  <div className="flex-1 border-t border-neutral-100" />
                 </div>
               )}
 
               <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-                {/* Content */}
                 <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                   <div className="mb-5 flex items-center gap-3">
                     <div
@@ -504,7 +482,7 @@ export default function TutorielPage() {
                     >
                       {e.numero}
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs font-medium text-neutral-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-400">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs font-medium text-neutral-600">
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                         <circle cx="5" cy="5" r="4" stroke="currentColor" strokeWidth="1.2"/>
                         <path d="M5 3V5.5L6.5 7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
@@ -514,12 +492,12 @@ export default function TutorielPage() {
                   </div>
 
                   <h2
-                    className="mb-3 text-2xl font-extrabold text-[#0F2C59] dark:text-white sm:text-3xl"
+                    className="mb-3 text-2xl font-extrabold text-[#0F2C59] sm:text-3xl"
                     style={{ fontFamily: "var(--font-space-grotesk, sans-serif)" }}
                   >
                     {e.titre}
                   </h2>
-                  <p className="mb-6 text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  <p className="mb-6 text-base leading-relaxed text-neutral-600">
                     {e.intro}
                   </p>
 
@@ -535,10 +513,10 @@ export default function TutorielPage() {
                           </svg>
                         </div>
                         <div>
-                          <span className="text-sm font-semibold text-[#0F2C59] dark:text-neutral-200">
+                          <span className="text-sm font-semibold text-[#0F2C59]">
                             {pt.label}&nbsp;—&nbsp;
                           </span>
-                          <span className="text-sm text-neutral-600 dark:text-neutral-400">{pt.detail}</span>
+                          <span className="text-sm text-neutral-600">{pt.detail}</span>
                         </div>
                       </li>
                     ))}
@@ -551,12 +529,11 @@ export default function TutorielPage() {
                     <p className="text-sm font-semibold" style={{ color: "#0F766E" }}>
                       Bénéfice clé
                     </p>
-                    <p className="mt-1 text-sm text-neutral-700 dark:text-neutral-300">{e.benefice}</p>
+                    <p className="mt-1 text-sm text-neutral-700">{e.benefice}</p>
                   </div>
                 </div>
 
-                {/* Illustration */}
-                <div className={`rounded-2xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                <div className={`rounded-2xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm ${i % 2 === 1 ? "lg:order-1" : ""}`}>
                   {ILLUSTRATIONS[e.illustrationId]}
                 </div>
               </div>
@@ -602,7 +579,7 @@ export default function TutorielPage() {
       </section>
 
       {/* ── Footer minimal ────────────────────────────────────────────────── */}
-      <footer className="border-t border-neutral-100 px-6 py-8 dark:border-neutral-800">
+      <footer className="border-t border-neutral-100 px-6 py-8">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 sm:flex-row">
           <Link href="/" className="flex items-center gap-2">
             <svg width="22" height="17" viewBox="0 0 80 60" aria-hidden="true">
@@ -610,15 +587,15 @@ export default function TutorielPage() {
               <polygon points="10,14 30,24 30,42 10,32" fill="#0097A7" />
               <polygon points="30,24 50,14 50,32 30,42" fill="#0047AB" />
             </svg>
-            <span className="text-sm font-bold tracking-wide text-[#0F2C59] dark:text-white">GESTIONPARK</span>
+            <span className="text-sm font-bold tracking-wide text-[#0F2C59]">GESTIONPARK</span>
           </Link>
-          <nav className="flex flex-wrap justify-center gap-4 text-xs text-neutral-500 dark:text-neutral-500">
-            <Link href="/tarifs" className="hover:text-neutral-800 dark:hover:text-neutral-300">Tarifs</Link>
-            <Link href="/blog" className="hover:text-neutral-800 dark:hover:text-neutral-300">Blog</Link>
-            <Link href="/cgu" className="hover:text-neutral-800 dark:hover:text-neutral-300">CGU</Link>
-            <Link href="/confidentialite" className="hover:text-neutral-800 dark:hover:text-neutral-300">Confidentialité</Link>
+          <nav className="flex flex-wrap justify-center gap-4 text-xs text-neutral-500">
+            <Link href="/tarifs" className="hover:text-neutral-800">Tarifs</Link>
+            <Link href="/blog" className="hover:text-neutral-800">Blog</Link>
+            <Link href="/cgu" className="hover:text-neutral-800">CGU</Link>
+            <Link href="/confidentialite" className="hover:text-neutral-800">Confidentialité</Link>
           </nav>
-          <p className="text-xs text-neutral-400 dark:text-neutral-600">
+          <p className="text-xs text-neutral-400">
             © {new Date().getFullYear()} GestionPark
           </p>
         </div>
