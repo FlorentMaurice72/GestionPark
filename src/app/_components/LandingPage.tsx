@@ -418,21 +418,67 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── STATS ───────────────────────────────────────────────────── */}
-      <section className="border-y border-neutral-100 bg-neutral-50/60 py-12">
+      {/* ── CE QUE VOUS GAGNEZ ──────────────────────────────────────── */}
+      <section className="border-y border-neutral-100 bg-neutral-50/60 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 text-center">
-            {[
-              { value: "2h/mois", label: "Récupérées sur vos tâches administratives récurrentes" },
-              { value: "0 tableur", label: "Baux, loyers et locataires dans une seule interface" },
-              { value: "30 sec", label: "Pour encaisser un loyer et envoyer la quittance PDF" },
-              { value: "Zéro oubli", label: "Relances et révisions ICC pilotées automatiquement" },
-            ].map((s) => (
-              <div key={s.label}>
-                <p className="font-display text-3xl font-bold text-brand">{s.value}</p>
-                <p className="mt-1 text-sm text-slate-500">{s.label}</p>
-              </div>
-            ))}
+          <p className="mb-10 text-center text-sm font-semibold uppercase tracking-widest text-canard">Ce que vous gagnez</p>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {/* Temps */}
+            <div className="rounded-2xl border border-neutral-200 bg-white p-8">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-canard/10 text-2xl">⏱</div>
+              <h3 className="font-display mb-2 text-xl font-bold text-slate-900">Votre temps</h3>
+              <p className="mb-5 text-sm leading-relaxed text-slate-500">
+                Les tâches qui vous prenaient des heures sont maintenant automatiques. Quittances, relances, révisions ICC — l&apos;application s&apos;en charge à votre place.
+              </p>
+              <ul className="space-y-2">
+                {["Quittances PDF envoyées automatiquement", "Relances impayés sans intervention", "Révision ICC calculée à la date anniversaire"].map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-slate-600">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 shrink-0 text-canard" aria-hidden="true">
+                      <path d="M2 6l3 3 5-5" />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Suivi */}
+            <div className="rounded-2xl border border-brand/20 bg-brand/5 p-8">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-2xl">👁</div>
+              <h3 className="font-display mb-2 text-xl font-bold text-slate-900">Votre suivi</h3>
+              <p className="mb-5 text-sm leading-relaxed text-slate-500">
+                Plus besoin d&apos;ouvrir trois fichiers pour savoir où vous en êtes. Tout votre parc — disponibilités, loyers, impayés — visible en un coup d&apos;œil depuis un seul écran.
+              </p>
+              <ul className="space-y-2">
+                {["Plan interactif de vos boxs en temps réel", "Tableau de bord loyers et impayés", "État de chaque unité en un clic"].map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-slate-600">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true">
+                      <path d="M2 6l3 3 5-5" />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Sérénité */}
+            <div className="rounded-2xl border border-neutral-200 bg-white p-8">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-canard/10 text-2xl">🧠</div>
+              <h3 className="font-display mb-2 text-xl font-bold text-slate-900">Votre sérénité</h3>
+              <p className="mb-5 text-sm leading-relaxed text-slate-500">
+                Zéro oubli, zéro impayé ignoré, zéro échéance manquée. GestionPark surveille à votre place et vous alerte au bon moment — même quand vous n&apos;y pensez plus.
+              </p>
+              <ul className="space-y-2">
+                {["Alertes fin de bail 60, 30 et 7 jours avant", "Impayés mis en évidence automatiquement", "Aucune action oubliée, aucun retard non vu"].map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-slate-600">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 shrink-0 text-canard" aria-hidden="true">
+                      <path d="M2 6l3 3 5-5" />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
