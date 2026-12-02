@@ -423,10 +423,10 @@ export function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 text-center">
             {[
-              { value: "5 min", label: "Pour créer votre bien et vos premiers boxs" },
-              { value: "Alertes auto", label: "Gardez le contrôle de vos impayés" },
-              { value: "0 €", label: "De frais cachés — un seul abonnement" },
-              { value: "1 clic", label: "Pour enregistrer un paiement et envoyer la quittance" },
+              { value: "2h/mois", label: "Récupérées sur vos tâches administratives récurrentes" },
+              { value: "0 tableur", label: "Baux, loyers et locataires dans une seule interface" },
+              { value: "30 sec", label: "Pour encaisser un loyer et envoyer la quittance PDF" },
+              { value: "Zéro oubli", label: "Relances et révisions ICC pilotées automatiquement" },
             ].map((s) => (
               <div key={s.label}>
                 <p className="font-display text-3xl font-bold text-brand">{s.value}</p>
