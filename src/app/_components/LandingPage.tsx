@@ -425,7 +425,11 @@ export function LandingPage() {
           <div className="grid gap-6 sm:grid-cols-3">
             {/* Temps */}
             <div className="rounded-2xl border border-neutral-200 bg-white p-8">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-canard/10 text-2xl">⏱</div>
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-canard/10">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-canard" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
+                </svg>
+              </div>
               <h3 className="font-display mb-2 text-xl font-bold text-slate-900">Votre temps</h3>
               <p className="mb-5 text-sm leading-relaxed text-slate-500">
                 Les tâches qui vous prenaient des heures sont maintenant automatiques. Quittances, relances, révisions ICC — l&apos;application s&apos;en charge à votre place.
@@ -444,7 +448,11 @@ export function LandingPage() {
 
             {/* Suivi */}
             <div className="rounded-2xl border border-brand/20 bg-brand/5 p-8">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-2xl">👁</div>
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-brand" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </div>
               <h3 className="font-display mb-2 text-xl font-bold text-slate-900">Votre suivi</h3>
               <p className="mb-5 text-sm leading-relaxed text-slate-500">
                 Plus besoin d&apos;ouvrir trois fichiers pour savoir où vous en êtes. Tout votre parc — disponibilités, loyers, impayés — visible en un coup d&apos;œil depuis un seul écran.
@@ -463,7 +471,11 @@ export function LandingPage() {
 
             {/* Sérénité */}
             <div className="rounded-2xl border border-neutral-200 bg-white p-8">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-canard/10 text-2xl">🧠</div>
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-canard/10">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-canard" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+              </div>
               <h3 className="font-display mb-2 text-xl font-bold text-slate-900">Votre sérénité</h3>
               <p className="mb-5 text-sm leading-relaxed text-slate-500">
                 Zéro oubli, zéro impayé ignoré, zéro échéance manquée. GestionPark surveille à votre place et vous alerte au bon moment — même quand vous n&apos;y pensez plus.
