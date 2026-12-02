@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { PricingSection } from "./PricingSection";
-import { DashboardPreview } from "./DashboardPreview";
+import { ParcInteractif } from "./marketing/ParcInteractif";
 import { JsonLd } from "@/components/JsonLd";
 
-const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+// ── SEO structured data ───────────────────────────────────────────────────────
+
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestion-park.fr";
 
 const SOFTWARE_APP_LD = {
   "@context": "https://schema.org",
@@ -20,14 +22,6 @@ const SOFTWARE_APP_LD = {
     priceCurrency: "EUR",
     description: "Plan Essentiel — jusqu'à 30 unités (boxs, places, garages)",
   },
-  featureList: [
-    "Gestion multi-biens",
-    "Import CSV bancaire",
-    "Révision de loyer IRL/ICC automatique",
-    "Quittances PDF automatiques",
-    "Suivi des impayés",
-    "Tableau de bord temps réel",
-  ],
 };
 
 const ORGANIZATION_LD = {
@@ -35,223 +29,575 @@ const ORGANIZATION_LD = {
   "@type": "Organization",
   name: "GestionPark",
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
-  sameAs: [`${SITE_URL}/blog`],
 };
 
-const FAQ_QUESTIONS = [
+// ── Static data ───────────────────────────────────────────────────────────────
+
+const PROBLEMS = [
   {
-    q: "Est-ce vraiment gratuit au départ ?",
-    r: "Oui, 30 jours d'essai complet sans carte bancaire. Aucun prélèvement pendant la période d'essai. Un email de rappel est envoyé 3 jours avant la fin.",
+    emoji: "📂",
+    title: "Informations dispersées",
+    desc: "Vos baux dans un dossier, vos loyers dans un autre fichier, les coordonnées locataires dans vos emails. Retrouver une information prend trop de temps.",
   },
   {
-    q: "Combien d'unités puis-je gérer ?",
-    r: "Le plan Essentiel (9,90 €/mois) gère jusqu'à 30 unités (boxs de stockage, places de parking, garages). Le plan Pro (24,90 €/mois) est illimité, avec relances email automatiques, avis d'échéance mensuel et export comptable complet.",
+    emoji: "💸",
+    title: "Paiements suivis à la main",
+    desc: "Chaque mois, vous vérifiez manuellement quels loyers sont arrivés. Les relances se font par SMS ou email tapé à la main. Les quittances aussi.",
   },
   {
-    q: "Mon relevé bancaire est-il compatible ?",
-    r: "Oui. GestionPark accepte les exports CSV de toutes les banques françaises : Crédit Mutuel, CIC, BNP Paribas, LCL, Société Générale, Boursorama et bien d'autres.",
-  },
-  {
-    q: "Puis-je gérer plusieurs bâtiments ou sites ?",
-    r: "Oui, le multi-biens est inclus dans les deux plans. Vous gérez autant de bâtiments que vous voulez depuis un seul compte avec une vue globale du taux d'occupation.",
-  },
-  {
-    q: "Comment sont générées les quittances ?",
-    r: "Après chaque paiement validé, GestionPark génère automatiquement une quittance PDF à votre nom de bailleur. Vous pouvez la télécharger et l'envoyer par email en un clic.",
-  },
-  {
-    q: "Mes données sont-elles sécurisées ?",
-    r: "Oui. Les données sont hébergées en Europe, transmises en HTTPS/TLS et sauvegardées quotidiennement. GestionPark ne revend jamais vos données.",
-  },
-  {
-    q: "Y a-t-il une démo sans inscription ?",
-    r: "Oui ! Vous pouvez accéder à un compte démo pré-rempli avec de vraies données fictives pour tester toutes les fonctionnalités. Cliquez sur \"Essayer la démo\" en haut de page.",
-  },
-  {
-    q: "Puis-je annuler à tout moment ?",
-    r: "Oui, sans frais ni préavis. Résiliez en un clic depuis votre espace facturation. Vos données restent accessibles 30 jours après la résiliation.",
+    emoji: "🔍",
+    title: "Disponibilités difficiles à voir",
+    desc: "Impossible de savoir d'un coup d'œil combien de boxs sont libres, loués ou en attente. La réponse à un prospect vous oblige à ouvrir trois fichiers.",
   },
 ];
-
-const FAQ_LD = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ_QUESTIONS.map((faq) => ({
-    "@type": "Question",
-    name: faq.q,
-    acceptedAnswer: { "@type": "Answer", text: faq.r },
-  })),
-};
 
 const FEATURES = [
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-        <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
-      </svg>
-    ),
-    titre: "Tableau de bord multi-biens",
-    desc: "Vue globale en temps réel : taux d'occupation, loyers encaissés, impayés du mois et rentabilité par bâtiment sur 12 mois.",
+    label: "FONCTIONNALITÉ CLÉ",
+    title: "Plan interactif de votre parc",
+    desc: "Visualisez tous vos boxs en temps réel. Un code couleur vous indique instantanément ce qui est loué, libre ou en retard de paiement. Cliquez sur un box pour accéder à sa fiche complète.",
+    checks: ["Vue d'ensemble immédiate", "Statuts en temps réel", "Accès rapide aux fiches"],
+    benefit: "Répondez à un prospect en 5 secondes — vous savez exactement ce qui est disponible.",
+    mockup: "plan",
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-        <path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 20h16"/>
-      </svg>
-    ),
-    titre: "Import CSV bancaire",
-    desc: "Importez votre relevé Crédit Mutuel, BNP, LCL ou Société Générale. GestionPark identifie les loyers, les affecte automatiquement et détecte les doublons.",
+    label: "SUIVI FINANCIER",
+    title: "Loyers, quittances et impayés",
+    desc: "Enregistrez un paiement en un clic. GestionPark calcule les prorata, génère la quittance et l'envoie par email automatiquement. Les impayés ressortent en rouge.",
+    checks: ["Quittances PDF auto par email", "Calcul prorata automatique", "Tableau de bord impayés"],
+    benefit: "Plus besoin de créer vos quittances à la main — elles partent automatiquement.",
+    mockup: "loyers",
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
-      </svg>
-    ),
-    titre: "Suivi des paiements & impayés",
-    desc: "Chaque mois, visualisez d'un coup d'œil qui a payé, qui est en retard. Relancez par email directement depuis l'interface.",
+    label: "AUTOMATISATIONS",
+    title: "Alertes sans effort",
+    desc: "Activez une fois, oubliez le reste. Relances impayés à J+5, J+15, J+30. Alerte fin de bail à 60, 30 et 7 jours. Révision ICC calculée à la date anniversaire.",
+    checks: ["Relances impayés automatiques", "Alertes fin de bail 60/30/7j", "Révision ICC annuelle"],
+    benefit: "Zéro impayé ignoré, zéro échéance oubliée — l'application gère à votre place.",
+    mockup: "alertes",
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/>
-      </svg>
-    ),
-    titre: "Locataires & documents",
-    desc: "Fiches locataires avec historique complet, baux, pièces justificatives et quittances PDF générées automatiquement après chaque paiement.",
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
-      </svg>
-    ),
-    titre: "Révision de loyer (IRL / ICC)",
-    desc: "GestionPark suit les dates de révision de chaque bail et propose une révision guidée avec rappel 30 jours avant l'échéance.",
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
-      </svg>
-    ),
-    titre: "Rentabilité & statistiques",
-    desc: "Pour chaque bien : loyers mensuels, charges, résultat net, et évolution sur 12 mois. Des chiffres clairs pour prendre les bonnes décisions.",
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-        <rect x="3" y="3" width="4" height="4" rx="0.5"/><rect x="10" y="3" width="4" height="4" rx="0.5"/><rect x="17" y="3" width="4" height="4" rx="0.5"/>
-        <rect x="3" y="10" width="4" height="4" rx="0.5"/><rect x="10" y="10" width="4" height="4" rx="0.5"/><rect x="17" y="10" width="4" height="4" rx="0.5"/>
-        <rect x="3" y="17" width="4" height="4" rx="0.5"/><rect x="10" y="17" width="4" height="4" rx="0.5"/><rect x="17" y="17" width="4" height="4" rx="0.5"/>
-      </svg>
-    ),
-    titre: "Grille du parc",
-    desc: "Visualisez l'état de chaque box en un coup d'œil : vert = payé, rouge = impayé, gris = vacant. Idéal pour repérer les trous et les relances prioritaires.",
+    label: "DOCUMENTS",
+    title: "Bail signé en ligne & export comptable",
+    desc: "Envoyez le bail à signer via YouSign en un clic. Le locataire signe depuis son téléphone. En fin d'année, exportez vos loyers en CSV et téléchargez votre bilan comptable.",
+    checks: ["Signature électronique YouSign", "Export CSV loyers", "Bilan annuel PDF"],
+    benefit: "Plus besoin d'imprimer, de scanner ou de chercher dans vos emails en janvier.",
+    mockup: "docs",
   },
 ];
 
-function LogoSVG({ size = 28, className = "" }: { size?: number; className?: string }) {
-  const h = Math.round(size * 0.75);
+const PROFILES = [
+  {
+    emoji: "🏢",
+    title: "Propriétaires de garages & box indépendants",
+    desc: "Vous avez entre 5 et 30 unités gérées personnellement. GestionPark remplace vos fichiers Excel sans vous obliger à devenir gestionnaire immobilier à temps plein.",
+  },
+  {
+    emoji: "📦",
+    title: "Investisseurs en self-stockage",
+    desc: "Vous avez constitué un parc de box de 20 à 100 unités. GestionPark centralise tout : plan, baux, loyers, alertes et exports comptables pour votre déclaration fiscale.",
+  },
+  {
+    emoji: "🅿️",
+    title: "Propriétaires de parkings et entrepôts",
+    desc: "Vous louez des places de parking, des entrepôts ou des containers. GestionPark gère tous ces types d'unités dans la même interface, sur un ou plusieurs sites.",
+  },
+];
+
+const FAQ = [
+  {
+    q: "GestionPark convient-il à mon parc de 8 garages ?",
+    a: "Oui, GestionPark est conçu pour les propriétaires de 5 à 100 unités. Il n'y a pas de minimum d'unités. Vous pouvez commencer avec 1 box et en ajouter autant que vous voulez.",
+  },
+  {
+    q: "Dois-je installer quelque chose ?",
+    a: "Non. GestionPark est une application web qui fonctionne depuis n'importe quel navigateur, sur ordinateur, tablette ou téléphone. Aucune installation requise.",
+  },
+  {
+    q: "Mon relevé bancaire est-il compatible ?",
+    a: "Oui. GestionPark accepte les exports CSV de toutes les banques françaises : Crédit Mutuel, CIC, BNP Paribas, LCL, Société Générale, Boursorama et bien d'autres.",
+  },
+  {
+    q: "Mes données sont-elles sécurisées ?",
+    a: "Vos données sont hébergées en France, sur une infrastructure sécurisée et sauvegardée quotidiennement. Elles vous appartiennent et peuvent être exportées à tout moment.",
+  },
+  {
+    q: "Puis-je essayer avant de payer ?",
+    a: "Oui, l'essai est gratuit pendant 30 jours, sans carte bancaire. Vous avez accès à toutes les fonctionnalités pendant cette période.",
+  },
+  {
+    q: "Puis-je annuler à tout moment ?",
+    a: "Oui, sans frais ni préavis. Résiliez en un clic depuis votre espace facturation. Vos données restent accessibles 30 jours après la résiliation.",
+  },
+  {
+    q: "La signature YouSign est-elle incluse dans l'abonnement ?",
+    a: "GestionPark intègre YouSign pour l'envoi des baux à signer. Les signatures électroniques sont consommées selon votre usage YouSign. Les premières signatures sont incluses dans notre offre.",
+  },
+];
+
+// ── Mockup SVGs ───────────────────────────────────────────────────────────────
+
+function MockupPlan() {
   return (
-    <svg width={size} height={h} viewBox="0 0 80 60" aria-hidden="true" className={className}>
-      <polygon points="30,4 50,14 30,24 10,14" fill="#20B2AA" />
-      <polygon points="10,14 30,24 30,42 10,32" fill="#0097A7" />
-      <polygon points="30,24 50,14 50,32 30,42" fill="#0047AB" />
-      <polygon points="50,18 62,24 50,30 38,24" fill="#20B2AA" />
-      <polygon points="50,30 62,24 62,38 50,44" fill="#0047AB" />
-      <circle cx="26" cy="40" r="8" fill="#0097A7" />
-      <circle cx="26" cy="40" r="3.5" fill="white" />
-      <rect x="32" y="37" width="17" height="5" rx="2" fill="#0097A7" />
-      <rect x="42" y="42" width="3.5" height="3.5" fill="#0097A7" />
-      <rect x="47" y="42" width="3.5" height="3.5" fill="#0097A7" />
+    <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+      <rect width="400" height="220" fill="#F8FAFC" rx="8" />
+      <rect x="8" y="8" width="384" height="20" rx="4" fill="#0F2C59" />
+      <text x="20" y="22" fontFamily="sans-serif" fontSize="10" fill="white" fontWeight="600">Plan interactif — Entrepôt Roissy A</text>
+      {[["A-01","#DCFCE7","#86EFAC","#166534"],["A-02","#DCFCE7","#86EFAC","#166534"],["A-03","#FEE2E2","#FCA5A5","#991B1B"],["A-04","#FEF9C3","#FDE047","#854D0E"],["A-05","#DCFCE7","#86EFAC","#166534"],["A-06","#DCFCE7","#86EFAC","#166534"]].map(([id, bg, bd, tx], i) => (
+        <g key={id}>
+          <rect x={8 + i * 65} y={36} width={58} height={48} rx="6" fill={bg} stroke={bd} strokeWidth="1" />
+          <text x={8 + i * 65 + 29} y={58} fontFamily="sans-serif" fontSize="10" fill={tx} textAnchor="middle" fontWeight="700">{id}</text>
+          <text x={8 + i * 65 + 29} y={72} fontFamily="sans-serif" fontSize="8" fill={tx} textAnchor="middle" opacity=".7">{["12 m²","8 m²","15 m²","10 m²","12 m²","20 m²"][i]}</text>
+        </g>
+      ))}
+      {[["B-01","#EFF6FF","#BFDBFE","#1D4ED8"],["B-02","#DCFCE7","#86EFAC","#166534"],["B-03","#F1F5F9","#CBD5E1","#475569"],["B-04","#DCFCE7","#86EFAC","#166534"],["B-05","#EFF6FF","#BFDBFE","#1D4ED8"],["B-06","#DCFCE7","#86EFAC","#166534"]].map(([id, bg, bd, tx], i) => (
+        <g key={id}>
+          <rect x={8 + i * 65} y={92} width={58} height={48} rx="6" fill={bg} stroke={bd} strokeWidth="1" />
+          <text x={8 + i * 65 + 29} y={114} fontFamily="sans-serif" fontSize="10" fill={tx} textAnchor="middle" fontWeight="700">{id}</text>
+          <text x={8 + i * 65 + 29} y={128} fontFamily="sans-serif" fontSize="8" fill={tx} textAnchor="middle" opacity=".7">{["8 m²","10 m²","25 m²","12 m²","8 m²","15 m²"][i]}</text>
+        </g>
+      ))}
+      <rect x="8" y="150" width="384" height="60" rx="6" fill="white" stroke="#E2E8F0" strokeWidth="1" />
+      {[["9 loués","#166534","#DCFCE7"],["3 libres","#1D4ED8","#EFF6FF"],["0 retards","#991B1B","#FEE2E2"],["617 €/mois","#0047AB","#EFF6FF"]].map(([label, tx, bg], i) => (
+        <g key={label}>
+          <rect x={16 + i * 96} y={160} width="80" height="36" rx="6" fill={bg} />
+          <text x={56 + i * 96} y={175} fontFamily="sans-serif" fontSize="11" fill={tx} textAnchor="middle" fontWeight="700">{(label as string).split(" ")[0]}</text>
+          <text x={56 + i * 96} y={188} fontFamily="sans-serif" fontSize="8" fill={tx} textAnchor="middle" opacity=".7">{(label as string).split(" ").slice(1).join(" ")}</text>
+        </g>
+      ))}
     </svg>
   );
 }
 
+function MockupLoyers() {
+  return (
+    <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+      <rect width="400" height="220" fill="#F8FAFC" rx="8" />
+      <rect x="8" y="8" width="384" height="20" rx="4" fill="#0F2C59" />
+      <text x="20" y="22" fontFamily="sans-serif" fontSize="10" fill="white" fontWeight="600">Suivi loyers — Décembre 2026</text>
+      <rect x="8" y="34" width="384" height="18" fill="#F1F5F9" />
+      {["LOCATAIRE","BOX","MONTANT","STATUT","ACTION"].map((h, i) => (
+        <text key={h} x={[18,120,185,255,330][i]} y={47} fontFamily="sans-serif" fontSize="8" fill="#64748B" fontWeight="600">{h}</text>
+      ))}
+      {[
+        ["M. Dupont","A-01","95 €","Payé","Quittance","#DCFCE7","#166534"],
+        ["Mme Leroy","A-02","72 €","Payé","Quittance","#DCFCE7","#166534"],
+        ["M. Martin","A-05","95 €","En attente","Encaisser","#FEF9C3","#854D0E"],
+        ["M. Petit","B-02","85 €","Impayé","Relancer","#FEE2E2","#991B1B"],
+        ["Mme Simon","B-04","95 €","Payé","Quittance","#DCFCE7","#166534"],
+      ].map(([nom, box, mnt, statut, action, bg, tx], i) => (
+        <g key={nom}>
+          <rect x="8" y={52 + i * 26} width="384" height="25" fill={i % 2 === 0 ? "white" : "#F8FAFC"} />
+          <text x="18" y={68 + i * 26} fontFamily="sans-serif" fontSize="9" fill="#0F172A">{nom}</text>
+          <text x="120" y={68 + i * 26} fontFamily="sans-serif" fontSize="9" fill="#0F172A">{box}</text>
+          <text x="185" y={68 + i * 26} fontFamily="sans-serif" fontSize="9" fill="#0F172A">{mnt}</text>
+          <rect x="248" y={56 + i * 26} width="58" height="13" rx="6" fill={bg} />
+          <text x="277" y={66 + i * 26} fontFamily="sans-serif" fontSize="8" fill={tx} textAnchor="middle" fontWeight="600">{statut}</text>
+          <rect x="326" y={56 + i * 26} width="58" height="13" rx="4" fill={statut === "Impayé" ? "#EF4444" : statut === "En attente" ? "#0047AB" : "#E2E8F0"} />
+          <text x="355" y={66 + i * 26} fontFamily="sans-serif" fontSize="8" fill={statut === "Impayé" || statut === "En attente" ? "white" : "#475569"} textAnchor="middle" fontWeight="500">{action}</text>
+        </g>
+      ))}
+      <rect x="8" y="186" width="384" height="26" rx="4" fill="white" stroke="#E2E8F0" strokeWidth="1" />
+      <text x="18" y="203" fontFamily="sans-serif" fontSize="10" fill="#0F2C59" fontWeight="700">Total encaissé : 347 €</text>
+      <text x="200" y="203" fontFamily="sans-serif" fontSize="9" fill="#991B1B">1 impayé · 85 €</text>
+      <text x="300" y="203" fontFamily="sans-serif" fontSize="9" fill="#854D0E">1 en attente · 95 €</text>
+    </svg>
+  );
+}
+
+function MockupAlertes() {
+  return (
+    <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+      <rect width="400" height="220" fill="#F8FAFC" rx="8" />
+      <text x="16" y="24" fontFamily="sans-serif" fontSize="12" fill="#0F2C59" fontWeight="700">Automatisations actives</text>
+      {[
+        ["🔔","Relances impayés J+5, J+15, J+30","Email automatique au locataire"],
+        ["📅","Alerte fin de bail","60j, 30j et 7j avant échéance"],
+        ["📈","Révision annuelle ICC","Nouveau loyer calculé à la date anniversaire"],
+        ["📧","Envoi quittances automatique","PDF envoyé dès qu'un paiement est enregistré"],
+      ].map(([emoji, title, sub], i) => (
+        <g key={i.toString()}>
+          <rect x="8" y={36 + i * 46} width="384" height="38" rx="8" fill="white" stroke="#E2E8F0" strokeWidth="1" />
+          <text x="22" y={56 + i * 46} fontFamily="sans-serif" fontSize="16" textAnchor="middle">{emoji}</text>
+          <text x="40" y={52 + i * 46} fontFamily="sans-serif" fontSize="10" fill="#0F2C59" fontWeight="600">{title}</text>
+          <text x="40" y={65 + i * 46} fontFamily="sans-serif" fontSize="8" fill="#64748B">{sub}</text>
+          <rect x="348" y={45 + i * 46} width="34" height="18" rx="9" fill="#0097A7" />
+          <circle cx={372} cy={54 + i * 46} r="7" fill="white" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function MockupDocs() {
+  return (
+    <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+      <rect width="400" height="220" fill="#F8FAFC" rx="8" />
+      <text x="16" y="24" fontFamily="sans-serif" fontSize="12" fill="#0F2C59" fontWeight="700">Documents & Export</text>
+      <rect x="8" y="34" width="186" height="80" rx="8" fill="white" stroke="#E2E8F0" strokeWidth="1" />
+      <text x="22" y="54" fontFamily="sans-serif" fontSize="20" textAnchor="middle">✍️</text>
+      <text x="40" y="52" fontFamily="sans-serif" fontSize="10" fill="#0F2C59" fontWeight="600">Signature YouSign</text>
+      <text x="40" y="65" fontFamily="sans-serif" fontSize="8" fill="#64748B">Bail M. Dupont · Box A-01</text>
+      <rect x="16" y="74" width="70" height="12" rx="6" fill="#FEF9C3" />
+      <text x="51" y="83" fontFamily="sans-serif" fontSize="7" fill="#854D0E" textAnchor="middle" fontWeight="600">En attente</text>
+      <rect x="96" y="74" width="88" height="12" rx="4" fill="#0047AB" />
+      <text x="140" y="83" fontFamily="sans-serif" fontSize="8" fill="white" textAnchor="middle" fontWeight="600">Envoyer le lien ↗</text>
+      <rect x="206" y="34" width="186" height="80" rx="8" fill="white" stroke="#E2E8F0" strokeWidth="1" />
+      <text x="220" y="52" fontFamily="sans-serif" fontSize="10" fill="#0F2C59" fontWeight="600">Export comptable 2026</text>
+      <rect x="214" y="58" width="90" height="14" rx="4" fill="#EFF6FF" />
+      <text x="259" y="68" fontFamily="sans-serif" fontSize="8" fill="#0047AB" textAnchor="middle" fontWeight="600">↓ CSV loyers</text>
+      <rect x="314" y="58" width="70" height="14" rx="4" fill="#F0FDFC" />
+      <text x="349" y="68" fontFamily="sans-serif" fontSize="8" fill="#0097A7" textAnchor="middle" fontWeight="600">↓ Bilan PDF</text>
+      <text x="214" y="88" fontFamily="sans-serif" fontSize="20">📊</text>
+      <text x="236" y="90" fontFamily="sans-serif" fontSize="10" fill="#0F2C59" fontWeight="700">12 480 €</text>
+      <text x="236" y="103" fontFamily="sans-serif" fontSize="8" fill="#64748B">Loyers encaissés en 2026</text>
+      <rect x="8" y="124" width="384" height="88" rx="8" fill="white" stroke="#E2E8F0" strokeWidth="1" />
+      <text x="20" y="140" fontFamily="sans-serif" fontSize="10" fill="#0F2C59" fontWeight="600">Suivi de signature — Bail M. Martin</text>
+      {[["✓","Contrat créé","01/12 · 09:42","#0097A7","white"],["✓","Lien envoyé","martin@email.fr","#0097A7","white"],["3","Signé par locataire","En attente…","#E2E8F0","#94A3B8"],["4","Archivé signé","Après signature","#E2E8F0","#94A3B8"]].map(([num, title, sub, circleBg, circleTx], i) => (
+        <g key={i.toString()}>
+          <circle cx={26} cy={158 + i * 16} r="8" fill={circleBg} />
+          <text x={26} y={162 + i * 16} fontFamily="sans-serif" fontSize="8" fill={circleTx} textAnchor="middle" fontWeight="700">{num}</text>
+          <text x={40} y={158 + i * 16} fontFamily="sans-serif" fontSize="9" fill="#0F172A" fontWeight={i < 2 ? "600" : "400"}>{title}</text>
+          <text x={200} y={158 + i * 16} fontFamily="sans-serif" fontSize="8" fill="#64748B">{sub}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+const MOCKUP_COMPONENTS = {
+  plan: MockupPlan,
+  loyers: MockupLoyers,
+  alertes: MockupAlertes,
+  docs: MockupDocs,
+} as const;
+
+// ── Page ─────────────────────────────────────────────────────────────────────
+
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+    <div className="flex min-h-screen flex-col bg-white">
       <JsonLd data={SOFTWARE_APP_LD} />
       <JsonLd data={ORGANIZATION_LD} />
-      <JsonLd data={FAQ_LD} />
 
-      {/* ── Nav ─────────────────────────────────────────────────────── */}
-      <nav className="sticky top-0 z-40 border-b border-white/10 bg-nuit/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
-          <Link href="/" className="flex items-center gap-2 group">
-            <LogoSVG size={30} />
-            <span className="font-display text-lg font-bold tracking-wide text-white">
-              GESTIONPARK
-            </span>
-          </Link>
-          <div className="flex items-center gap-1 md:gap-2">
-            <Link href="/tutoriel" className="hidden rounded-md px-3 py-1.5 text-sm text-white/70 hover:bg-white/10 hover:text-white transition-colors sm:block">
-              Tutoriel
-            </Link>
-            <Link href="/tarifs" className="hidden rounded-md px-3 py-1.5 text-sm text-white/70 hover:bg-white/10 hover:text-white transition-colors sm:block">
-              Tarifs
-            </Link>
-            <Link href="/demo" className="hidden rounded-md px-3 py-1.5 text-sm text-white/70 hover:bg-white/10 hover:text-white transition-colors sm:block">
-              Démo
-            </Link>
-            <Link href="/login" className="rounded-md px-3 py-1.5 text-sm text-white/70 hover:bg-white/10 hover:text-white transition-colors">
-              Se connecter
-            </Link>
-            <Link href="/signup" className="rounded-md bg-canard px-4 py-2 text-sm font-semibold text-white hover:bg-canard-dk transition-colors">
-              Commencer
-            </Link>
+      {/* ── NAV ─────────────────────────────────────────────────────── */}
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/60 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between">
+            <div className="flex items-center gap-8">
+              <Link href="/" className="flex items-center gap-2 group">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand transition-transform group-hover:scale-105">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <rect x="2" y="2" width="5" height="5" rx="1.5" fill="white" />
+                    <rect x="9" y="2" width="5" height="5" rx="1.5" fill="white" opacity=".7" />
+                    <rect x="2" y="9" width="5" height="5" rx="1.5" fill="white" opacity=".7" />
+                    <rect x="9" y="9" width="5" height="5" rx="1.5" fill="white" opacity=".45" />
+                  </svg>
+                </div>
+                <span className="font-display font-bold text-slate-900 tracking-tight">GestionPark</span>
+              </Link>
+              <div className="hidden items-center gap-6 md:flex">
+                {[
+                  { label: "Fonctionnalités", href: "#fonctionnalites" },
+                  { label: "Pour qui ?", href: "#pour-qui" },
+                  { label: "Tarifs", href: "#tarifs" },
+                  { label: "Tutoriel", href: "/tutoriel" },
+                ].map((link) => (
+                  <Link key={link.label} href={link.href} className="text-sm text-slate-500 hover:text-slate-900 transition-colors">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <Link href="/login" className="hidden text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors sm:block">
+                Connexion
+              </Link>
+              <Link href="/signup" className="inline-flex h-9 items-center justify-center rounded-lg bg-canard px-4 text-sm font-semibold text-white transition-colors hover:bg-canard-dk">
+                Essai gratuit
+              </Link>
+            </div>
           </div>
         </div>
       </nav>
 
-      {/* ── Hero ────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-nuit via-[#152E5B] to-brand">
-        {/* subtle grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl px-6 py-24 text-center md:py-32">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-canard/40 bg-canard/10 px-4 py-1.5 text-xs font-medium text-canard">
-            <LogoSVG size={16} />
-            Boxs · Places de parking · Garages
+      {/* ── HERO ────────────────────────────────────────────────────── */}
+      <section className="pt-24 pb-16 sm:pt-32 sm:pb-20 overflow-hidden bg-gradient-to-br from-nuit via-[#152E5B] to-brand">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+            {/* Left */}
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium text-white/80 mb-6">
+                <span className="h-1.5 w-1.5 rounded-full bg-canard" />
+                Application de gestion de boxs & parkings
+              </span>
+
+              <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.25rem] mb-6">
+                Votre parc de box.{" "}
+                <span className="text-canard">Enfin sous contrôle.</span>
+              </h1>
+
+              <p className="text-lg leading-relaxed text-white/70 mb-8 max-w-lg">
+                Gérez vos locations, visualisez vos disponibilités, suivez vos loyers et pilotez votre activité depuis une seule interface. Pensé pour les propriétaires de 5 à 100 unités.
+              </p>
+
+              <div className="flex flex-wrap gap-3 mb-8">
+                <Link
+                  href="/signup"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl bg-canard hover:bg-canard-dk px-7 text-base font-semibold text-white transition-all"
+                >
+                  Essayer gratuitement
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </Link>
+                <Link
+                  href="#demo"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-7 text-base font-semibold text-white/90 transition-all hover:bg-white/[.18]"
+                >
+                  Voir la démonstration
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap gap-5">
+                {["Aucune carte bancaire", "Configuré en 5 minutes", "Données en France"].map((t) => (
+                  <span key={t} className="flex items-center gap-1.5 text-sm text-white/60">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 text-canard" aria-hidden="true">
+                      <path d="M2 6l3 3 5-5" />
+                    </svg>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right — dashboard mockup */}
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-1.5 shadow-2xl backdrop-blur">
+              <div className="rounded-xl bg-white overflow-hidden">
+                <div className="flex items-center gap-2 border-b border-neutral-100 px-5 py-3">
+                  <div className="h-3 w-3 rounded-full bg-red-400" />
+                  <div className="h-3 w-3 rounded-full bg-amber-400" />
+                  <div className="h-3 w-3 rounded-full bg-emerald-400" />
+                  <div className="ml-4 h-5 w-40 rounded-full bg-neutral-100" />
+                </div>
+                <div className="p-5">
+                  <div className="grid grid-cols-4 gap-3 mb-4">
+                    {[
+                      { label: "Taux d'occupation", value: "86 %", color: "text-emerald-600" },
+                      { label: "Loyers du mois", value: "3 450 €", color: "text-blue-600" },
+                      { label: "Impayés", value: "180 €", color: "text-red-500" },
+                      { label: "Baux actifs", value: "43", color: "text-slate-700" },
+                    ].map((k) => (
+                      <div key={k.label} className="rounded-xl border border-neutral-100 bg-neutral-50 p-3">
+                        <p className="text-xs text-slate-400 mb-1">{k.label}</p>
+                        <p className={`text-lg font-display font-bold ${k.color}`}>{k.value}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="rounded-xl border border-neutral-100 bg-neutral-50 p-3">
+                    <p className="text-xs font-semibold text-slate-500 mb-2">Plan interactif — Entrepôt Roissy A</p>
+                    <div className="grid grid-cols-10 gap-1">
+                      {["loué","loué","libre","loué","loué","réservé","loué","libre","loué","loué",
+                        "loué","libre","loué","loué","indisponible","loué","loué","libre","loué","loué"].map((s, i) => (
+                        <div
+                          key={i}
+                          className="h-5 rounded-sm border"
+                          style={{
+                            background: s === "loué" ? "#DCFCE7" : s === "libre" ? "#DBEAFE" : s === "réservé" ? "#FEF9C3" : "#F1F5F9",
+                            borderColor: s === "loué" ? "#86EFAC" : s === "libre" ? "#93C5FD" : s === "réservé" ? "#FDE047" : "#CBD5E1",
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
-            Gérez vos biens locatifs.{" "}
-            <span className="text-canard">En toute autonomie.</span>
-          </h1>
-          <p className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-white/65">
-            Suivi des locations, paiements, locataires et biens depuis un seul
-            tableau de bord. Sans agence, sans Excel.
+        </div>
+      </section>
+
+      {/* ── STATS ───────────────────────────────────────────────────── */}
+      <section className="border-y border-neutral-100 bg-neutral-50/60 py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 text-center">
+            {[
+              { value: "5 min", label: "Pour créer votre bien et vos premiers boxs" },
+              { value: "Alertes auto", label: "Gardez le contrôle de vos impayés" },
+              { value: "0 €", label: "De frais cachés — un seul abonnement" },
+              { value: "1 clic", label: "Pour enregistrer un paiement et envoyer la quittance" },
+            ].map((s) => (
+              <div key={s.label}>
+                <p className="font-display text-3xl font-bold text-brand">{s.value}</p>
+                <p className="mt-1 text-sm text-slate-500">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PROBLEM ─────────────────────────────────────────────────── */}
+      <section className="py-20 bg-nuit">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-canard">Le constat</p>
+            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+              Vous gérez encore vos boxs<br className="hidden sm:block" /> avec un tableur ?
+            </h2>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {PROBLEMS.map((p) => (
+              <div key={p.title} className="rounded-xl border border-white/10 bg-white/5 p-7">
+                <div className="mb-4 text-3xl">{p.emoji}</div>
+                <h3 className="font-display mb-2 text-lg font-bold text-white">{p.title}</h3>
+                <p className="text-sm leading-relaxed text-white/60">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── FEATURES ────────────────────────────────────────────────── */}
+      <section id="fonctionnalites" className="py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 pt-14 text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-canard">Fonctionnalités</p>
+            <h2 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">
+              Tout votre parc, une seule interface.
+            </h2>
+          </div>
+
+          {FEATURES.map((f, i) => {
+            const MockupComp = MOCKUP_COMPONENTS[f.mockup as keyof typeof MOCKUP_COMPONENTS];
+            const isFlipped = i % 2 === 1;
+            return (
+              <div key={f.title} className="py-14 border-b border-slate-100 last:border-b-0">
+                <div className={`grid gap-10 lg:grid-cols-2 lg:gap-16 items-center ${isFlipped ? "lg:[&>*:first-child]:order-2" : ""}`}>
+                  <div>
+                    <p className="mb-3 text-xs font-bold uppercase tracking-widest text-canard">{f.label}</p>
+                    <h3 className="font-display mb-4 text-2xl font-bold text-slate-900 sm:text-3xl">{f.title}</h3>
+                    <p className="mb-6 text-slate-500 leading-relaxed">{f.desc}</p>
+                    <ul className="mb-6 space-y-2.5">
+                      {f.checks.map((c) => (
+                        <li key={c} className="flex items-start gap-2.5 text-sm text-slate-700">
+                          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 shrink-0 text-canard" aria-hidden="true">
+                            <path d="M2 6l3 3 5-5" />
+                          </svg>
+                          {c}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm">
+                      <span className="mr-2 text-xs font-bold uppercase tracking-wider text-canard">Bénéfice clé</span>
+                      <span className="text-slate-600">{f.benefit}</span>
+                    </div>
+                  </div>
+                  <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-3 shadow-md">
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="h-2.5 w-2.5 rounded-full bg-red-400" />
+                      <div className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                      <div className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                    </div>
+                    <MockupComp />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ── INTERACTIVE DEMO ────────────────────────────────────────── */}
+      <section id="demo" className="bg-slate-50 py-20 border-y border-slate-100">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-canard">Essayez maintenant</p>
+            <h2 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">
+              Explorez un parc de démonstration
+            </h2>
+            <p className="mt-3 text-slate-500">
+              Cliquez sur n&apos;importe quel box pour voir sa fiche. Les données sont fictives.
+            </p>
+          </div>
+          <ParcInteractif />
+        </div>
+      </section>
+
+      {/* ── POUR QUI ────────────────────────────────────────────────── */}
+      <section id="pour-qui" className="py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-canard">Pour qui ?</p>
+            <h2 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">
+              Fait pour les propriétaires indépendants
+            </h2>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {PROFILES.map((p) => (
+              <div key={p.title} className="rounded-2xl border border-neutral-200 bg-white p-8 hover:shadow-md transition-shadow">
+                <div className="mb-5 text-4xl">{p.emoji}</div>
+                <h3 className="font-display mb-3 text-lg font-bold text-slate-900">{p.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-500">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PRICING ─────────────────────────────────────────────────── */}
+      <div id="tarifs">
+        <PricingSection />
+      </div>
+
+      {/* ── FAQ ─────────────────────────────────────────────────────── */}
+      <section className="py-20">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display mb-10 text-center text-3xl font-bold text-slate-900">
+            Questions fréquentes
+          </h2>
+          <div className="space-y-5">
+            {FAQ.map((item) => (
+              <div key={item.q} className="rounded-xl border border-neutral-200 bg-white p-6">
+                <h3 className="font-display mb-2 font-semibold text-slate-900">{item.q}</h3>
+                <p className="text-sm leading-relaxed text-slate-500">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA FINAL ───────────────────────────────────────────────── */}
+      <section className="py-24 text-center bg-gradient-to-br from-nuit to-brand">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display mb-4 text-3xl font-bold text-white sm:text-4xl">
+            Prêt à simplifier votre gestion ?
+          </h2>
+          <p className="mb-10 text-lg text-white/70">
+            Rejoignez les propriétaires qui gèrent leurs boxs, parkings et garages sans effort.
           </p>
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <div className="flex flex-wrap justify-center gap-3">
             <Link
               href="/signup"
-              className="rounded-lg bg-canard px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-canard/25 hover:bg-canard-dk transition-colors"
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-canard hover:bg-canard-dk px-8 text-base font-semibold text-white transition-colors"
             >
-              Créer mon compte gratuitement →
+              Commencer gratuitement
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
             </Link>
             <Link
-              href="/demo"
-              className="flex items-center gap-2 rounded-lg border border-white/25 px-7 py-3.5 text-sm font-medium text-white/90 hover:bg-white/10 transition-colors"
+              href="/tutoriel"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-8 text-base font-semibold text-white/90 transition-all hover:bg-white/[.18]"
             >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5 text-canard">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-              Essayer la démo
+              Voir le tutoriel
             </Link>
           </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/45">
-            {["Essai gratuit 30 jours", "Sans engagement", "Multi-biens", "Support client disponible", "Données hébergées en Europe"].map((t) => (
-              <span key={t} className="flex items-center gap-1.5">
-                <svg viewBox="0 0 12 12" fill="currentColor" className="h-3 w-3 text-canard flex-shrink-0"><path d="M10 3L5 8.5 2 5.5l1-1 2 2L9 2l1 1z"/></svg>
+          <div className="mt-8 flex flex-wrap justify-center gap-6">
+            {["Aucune carte bancaire", "Configuré en 5 minutes", "Données hébergées en France"].map((t) => (
+              <span key={t} className="flex items-center gap-1.5 text-sm text-white/60">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 text-canard" aria-hidden="true">
+                  <path d="M2 6l3 3 5-5" />
+                </svg>
                 {t}
               </span>
             ))}
@@ -259,194 +605,30 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── Problème / Solution ─────────────────────────────────────── */}
-      <section className="bg-neutral-50 px-6 py-20 dark:bg-neutral-900">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-10 text-center">
-            <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 sm:text-3xl">
-              Beaucoup d'unités = beaucoup de gestion ?
-            </h2>
-            <p className="mt-2 text-neutral-500 dark:text-neutral-400">GestionPark centralise et automatise tout.</p>
-          </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div className="rounded-2xl border border-red-100 bg-white p-8 dark:border-red-900/30 dark:bg-neutral-800">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-600 dark:border-red-800 dark:bg-red-950/60 dark:text-red-400">
-                <span>✕</span> Le problème
+      {/* ── FOOTER ──────────────────────────────────────────────────── */}
+      <footer className="border-t border-neutral-200 py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
+            <div className="flex items-center gap-2">
+              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-brand">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="5" height="5" rx="1.5" fill="white" />
+                  <rect x="9" y="2" width="5" height="5" rx="1.5" fill="white" opacity=".7" />
+                  <rect x="2" y="9" width="5" height="5" rx="1.5" fill="white" opacity=".7" />
+                  <rect x="9" y="9" width="5" height="5" rx="1.5" fill="white" opacity=".45" />
+                </svg>
               </div>
-              <h3 className="mb-4 text-lg font-bold text-neutral-900 dark:text-neutral-100">Sans outil dédié</h3>
-              <ul className="space-y-3">
-                {[
-                  "Suivre qui a payé, qui ne paie plus",
-                  "Relancer les impayés à la main chaque mois",
-                  "Retrouver quelle unité appartient à quel locataire",
-                  "Importer les relevés bancaires et les rapprocher",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-600 dark:text-neutral-400">
-                    <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-red-500 dark:bg-red-950">✕</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <span className="font-display text-sm font-bold text-slate-900">GestionPark</span>
             </div>
-
-            <div className="rounded-2xl border border-canard/30 bg-white p-8 dark:bg-neutral-800">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 dark:border-green-800 dark:bg-green-950/60 dark:text-green-400">
-                <span>✓</span> La solution GestionPark
-              </div>
-              <h3 className="mb-4 text-lg font-bold text-neutral-900 dark:text-neutral-100">Centralisez et automatisez</h3>
-              <ul className="space-y-3">
-                {[
-                  "Tableau de bord multi-biens en temps réel",
-                  "Import CSV bancaire avec matching automatique",
-                  "Relances configurables par locataire",
-                  "Documents centralisés : baux, quittances, charges",
-                  "Historique complet de chaque location",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-600 dark:text-neutral-400">
-                    <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-bold text-green-600 dark:bg-green-950">✓</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <p className="text-sm text-slate-400">© 2026 GestionPark. Tous droits réservés.</p>
+            <div className="flex gap-6">
+              <Link href="/confidentialite" className="text-sm text-slate-400 hover:text-slate-600 transition-colors">Confidentialité</Link>
+              <Link href="/cgu" className="text-sm text-slate-400 hover:text-slate-600 transition-colors">CGU</Link>
+              <Link href="mailto:contact@gestion-park.fr" className="text-sm text-slate-400 hover:text-slate-600 transition-colors">Contact</Link>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* ── Aperçu interactif ─────────────────────────────────────── */}
-      <section className="overflow-hidden py-6 pb-20">
-        <div className="mx-auto max-w-5xl px-6">
-          <div className="mb-6 text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
-              Aperçu de l&apos;application
-            </p>
-            <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
-              Cliquez sur les onglets pour explorer chaque section
-            </p>
-          </div>
-          <DashboardPreview />
-        </div>
-      </section>
-
-      {/* ── Fonctionnalités ─────────────────────────────────────────── */}
-      <section id="fonctionnalites" className="bg-neutral-50 px-6 py-20 dark:bg-neutral-900">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-12 text-center">
-            <h2 className="mb-3 text-2xl font-bold sm:text-3xl">Conçu pour les loueurs de boxs</h2>
-            <p className="text-neutral-500 dark:text-neutral-400">
-              Des outils adaptés à la gestion de multiples unités de stockage.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((f) => (
-              <div
-                key={f.titre}
-                className="rounded-2xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-neutral-800 dark:bg-neutral-800/60"
-              >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-canard text-white">
-                  {f.icon}
-                </div>
-                <h3 className="mb-2 font-semibold text-neutral-900 dark:text-neutral-100">{f.titre}</h3>
-                <p className="text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">{f.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Comment ça marche ───────────────────────────────────────── */}
-      <section className="px-6 py-20">
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-14 text-center">
-            <h2 className="mb-3 text-2xl font-bold sm:text-3xl">Démarrez en 3 étapes</h2>
-            <p className="text-neutral-500 dark:text-neutral-400">En ligne en moins de 5 minutes.</p>
-          </div>
-          <div className="relative grid grid-cols-1 gap-10 sm:grid-cols-3">
-            {[
-              { n: "1", titre: "Créez votre compte", desc: "Inscription en 2 minutes, aucune carte bancaire requise. 30 jours d'essai complet offerts." },
-              { n: "2", titre: "Ajoutez vos biens", desc: "Saisissez vos bâtiments, vos boxs, places ou garages, et vos locataires avec leurs baux." },
-              { n: "3", titre: "Gérez depuis le tableau de bord", desc: "Importez vos relevés, suivez les paiements, relancez les impayés. L'essentiel en 15 min/mois." },
-            ].map((e, i) => (
-              <div key={e.n} className="relative text-center">
-                {i < 2 && (
-                  <div className="absolute left-1/2 top-6 hidden h-px w-full -translate-y-1/2 bg-gradient-to-r from-brand/30 to-transparent sm:block" style={{ left: "calc(50% + 24px)", width: "calc(100% - 24px)" }} />
-                )}
-                <div className="relative mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-lg font-bold text-white shadow-lg shadow-brand/25">
-                  {e.n}
-                </div>
-                <h3 className="mb-2 font-semibold text-neutral-900 dark:text-neutral-100">{e.titre}</h3>
-                <p className="text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">{e.desc}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 text-center">
-            <Link href="/signup" className="inline-flex items-center gap-2 rounded-lg bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/20 hover:bg-brand-dk transition-colors">
-              Créer mon compte gratuitement →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Tarifs ──────────────────────────────────────────────────── */}
-      <PricingSection />
-
-      {/* ── FAQ ─────────────────────────────────────────────────────── */}
-      <section className="bg-neutral-50 px-6 py-20 dark:bg-neutral-900">
-        <div className="mx-auto max-w-2xl">
-          <div className="mb-12 text-center">
-            <h2 className="mb-3 text-2xl font-bold sm:text-3xl">Questions fréquentes</h2>
-            <p className="text-neutral-500 dark:text-neutral-400">Tout ce que vous voulez savoir avant de démarrer.</p>
-          </div>
-          <div className="space-y-2">
-            {FAQ_QUESTIONS.map((faq) => (
-              <details
-                key={faq.q}
-                className="group rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-800/60"
-              >
-                <summary className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-neutral-900 marker:content-none dark:text-neutral-100">
-                  {faq.q}
-                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 transition-transform group-open:rotate-45 dark:bg-neutral-700 dark:text-neutral-400">
-                    ＋
-                  </span>
-                </summary>
-                <p className="border-t border-neutral-100 px-5 py-4 text-sm leading-relaxed text-neutral-500 dark:border-neutral-700/50 dark:text-neutral-400">
-                  {faq.r}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA final ───────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-nuit px-6 py-20 text-center">
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
-        <div className="relative mx-auto max-w-2xl">
-          <div className="mx-auto mb-5 flex justify-center">
-            <LogoSVG size={52} />
-          </div>
-          <h2 className="mb-3 text-3xl font-bold text-white sm:text-4xl">
-            Prêt à automatiser votre gestion ?
-          </h2>
-          <p className="mb-8 text-lg text-white/55">
-            Rejoignez les loueurs qui pilotent leur activité sans agence, sans Excel.
-          </p>
-          <Link
-            href="/signup"
-            className="inline-flex items-center gap-2 rounded-lg bg-canard px-8 py-4 text-sm font-semibold text-white shadow-xl shadow-canard/20 hover:bg-canard-dk transition-colors"
-          >
-            Créer mon compte gratuitement →
-          </Link>
-          <p className="mt-5 text-xs text-white/35">30 jours gratuits · Sans carte bancaire · Sans engagement</p>
-        </div>
-      </section>
+      </footer>
     </div>
   );
 }
