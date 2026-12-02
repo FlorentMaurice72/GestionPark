@@ -11,7 +11,7 @@ const { auth } = NextAuth(authConfig);
 // depuis le bouton "Retour à l'accueil" de la page /abonnement.
 const ROUTES_LIBRES = ["/", "/abonnement", "/login", "/signup", "/admin"];
 // Routes publiques (pas d'auth du tout).
-const ROUTES_PUBLIQUES = ["/login", "/signup", "/api/auth", "/api/stripe/webhook", "/api/universign/webhook", "/api/banque/callback", "/videos", "/mentions-legales", "/confidentialite", "/cgu", "/abonnement", "/tarifs", "/blog", "/parrainage", "/guide", "/demo", "/lp"];
+const ROUTES_PUBLIQUES = ["/login", "/signup", "/api/auth", "/api/stripe/webhook", "/api/universign/webhook", "/api/banque/callback", "/videos", "/mentions-legales", "/confidentialite", "/cgu", "/abonnement", "/tarifs", "/blog", "/parrainage", "/guide", "/tutoriel", "/demo", "/lp"];
 
 export default auth(async function middleware(req: NextRequest & { auth: unknown }) {
   const { pathname } = req.nextUrl;
