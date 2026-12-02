@@ -32,8 +32,6 @@ export default async function LoginPage({
   searchParams: Promise<{ error?: string; reset?: string; inscription?: string }>;
 }) {
   const { error, reset, inscription } = await searchParams;
-  const siteUrl = process.env.NEXT_PUBLIC_MARKETING_URL ?? "https://saas-marketing-florice.vercel.app";
-
   return (
     <div className="flex min-h-screen">
       {/* ── Panneau gauche – identité de marque ── */}
@@ -100,15 +98,15 @@ export default async function LoginPage({
             GestionPark
           </span>
           <div className="hidden md:block" />
-          <a
-            href={siteUrl}
+          <Link
+            href="/"
             className="flex items-center gap-1 text-sm text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
-            Retour au site
-          </a>
+            Retour à l&apos;accueil
+          </Link>
         </div>
 
         {/* Formulaire centré */}
