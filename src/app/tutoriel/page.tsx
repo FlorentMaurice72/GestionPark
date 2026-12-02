@@ -23,7 +23,7 @@ function Nav() {
         </svg>
         <span
           className="text-sm font-bold tracking-wide text-[#0F2C59] dark:text-white"
-          style={{ fontFamily: "var(--font-montserrat, sans-serif)" }}
+          style={{ fontFamily: "var(--font-space-grotesk, sans-serif)" }}
         >
           GESTIONPARK
         </span>
@@ -399,7 +399,7 @@ export default function TutorielPage() {
           </div>
           <h1
             className="mb-4 text-4xl font-extrabold tracking-tight text-[#0F2C59] dark:text-white sm:text-5xl"
-            style={{ fontFamily: "var(--font-montserrat, sans-serif)" }}
+            style={{ fontFamily: "var(--font-space-grotesk, sans-serif)" }}
           >
             Comment fonctionne<br />
             <span style={{ color: "#0047AB" }}>GestionPark&nbsp;?</span>
@@ -515,7 +515,7 @@ export default function TutorielPage() {
 
                   <h2
                     className="mb-3 text-2xl font-extrabold text-[#0F2C59] dark:text-white sm:text-3xl"
-                    style={{ fontFamily: "var(--font-montserrat, sans-serif)" }}
+                    style={{ fontFamily: "var(--font-space-grotesk, sans-serif)" }}
                   >
                     {e.titre}
                   </h2>
@@ -573,7 +573,7 @@ export default function TutorielPage() {
         >
           <h2
             className="mb-4 text-3xl font-extrabold"
-            style={{ fontFamily: "var(--font-montserrat, sans-serif)" }}
+            style={{ fontFamily: "var(--font-space-grotesk, sans-serif)" }}
           >
             Prêt à démarrer&nbsp;?
           </h2>

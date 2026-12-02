@@ -59,7 +59,7 @@ export default async function ParrainagePage() {
           <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full text-3xl" style={{ background: "#EEF4FF" }}>
             🎁
           </div>
-          <h1 className="mb-3 text-3xl font-bold text-neutral-900 dark:text-neutral-100" style={{ fontFamily: "var(--font-montserrat)" }}>
+          <h1 className="mb-3 text-3xl font-bold text-neutral-900 dark:text-neutral-100" style={{ fontFamily: "var(--font-space-grotesk)" }}>
             Parrainez, et profitez ensemble
           </h1>
           <p className="text-neutral-500 dark:text-neutral-400 text-lg">

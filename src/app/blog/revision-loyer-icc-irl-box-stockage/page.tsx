@@ -53,7 +53,7 @@ export default function ArticlePage() {
       </p>
 
       <p className="mb-3 text-xs text-neutral-400">15 novembre 2025 · 7 min de lecture</p>
-      <h1 className="mb-6 text-3xl font-bold text-neutral-900 dark:text-neutral-100" style={{ fontFamily: "var(--font-montserrat)" }}>
+      <h1 className="mb-6 text-3xl font-bold text-neutral-900 dark:text-neutral-100" style={{ fontFamily: "var(--font-space-grotesk)" }}>
         Révision de loyer ICC/IRL pour les boxs de stockage : comment calculer et appliquer la revalorisation
       </h1>
 

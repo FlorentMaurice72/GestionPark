@@ -83,7 +83,7 @@ export default async function GuidePage() {
         <div className="mb-8 text-center">
           <h1
             className="mb-2 text-2xl font-bold text-neutral-900 dark:text-neutral-100 sm:text-3xl"
-            style={{ fontFamily: "var(--font-montserrat)" }}
+            style={{ fontFamily: "var(--font-space-grotesk)" }}
           >
             Guide de démarrage
           </h1>

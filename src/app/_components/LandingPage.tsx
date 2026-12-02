@@ -115,7 +115,7 @@ export function LandingPage() {
           <LogoSVG size={30} />
           <span
             className="text-lg font-bold tracking-wide text-nuit dark:text-white"
-            style={{ fontFamily: "var(--font-montserrat, sans-serif)" }}
+            style={{ fontFamily: "var(--font-space-grotesk, sans-serif)" }}
           >
             GESTIONPARK
           </span>

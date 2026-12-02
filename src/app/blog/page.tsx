@@ -51,7 +51,7 @@ export default function BlogPage() {
         </Link>
       </p>
 
-      <h1 className="mb-2 text-3xl font-bold text-neutral-900 dark:text-neutral-100" style={{ fontFamily: "var(--font-montserrat)" }}>
+      <h1 className="mb-2 text-3xl font-bold text-neutral-900 dark:text-neutral-100" style={{ fontFamily: "var(--font-space-grotesk)" }}>
         Blog GestionPark
       </h1>
       <p className="mb-10 text-neutral-500 dark:text-neutral-400">

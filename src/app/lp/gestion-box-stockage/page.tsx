@@ -18,12 +18,12 @@ function CheckIcon() {
 
 export default function LpGestionBoxStockage() {
   return (
-    <div className="min-h-screen bg-white font-[family-name:var(--font-lato)] text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+    <div className="min-h-screen bg-white font-sans text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
 
       {/* ── Header minimal ───────────────────────────────────────────── */}
       <header className="sticky top-0 z-50 border-b border-neutral-100 bg-white/95 backdrop-blur-sm dark:border-neutral-800 dark:bg-neutral-950/95">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <Link href="/" className="font-[family-name:var(--font-montserrat)] text-xl font-black tracking-tight text-neutral-900 dark:text-neutral-100">
+          <Link href="/" className="font-display text-xl font-black tracking-tight text-neutral-900 dark:text-neutral-100">
             GestionPark
           </Link>
           <Link
@@ -40,7 +40,7 @@ export default function LpGestionBoxStockage() {
         <p className="mb-4 inline-block rounded-full border border-[#0047AB]/20 bg-blue-50 px-4 py-1 text-sm font-medium text-[#0047AB] dark:bg-blue-950/30">
           Le seul logiciel pensé pour les bailleurs particuliers de box
         </p>
-        <h1 className="font-[family-name:var(--font-montserrat)] mb-6 text-4xl font-black leading-tight tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl">
+        <h1 className="font-display mb-6 text-4xl font-black leading-tight tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl">
           Gérez vos box de stockage<br />
           <span className="text-[#0047AB]">en 5 minutes par mois</span>
         </h1>
@@ -75,7 +75,7 @@ export default function LpGestionBoxStockage() {
 
       {/* ── Le problème ──────────────────────────────────────────────── */}
       <section className="mx-auto max-w-4xl px-6 py-20">
-        <h2 className="font-[family-name:var(--font-montserrat)] mb-4 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
+        <h2 className="font-display mb-4 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
           Vous reconnaissez-vous ?
         </h2>
         <p className="mb-12 text-center text-neutral-500">La réalité des bailleurs de box qui gèrent ça en dehors de leur activité principale.</p>
@@ -99,7 +99,7 @@ export default function LpGestionBoxStockage() {
           ].map((pb) => (
             <div key={pb.titre} className="rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
               <div className="mb-3 text-3xl">{pb.icon}</div>
-              <h3 className="mb-2 font-[family-name:var(--font-montserrat)] font-bold text-neutral-900 dark:text-neutral-100">
+              <h3 className="mb-2 font-display font-bold text-neutral-900 dark:text-neutral-100">
                 {pb.titre}
               </h3>
               <p className="text-sm leading-relaxed text-neutral-500">{pb.desc}</p>
@@ -111,7 +111,7 @@ export default function LpGestionBoxStockage() {
       {/* ── La solution ──────────────────────────────────────────────── */}
       <section className="bg-neutral-50 py-20 dark:bg-neutral-900">
         <div className="mx-auto max-w-4xl px-6">
-          <h2 className="font-[family-name:var(--font-montserrat)] mb-4 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
+          <h2 className="font-display mb-4 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
             GestionPark automatise tout ça
           </h2>
           <p className="mb-12 text-center text-neutral-500">Une application pensée pour les bailleurs qui ont quelques box à gérer, pas un centre de self-stockage de 300 unités.</p>
@@ -137,11 +137,11 @@ export default function LpGestionBoxStockage() {
               },
             ].map((feat) => (
               <div key={feat.num} className="flex flex-col gap-6 rounded-2xl border border-neutral-200 bg-white p-8 dark:border-neutral-800 dark:bg-neutral-950 sm:flex-row">
-                <div className="font-[family-name:var(--font-montserrat)] text-5xl font-black text-neutral-100 dark:text-neutral-800 sm:text-6xl">
+                <div className="font-display text-5xl font-black text-neutral-100 dark:text-neutral-800 sm:text-6xl">
                   {feat.num}
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-[family-name:var(--font-montserrat)] mb-2 text-xl font-black text-neutral-900 dark:text-neutral-100">
+                  <h3 className="font-display mb-2 text-xl font-black text-neutral-900 dark:text-neutral-100">
                     {feat.titre}
                   </h3>
                   <p className="mb-4 text-neutral-500">{feat.desc}</p>
@@ -162,7 +162,7 @@ export default function LpGestionBoxStockage() {
 
       {/* ── Comparaison concurrents ───────────────────────────────────── */}
       <section className="mx-auto max-w-4xl px-6 py-20">
-        <h2 className="font-[family-name:var(--font-montserrat)] mb-4 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
+        <h2 className="font-display mb-4 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
           Pas pour les grands centres. Pour vous.
         </h2>
         <p className="mb-10 text-center text-neutral-500">Les logiciels de self-stockage existants sont conçus pour des entreprises avec 100+ box. GestionPark est fait pour le bailleur particulier.</p>
@@ -198,7 +198,7 @@ export default function LpGestionBoxStockage() {
       {/* ── Pricing ──────────────────────────────────────────────────── */}
       <section className="bg-neutral-50 py-20 dark:bg-neutral-900">
         <div className="mx-auto max-w-4xl px-6">
-          <h2 className="font-[family-name:var(--font-montserrat)] mb-12 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
+          <h2 className="font-display mb-12 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
             Un prix clair, sans surprise
           </h2>
           <div className="grid gap-6 sm:grid-cols-2">
@@ -225,7 +225,7 @@ export default function LpGestionBoxStockage() {
                 className={`rounded-2xl border p-8 ${p.accent ? "border-[#0047AB] bg-[#0047AB] text-white" : "border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950"}`}
               >
                 <p className={`mb-1 text-sm font-semibold ${p.accent ? "text-blue-200" : "text-neutral-500"}`}>{p.plan}</p>
-                <p className={`font-[family-name:var(--font-montserrat)] mb-1 text-4xl font-black ${p.accent ? "text-white" : "text-neutral-900 dark:text-neutral-100"}`}>
+                <p className={`font-display mb-1 text-4xl font-black ${p.accent ? "text-white" : "text-neutral-900 dark:text-neutral-100"}`}>
                   {p.prix} €<span className="text-lg font-normal">/mois</span>
                 </p>
                 <p className={`mb-6 text-sm ${p.accent ? "text-blue-200" : "text-neutral-500"}`}>{p.desc}</p>
@@ -254,7 +254,7 @@ export default function LpGestionBoxStockage() {
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
       <section className="mx-auto max-w-2xl px-6 py-20">
-        <h2 className="font-[family-name:var(--font-montserrat)] mb-10 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
+        <h2 className="font-display mb-10 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
           Questions fréquentes
         </h2>
         <div className="space-y-6">
@@ -273,7 +273,7 @@ export default function LpGestionBoxStockage() {
             },
           ].map((item) => (
             <div key={item.q} className="rounded-xl border border-neutral-200 p-6 dark:border-neutral-800">
-              <p className="font-[family-name:var(--font-montserrat)] mb-2 font-bold text-neutral-900 dark:text-neutral-100">
+              <p className="font-display mb-2 font-bold text-neutral-900 dark:text-neutral-100">
                 {item.q}
               </p>
               <p className="text-sm leading-relaxed text-neutral-500">{item.a}</p>
@@ -285,7 +285,7 @@ export default function LpGestionBoxStockage() {
       {/* ── CTA final ────────────────────────────────────────────────── */}
       <section className="bg-[#0047AB] py-20">
         <div className="mx-auto max-w-2xl px-6 text-center">
-          <h2 className="font-[family-name:var(--font-montserrat)] mb-4 text-3xl font-black text-white sm:text-4xl">
+          <h2 className="font-display mb-4 text-3xl font-black text-white sm:text-4xl">
             Prêt à passer à l&apos;automatique ?
           </h2>
           <p className="mb-8 text-blue-200">

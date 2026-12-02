@@ -134,7 +134,7 @@ function Logo() {
       </svg>
       <span
         className="hidden text-sm font-bold tracking-wide text-nuit dark:text-white sm:block"
-        style={{ fontFamily: "var(--font-montserrat, sans-serif)" }}
+        style={{ fontFamily: "var(--font-space-grotesk, sans-serif)" }}
       >
         GESTIONPARK
       </span>

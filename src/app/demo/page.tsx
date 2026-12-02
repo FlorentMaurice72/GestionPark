@@ -49,7 +49,7 @@ export default function DemoPage() {
           <LogoSVG size={30} />
           <span
             className="text-lg font-bold tracking-wide"
-            style={{ color: "#0F2C59", fontFamily: "var(--font-montserrat, sans-serif)" }}
+            style={{ color: "#0F2C59", fontFamily: "var(--font-space-grotesk, sans-serif)" }}
           >
             GESTIONPARK
           </span>

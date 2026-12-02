@@ -22,7 +22,7 @@ function Nav() {
           <circle cx="26" cy="40" r="3.5" fill="white" />
           <rect x="32" y="37" width="17" height="5" rx="2" fill="#0097A7" />
         </svg>
-        <span className="text-sm font-bold tracking-wide" style={{ color: "#0F2C59", fontFamily: "var(--font-montserrat, sans-serif)" }}>
+        <span className="text-sm font-bold tracking-wide" style={{ color: "#0F2C59", fontFamily: "var(--font-space-grotesk, sans-serif)" }}>
           GESTIONPARK
         </span>
       </Link>

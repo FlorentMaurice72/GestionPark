@@ -51,7 +51,7 @@ export default function ArticlePage() {
       </p>
 
       <p className="mb-3 text-xs text-neutral-400">15 octobre 2025 · 5 min de lecture</p>
-      <h1 className="mb-6 text-3xl font-bold text-neutral-900 dark:text-neutral-100" style={{ fontFamily: "var(--font-montserrat)" }}>
+      <h1 className="mb-6 text-3xl font-bold text-neutral-900 dark:text-neutral-100" style={{ fontFamily: "var(--font-space-grotesk)" }}>
         Comment gérer vos boxs de stockage sans Excel
       </h1>
 
