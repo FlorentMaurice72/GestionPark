@@ -91,12 +91,12 @@ const PROFILES = [
   {
     emoji: "🏢",
     title: "Propriétaires de garages & box indépendants",
-    desc: "Vous avez entre 5 et 30 unités gérées personnellement. GestionPark remplace vos fichiers Excel sans vous obliger à devenir gestionnaire immobilier à temps plein.",
+    desc: "Vous gérez quelques boxs ou garages en direct. GestionPark remplace vos fichiers Excel sans vous obliger à devenir gestionnaire immobilier à temps plein.",
   },
   {
     emoji: "📦",
     title: "Investisseurs en self-stockage",
-    desc: "Vous avez constitué un parc de box de 20 à 100 unités. GestionPark centralise tout : plan, baux, loyers, alertes et exports comptables pour votre déclaration fiscale.",
+    desc: "Vous avez constitué un parc de boxs. GestionPark centralise tout : plan, baux, loyers, alertes et exports comptables pour votre déclaration fiscale.",
   },
   {
     emoji: "🅿️",
@@ -108,7 +108,7 @@ const PROFILES = [
 const FAQ = [
   {
     q: "GestionPark convient-il à mon parc de 8 garages ?",
-    a: "Oui, GestionPark est conçu pour les propriétaires de 5 à 100 unités. Il n'y a pas de minimum d'unités. Vous pouvez commencer avec 1 box et en ajouter autant que vous voulez.",
+    a: "Oui. Il n'y a pas de minimum : vous pouvez commencer avec 1 box, 1 garage ou 1 place, et ajouter autant d'unités que vous voulez.",
   },
   {
     q: "Dois-je installer quelque chose ?",
@@ -339,7 +339,7 @@ export function LandingPage() {
               </h1>
 
               <p className="text-lg leading-relaxed text-white/70 mb-8 max-w-lg">
-                Gérez vos locations, visualisez vos disponibilités, suivez vos loyers et pilotez votre activité depuis une seule interface. Pensé pour les propriétaires de 5 à 100 unités.
+                Gérez vos locations, visualisez vos disponibilités, suivez vos loyers et pilotez votre activité depuis une seule interface. Dès le premier box, dès le premier garage.
               </p>
 
               <div className="flex flex-wrap gap-3 mb-8">
