@@ -116,10 +116,12 @@ export default async function LoginPage({
           <div className="w-full max-w-sm">
             <div className="mb-8">
               <h1 className="font-display text-2xl font-bold text-neutral-900 dark:text-neutral-100">
-                Bon retour !
+                {inscription === "1" ? "Bienvenue !" : "Bon retour !"}
               </h1>
               <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
-                Connectez-vous à votre espace GestionPark.
+                {inscription === "1"
+                  ? "Votre compte est créé. Connectez-vous pour démarrer."
+                  : "Connectez-vous à votre espace GestionPark."}
               </p>
             </div>
 
