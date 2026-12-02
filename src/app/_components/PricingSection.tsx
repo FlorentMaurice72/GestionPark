@@ -46,7 +46,7 @@ export function PricingSection() {
     <section id="tarifs" className="px-6 py-16">
       <div className="mx-auto max-w-4xl">
         <div className="mb-10 text-center">
-          <h2 className="mb-3 text-3xl font-bold text-nuit">Choisissez votre formule</h2>
+          <h2 className="mb-3 text-3xl font-bold" style={{ color: '#0F2C59' }}>Choisissez votre formule</h2>
           <p className="mb-8 text-neutral-500 dark:text-neutral-400">
             30 jours gratuits pour tout tester. Aucun prélèvement aujourd&apos;hui.
           </p>
@@ -103,17 +103,17 @@ export function PricingSection() {
                   </div>
                 )}
 
-                <p className="mb-1 text-sm font-medium uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
+                <p className="mb-1 text-sm font-medium uppercase tracking-wide" style={{ color: '#64748b' }}>
                   {plan.nom}
                 </p>
                 <div className="mb-1">
-                  <span className="text-4xl font-bold text-nuit dark:text-white">{prix.toFixed(0).replace(".", ",")} €</span>
-                  <span className="text-slate-500 dark:text-neutral-400">
+                  <span className="text-4xl font-bold" style={{ color: '#0F2C59' }}>{prix.toFixed(0).replace(".", ",")} €</span>
+                  <span style={{ color: '#64748b' }}>
                     {annuel ? " / an" : " / mois"}
                   </span>
                 </div>
                 {annuel && (
-                  <p className="mb-1 text-sm text-slate-500">
+                  <p className="mb-1 text-sm" style={{ color: '#64748b' }}>
                     soit {(plan.prixAnnuel / 12).toFixed(2).replace(".", ",")} €/mois
                   </p>
                 )}
