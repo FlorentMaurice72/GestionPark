@@ -330,7 +330,7 @@ export function LandingPage() {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium text-white/80 mb-6">
                 <span className="h-1.5 w-1.5 rounded-full bg-canard" />
-                Application de gestion de boxs & parkings
+                Application de gestion de boxs, garages & parkings
               </span>
 
               <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.25rem] mb-6">
