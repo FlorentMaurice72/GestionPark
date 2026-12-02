@@ -102,9 +102,19 @@ export default async function SignupPage({
     "db": `Erreur base de données : ${detail ?? "inconnue"}`,
   };
 
+  const siteUrl = process.env.NEXT_PUBLIC_MARKETING_URL ?? "https://gestionpark.fr";
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-neutral-50 px-4 dark:bg-neutral-950">
-      <div className="w-full max-w-sm rounded-lg border border-neutral-200 bg-white p-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="w-full max-w-sm space-y-4">
+        <a
+          href={siteUrl}
+          className="flex items-center gap-1 text-sm text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          Retour au site
+        </a>
+      <div className="rounded-lg border border-neutral-200 bg-white p-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
         <h1 className="mb-2 text-xl font-semibold text-neutral-900 dark:text-neutral-100">
           GestionPark — Créer un compte
         </h1>
@@ -193,6 +203,7 @@ export default async function SignupPage({
             </Link>
           </p>
         </form>
+      </div>
       </div>
     </div>
   );
