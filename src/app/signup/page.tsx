@@ -102,7 +102,7 @@ export default async function SignupPage({
     "db": `Erreur base de données : ${detail ?? "inconnue"}`,
   };
 
-  const siteUrl = process.env.NEXT_PUBLIC_MARKETING_URL ?? "https://gestionpark.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_MARKETING_URL ?? "https://saas-marketing-florice.vercel.app";
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-neutral-50 px-4 dark:bg-neutral-950">
