@@ -28,16 +28,16 @@ const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "GestionPark — Logiciel de gestion de boxs de stockage",
+    default: "GestionPark — Application de gestion de boxs de stockage",
     template: "%s | GestionPark",
   },
   description:
     "GestionPark simplifie la gestion locative de vos boxs de stockage : suivi des paiements, import CSV bancaire, relances automatiques, quittances PDF et tableau de bord multi-biens.",
   keywords: [
     "gestion box stockage",
-    "logiciel box location",
+    "application gestion box",
     "gestion locative box",
-    "logiciel garde-meuble",
+    "application garde-meuble",
     "suivi loyers box",
     "import csv bancaire",
     "quittance box stockage",
@@ -52,11 +52,11 @@ export const metadata: Metadata = {
     title: "GestionPark — Gérez vos boxs de stockage en toute autonomie",
     description:
       "Suivi des locations, paiements et locataires depuis un seul tableau de bord. Sans agence, sans Excel.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GestionPark — Logiciel de gestion de boxs de stockage" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GestionPark — Application de gestion de boxs de stockage" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GestionPark — Logiciel de gestion de boxs de stockage",
+    title: "GestionPark — Application de gestion de boxs de stockage",
     description: "Suivi des loyers, import CSV bancaire, relances automatiques. Essai gratuit 30 jours.",
     images: ["/opengraph-image"],
   },

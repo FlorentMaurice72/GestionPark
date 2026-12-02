@@ -286,6 +286,16 @@ const MOCKUP_COMPONENTS = {
   docs: MockupDocs,
 } as const;
 
+const FAQ_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 export function LandingPage() {
@@ -293,6 +303,7 @@ export function LandingPage() {
     <div className="flex min-h-screen flex-col bg-white">
       <JsonLd data={SOFTWARE_APP_LD} />
       <JsonLd data={ORGANIZATION_LD} />
+      <JsonLd data={FAQ_LD} />
 
       {/* ── NAV ─────────────────────────────────────────────────────── */}
       <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/60 bg-white/90 backdrop-blur-md">

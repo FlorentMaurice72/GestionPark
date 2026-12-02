@@ -55,6 +55,7 @@ export function PricingSection() {
           <div className="inline-flex items-center gap-3 rounded-full border border-neutral-200 bg-neutral-50 p-1 dark:border-neutral-700 dark:bg-neutral-900">
             <button
               onClick={() => setAnnuel(false)}
+              aria-pressed={!annuel}
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                 !annuel
                   ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-neutral-100"
@@ -65,6 +66,7 @@ export function PricingSection() {
             </button>
             <button
               onClick={() => setAnnuel(true)}
+              aria-pressed={annuel}
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                 annuel
                   ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-neutral-100"
