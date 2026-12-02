@@ -5,7 +5,7 @@ import { PricingSection } from "@/app/_components/PricingSection";
 export const metadata: Metadata = {
   title: "Tarifs — GestionPark",
   description:
-    "Plans Essentiel (9,90 €/mois) et Pro (24,90 €/mois). 14 jours d'essai gratuit sans carte bancaire. Gestion de boxs de stockage, places de parking et garages.",
+    "Plans Essentiel (9,90 €/mois) et Pro (24,90 €/mois). 30 jours d'essai gratuit sans carte bancaire. Gestion de boxs de stockage, places de parking et garages.",
 };
 
 function Nav() {
@@ -101,7 +101,7 @@ const COMPARAISON: { categorie: string; items: { label: string; essentiel: Valeu
 const FAQ_TARIFS = [
   {
     q: "Est-ce que je paie si je ne suis pas satisfait ?",
-    r: "Non. Les 14 jours d'essai sont 100 % gratuits, sans carte bancaire requise. Vous ne serez prélevé qu'à la fin de la période d'essai, si vous choisissez de continuer.",
+    r: "Non. Les 30 jours d'essai sont 100 % gratuits, sans carte bancaire requise. Vous ne serez prélevé qu'à la fin de la période d'essai, si vous choisissez de continuer.",
   },
   {
     q: "Que se passe-t-il si je dépasse 30 unités avec l'Essentiel ?",
@@ -146,7 +146,7 @@ export default function TarifsPage() {
           className="mx-auto mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
           style={{ borderColor: "#0097A7", color: "#0097A7", backgroundColor: "#f0fbfc" }}
         >
-          14 jours d&apos;essai gratuit · Sans carte bancaire
+          30 jours d&apos;essai gratuit · Sans carte bancaire
         </div>
         <h1 className="mb-3 text-4xl font-bold tracking-tight" style={{ color: "#0F2C59" }}>
           Des tarifs simples, sans surprise
@@ -259,7 +259,7 @@ export default function TarifsPage() {
               <tfoot>
                 <tr className="border-t-2 border-neutral-200 bg-neutral-50">
                   <td className="py-4 pl-5 text-sm font-semibold text-neutral-700">
-                    Commencer gratuitement (14 jours)
+                    Commencer gratuitement (30 jours)
                   </td>
                   <td className="py-4 px-4 text-center">
                     <Link

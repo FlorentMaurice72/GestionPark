@@ -87,7 +87,7 @@ export async function envoyerEmailBienvenue(destinataire: string): Promise<void>
         <tr><td style="padding:32px">
           <h1 style="margin:0 0 8px;font-size:22px;color:#0F2C59">Bienvenue ! 🎉</h1>
           <p style="margin:0 0 20px;color:#64748B;font-size:14px;line-height:1.6">
-            Votre compte GestionPark est créé. Vous avez <strong>14 jours d'essai gratuit</strong> pour explorer toutes les fonctionnalités — aucun prélèvement pendant cette période.
+            Votre compte GestionPark est créé. Vous avez <strong>30 jours d'essai gratuit</strong> pour explorer toutes les fonctionnalités — aucun prélèvement pendant cette période.
           </p>
 
           <p style="margin:0 0 12px;font-weight:600;color:#0F2C59;font-size:14px">3 étapes pour démarrer :</p>

@@ -426,7 +426,7 @@ export default function TutorielPage() {
           <div className="mt-6 flex items-center justify-center gap-6 text-xs text-neutral-500 dark:text-neutral-500">
             <span className="flex items-center gap-1.5">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#16A34A" strokeWidth="1.5"/><path d="M3.5 6L5.5 8L8.5 4.5" stroke="#16A34A" strokeWidth="1.5" strokeLinecap="round"/></svg>
-              14 jours d&apos;essai gratuit
+              30 jours d&apos;essai gratuit
             </span>
             <span className="flex items-center gap-1.5">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#16A34A" strokeWidth="1.5"/><path d="M3.5 6L5.5 8L8.5 4.5" stroke="#16A34A" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -596,7 +596,7 @@ export default function TutorielPage() {
             </Link>
           </div>
           <p className="mt-6 text-xs text-blue-200">
-            14 jours d&apos;essai gratuit · Sans carte bancaire · Sans engagement
+            30 jours d&apos;essai gratuit · Sans carte bancaire · Sans engagement
           </p>
         </div>
       </section>

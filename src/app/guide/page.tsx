@@ -168,7 +168,7 @@ export default async function GuidePage() {
         {!connecte && (
           <div className="mb-10 rounded-xl border border-brand bg-blue-50 p-6 text-center dark:border-blue-900 dark:bg-blue-950">
             <p className="mb-4 text-sm font-medium text-blue-800 dark:text-blue-200">
-              Prêt à démarrer ? Créez votre compte GestionPark — 14 jours d&apos;essai gratuit, sans CB.
+              Prêt à démarrer ? Créez votre compte GestionPark — 30 jours d&apos;essai gratuit, sans CB.
             </p>
             <div className="flex justify-center gap-3">
               <Link

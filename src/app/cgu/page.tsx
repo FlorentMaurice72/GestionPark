@@ -54,7 +54,7 @@ export default function CguPage() {
             et un mot de passe. Il est responsable de la confidentialité de ses identifiants.
           </p>
           <p className="mt-2">
-            Toute inscription donne accès à une période d&apos;essai gratuite de 14 jours, sans engagement, sans
+            Toute inscription donne accès à une période d&apos;essai gratuite de 30 jours, sans engagement, sans
             renseignement obligatoire de coordonnées bancaires.
           </p>
         </section>

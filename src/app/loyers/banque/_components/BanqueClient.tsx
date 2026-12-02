@@ -364,7 +364,7 @@ export function BanqueClient({
         >
           Passer au Pro →
         </Link>
-        <p className="mt-3 text-xs text-neutral-400">14 jours gratuits · Sans engagement</p>
+        <p className="mt-3 text-xs text-neutral-400">30 jours gratuits · Sans engagement</p>
       </div>
     );
   }

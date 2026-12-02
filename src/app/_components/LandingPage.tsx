@@ -42,7 +42,7 @@ const ORGANIZATION_LD = {
 const FAQ_QUESTIONS = [
   {
     q: "Est-ce vraiment gratuit au départ ?",
-    r: "Oui, 14 jours d'essai complet sans carte bancaire. Aucun prélèvement pendant la période d'essai. Un email de rappel est envoyé 3 jours avant la fin.",
+    r: "Oui, 30 jours d'essai complet sans carte bancaire. Aucun prélèvement pendant la période d'essai. Un email de rappel est envoyé 3 jours avant la fin.",
   },
   {
     q: "Combien d'unités puis-je gérer ?",
@@ -249,7 +249,7 @@ export function LandingPage() {
             </Link>
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/45">
-            {["Essai gratuit 14 jours", "Sans engagement", "Multi-biens", "Support client disponible", "Données hébergées en Europe"].map((t) => (
+            {["Essai gratuit 30 jours", "Sans engagement", "Multi-biens", "Support client disponible", "Données hébergées en Europe"].map((t) => (
               <span key={t} className="flex items-center gap-1.5">
                 <svg viewBox="0 0 12 12" fill="currentColor" className="h-3 w-3 text-canard flex-shrink-0"><path d="M10 3L5 8.5 2 5.5l1-1 2 2L9 2l1 1z"/></svg>
                 {t}
@@ -363,7 +363,7 @@ export function LandingPage() {
           </div>
           <div className="relative grid grid-cols-1 gap-10 sm:grid-cols-3">
             {[
-              { n: "1", titre: "Créez votre compte", desc: "Inscription en 2 minutes, aucune carte bancaire requise. 14 jours d'essai complet offerts." },
+              { n: "1", titre: "Créez votre compte", desc: "Inscription en 2 minutes, aucune carte bancaire requise. 30 jours d'essai complet offerts." },
               { n: "2", titre: "Ajoutez vos biens", desc: "Saisissez vos bâtiments, vos boxs, places ou garages, et vos locataires avec leurs baux." },
               { n: "3", titre: "Gérez depuis le tableau de bord", desc: "Importez vos relevés, suivez les paiements, relancez les impayés. L'essentiel en 15 min/mois." },
             ].map((e, i) => (
@@ -444,7 +444,7 @@ export function LandingPage() {
           >
             Créer mon compte gratuitement →
           </Link>
-          <p className="mt-5 text-xs text-white/35">14 jours gratuits · Sans carte bancaire · Sans engagement</p>
+          <p className="mt-5 text-xs text-white/35">30 jours gratuits · Sans carte bancaire · Sans engagement</p>
         </div>
       </section>
     </div>

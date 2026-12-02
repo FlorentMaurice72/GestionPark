@@ -48,7 +48,7 @@ export function PricingSection() {
         <div className="mb-10 text-center">
           <h2 className="mb-3 text-3xl font-bold">Choisissez votre formule</h2>
           <p className="mb-8 text-neutral-500 dark:text-neutral-400">
-            14 jours gratuits pour tout tester. Aucun prélèvement aujourd&apos;hui.
+            30 jours gratuits pour tout tester. Aucun prélèvement aujourd&apos;hui.
           </p>
 
           {/* Toggle mensuel / annuel */}
@@ -144,7 +144,7 @@ export function PricingSection() {
                   Commencer gratuitement
                 </Link>
                 <p className="mt-2 text-center text-xs text-neutral-400">
-                  14 jours gratuits · Sans engagement
+                  30 jours gratuits · Sans engagement
                 </p>
               </div>
             );

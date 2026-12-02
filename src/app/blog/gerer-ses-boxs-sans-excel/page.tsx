@@ -139,10 +139,10 @@ export default function ArticlePage() {
 
         <div className="mt-8 rounded-xl border border-neutral-200 bg-neutral-50 p-6 dark:border-neutral-800 dark:bg-neutral-900">
           <p className="mb-4 font-semibold text-neutral-900 dark:text-neutral-100">
-            Essayez GestionPark gratuitement pendant 14 jours
+            Essayez GestionPark gratuitement pendant 30 jours
           </p>
           <p className="mb-4 text-sm text-neutral-500 dark:text-neutral-400">
-            Aucune carte bancaire requise. Accès complet à toutes les fonctionnalités pendant 14 jours.
+            Aucune carte bancaire requise. Accès complet à toutes les fonctionnalités pendant 30 jours.
           </p>
           <Link
             href="/signup"

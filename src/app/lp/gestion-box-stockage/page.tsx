@@ -62,7 +62,7 @@ export default function LpGestionBoxStockage() {
       <section className="border-y border-neutral-100 bg-neutral-50 py-5 dark:border-neutral-800 dark:bg-neutral-900">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-6 px-6 text-sm font-medium text-neutral-600 dark:text-neutral-400">
           {[
-            "✓ Essai gratuit 14 jours",
+            "✓ Essai gratuit 30 jours",
             "✓ Sans carte bancaire",
             "✓ Sans engagement",
             "✓ Données hébergées en France",
@@ -248,7 +248,7 @@ export default function LpGestionBoxStockage() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center text-sm text-neutral-500">14 jours d&apos;essai gratuit sur les deux formules · Sans carte bancaire · Résiliable à tout moment</p>
+          <p className="mt-6 text-center text-sm text-neutral-500">30 jours d&apos;essai gratuit sur les deux formules · Sans carte bancaire · Résiliable à tout moment</p>
         </div>
       </section>
 
@@ -265,7 +265,7 @@ export default function LpGestionBoxStockage() {
             },
             {
               q: "Faut-il un engagement de durée ?",
-              a: "Non. L'abonnement est mensuel et résiliable à tout moment depuis votre compte. Vous commencez par 14 jours d'essai gratuit sans carte bancaire.",
+              a: "Non. L'abonnement est mensuel et résiliable à tout moment depuis votre compte. Vous commencez par 30 jours d'essai gratuit sans carte bancaire.",
             },
             {
               q: "Mes données sont-elles sécurisées ?",
@@ -297,7 +297,7 @@ export default function LpGestionBoxStockage() {
           >
             Commencer l&apos;essai gratuit — sans carte bancaire
           </Link>
-          <p className="mt-4 text-sm text-blue-300">14 jours gratuits · Sans engagement · Résiliable à tout moment</p>
+          <p className="mt-4 text-sm text-blue-300">30 jours gratuits · Sans engagement · Résiliable à tout moment</p>
         </div>
       </section>
 

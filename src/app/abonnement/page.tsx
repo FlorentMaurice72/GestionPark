@@ -94,7 +94,7 @@ export default function AbonnementPage() {
           Choisissez votre formule
         </h1>
         <p className="mb-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
-          14 jours gratuits pour tout tester. Aucun prélèvement aujourd&apos;hui.
+          30 jours gratuits pour tout tester. Aucun prélèvement aujourd&apos;hui.
         </p>
 
         {msg && (
@@ -226,7 +226,7 @@ export default function AbonnementPage() {
 
           <div className="mt-4 space-y-1 text-xs text-neutral-400">
             <p>✓ 0 € prélevé aujourd&apos;hui — la carte sert à démarrer l&apos;abonnement après l&apos;essai.</p>
-            <p>✓ Annulation en un clic avant la fin des 14 jours.</p>
+            <p>✓ Annulation en un clic avant la fin des 30 jours.</p>
             <p>✓ Rappel par email 3 jours avant le premier prélèvement.</p>
           </div>
         </div>

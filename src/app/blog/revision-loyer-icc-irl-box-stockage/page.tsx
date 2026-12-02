@@ -196,7 +196,7 @@ export default function ArticlePage() {
             Essayez GestionPark gratuitement
           </p>
           <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4">
-            14 jours d&apos;essai complet, sans carte bancaire. Révisions ICC/IRL incluses dès le premier plan.
+            30 jours d&apos;essai complet, sans carte bancaire. Révisions ICC/IRL incluses dès le premier plan.
           </p>
           <Link
             href="/signup"

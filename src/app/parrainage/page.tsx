@@ -150,7 +150,7 @@ export default async function ParrainagePage() {
               },
               {
                 q: "Le programme fonctionne-t-il avec l'essai gratuit ?",
-                r: "Votre filleul reçoit son mois offert en plus de l'essai gratuit de 14 jours. Vous recevez le vôtre uniquement quand il passe en abonnement.",
+                r: "Votre filleul reçoit son mois offert en plus de l'essai gratuit de 30 jours. Vous recevez le vôtre uniquement quand il passe en abonnement.",
               },
             ].map((faq, i) => (
               <details key={i} className="group rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">

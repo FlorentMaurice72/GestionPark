@@ -148,7 +148,7 @@ export default function ArticlePage() {
             Évitez ces erreurs avec GestionPark
           </p>
           <p className="mb-4 text-sm text-neutral-500 dark:text-neutral-400">
-            Suivi des dépôts, quittances automatiques, relances au bon moment. 14 jours d'essai gratuit.
+            Suivi des dépôts, quittances automatiques, relances au bon moment. 30 jours d'essai gratuit.
           </p>
           <Link
             href="/signup"

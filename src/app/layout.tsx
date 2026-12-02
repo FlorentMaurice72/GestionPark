@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "GestionPark — Logiciel de gestion de boxs de stockage",
-    description: "Suivi des loyers, import CSV bancaire, relances automatiques. Essai gratuit 14 jours.",
+    description: "Suivi des loyers, import CSV bancaire, relances automatiques. Essai gratuit 30 jours.",
     images: ["/opengraph-image"],
   },
   robots: {

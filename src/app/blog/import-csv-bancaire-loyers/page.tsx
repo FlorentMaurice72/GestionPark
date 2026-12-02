@@ -136,7 +136,7 @@ export default function ArticlePage() {
             Essayez l'import CSV gratuitement
           </p>
           <p className="mb-4 text-sm text-neutral-500 dark:text-neutral-400">
-            14 jours d'essai gratuit, sans carte bancaire. Importez votre premier relevé dès aujourd'hui.
+            30 jours d'essai gratuit, sans carte bancaire. Importez votre premier relevé dès aujourd'hui.
           </p>
           <Link
             href="/signup"

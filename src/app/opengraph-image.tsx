@@ -117,7 +117,7 @@ export default function OgImage() {
             fontWeight: 600,
           }}
         >
-          Essai gratuit 14 jours — sans carte bancaire
+          Essai gratuit 30 jours — sans carte bancaire
         </div>
       </div>
     ),
