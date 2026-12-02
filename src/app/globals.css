@@ -21,8 +21,9 @@
   --color-canard:     var(--canard);
   --color-canard-dk:  var(--canard-dk);
   --color-nuit:       var(--nuit);
-  --font-sans: var(--font-montserrat);
-  --font-body: var(--font-lato);
+  --font-sans: var(--font-inter);
+  --font-body: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,7 +40,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-lato), 'Lato', system-ui, sans-serif;
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
 }
 
@@ -55,7 +56,7 @@ body {
 }
 
 .gp-tour-popover .driver-popover-title {
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: #0F2C59;
@@ -85,7 +86,7 @@ body {
   padding: 8px 16px !important;
   font-size: 13px !important;
   font-weight: 600 !important;
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif !important;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif !important;
   cursor: pointer !important;
   opacity: 1 !important;
   text-shadow: none !important;
@@ -147,7 +148,7 @@ body {
   font-size: 11px;
   font-weight: 600;
   color: #9ca3af;
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
 }
 
 /* Skip link at the bottom */
@@ -163,7 +164,7 @@ body {
   padding: 0 16px 12px;
   text-decoration: underline;
   text-underline-offset: 2px;
-  font-family: var(--font-lato), 'Lato', sans-serif;
+  font-family: var(--font-inter), 'Inter', sans-serif;
 }
 
 .gp-tour-skip:hover {
