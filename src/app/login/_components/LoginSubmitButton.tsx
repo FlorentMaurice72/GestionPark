@@ -9,7 +9,7 @@ export function LoginSubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 rounded-md bg-brand px-3 py-2 text-sm font-medium text-white hover:bg-brand-dk disabled:opacity-70"
+      className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-dk disabled:opacity-70 transition-colors"
     >
       {pending && (
         <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
