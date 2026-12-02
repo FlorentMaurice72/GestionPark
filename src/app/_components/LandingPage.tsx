@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { PricingSection } from "./PricingSection";
 import { ParcInteractif } from "./marketing/ParcInteractif";
@@ -87,19 +88,31 @@ const FEATURES = [
   },
 ];
 
-const PROFILES = [
+const PROFILES: { icon: ReactNode; title: string; desc: string }[] = [
   {
-    emoji: "🏢",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7 text-canard" aria-hidden="true">
+        <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+      </svg>
+    ),
     title: "Propriétaires de garages & box indépendants",
     desc: "Vous gérez quelques boxs ou garages en direct. GestionPark remplace vos fichiers Excel sans vous obliger à devenir gestionnaire immobilier à temps plein.",
   },
   {
-    emoji: "📦",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7 text-canard" aria-hidden="true">
+        <path d="m12 2 10 6.5v7L12 22 2 15.5v-7L12 2z"/><path d="M12 22V9"/><path d="M22 8.5 12 15 2 8.5"/>
+      </svg>
+    ),
     title: "Investisseurs en self-stockage",
     desc: "Vous avez constitué un parc de boxs. GestionPark centralise tout : plan, baux, loyers, alertes et exports comptables pour votre déclaration fiscale.",
   },
   {
-    emoji: "🅿️",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7 text-canard" aria-hidden="true">
+        <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+      </svg>
+    ),
     title: "Propriétaires de parkings et entrepôts",
     desc: "Vous louez des places de parking, des entrepôts ou des containers. GestionPark gère tous ces types d'unités dans la même interface, sur un ou plusieurs sites.",
   },
@@ -622,7 +635,7 @@ export function LandingPage() {
           <div className="grid gap-6 sm:grid-cols-3">
             {PROFILES.map((p) => (
               <div key={p.title} className="rounded-2xl border border-neutral-200 bg-white p-8 hover:shadow-md transition-shadow">
-                <div className="mb-5 text-4xl">{p.emoji}</div>
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-canard/10">{p.icon}</div>
                 <h3 className="font-display mb-3 text-lg font-bold text-slate-900">{p.title}</h3>
                 <p className="text-sm leading-relaxed text-slate-500">{p.desc}</p>
               </div>
