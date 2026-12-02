@@ -13,6 +13,8 @@ const PUBLIC_PREFIXES = [
   "/mentions-legales",
   "/lp",
   "/parrainage",
+  "/tutoriel",
+  "/guide",
   "/api/stripe/webhook",
 ];
 
