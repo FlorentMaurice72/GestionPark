@@ -46,7 +46,7 @@ export function PricingSection() {
     <section id="tarifs" className="px-6 py-16">
       <div className="mx-auto max-w-4xl">
         <div className="mb-10 text-center">
-          <h2 className="mb-3 text-3xl font-bold">Choisissez votre formule</h2>
+          <h2 className="mb-3 text-3xl font-bold text-slate-900">Choisissez votre formule</h2>
           <p className="mb-8 text-neutral-500 dark:text-neutral-400">
             30 jours gratuits pour tout tester. Aucun prélèvement aujourd&apos;hui.
           </p>
@@ -107,18 +107,18 @@ export function PricingSection() {
                   {plan.nom}
                 </p>
                 <div className="mb-1">
-                  <span className="text-4xl font-bold">{prix.toFixed(0).replace(".", ",")} €</span>
-                  <span className="text-neutral-500 dark:text-neutral-400">
+                  <span className="text-4xl font-bold text-slate-900 dark:text-white">{prix.toFixed(0).replace(".", ",")} €</span>
+                  <span className="text-slate-500 dark:text-neutral-400">
                     {annuel ? " / an" : " / mois"}
                   </span>
                 </div>
                 {annuel && (
-                  <p className="mb-1 text-sm text-neutral-400">
+                  <p className="mb-1 text-sm text-slate-500">
                     soit {(plan.prixAnnuel / 12).toFixed(2).replace(".", ",")} €/mois
                   </p>
                 )}
                 {economie && (
-                  <p className="mb-4 text-sm font-medium text-green-600 dark:text-green-400">
+                  <p className="mb-4 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
                     {economie} € économisés / an
                   </p>
                 )}
