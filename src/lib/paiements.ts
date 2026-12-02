@@ -4,7 +4,7 @@
 // base. L'état est toujours recalculé à la volée à partir de la somme des
 // Paiement d'un mois donné, comparée à Location.loyer_actuel.
 
-export type StatutPaiement = "impaye" | "impaye_partiel" | "paye" | "trop_percu";
+export type StatutPaiement = "impaye" | "impaye_partiel" | "paye" | "trop_percu" | "en_cours";
 
 export interface MoisAnnee {
   mois: number; // 1-12
@@ -46,9 +46,40 @@ export function genererMoisEntre(debut: MoisAnnee, finExclusive: MoisAnnee): Moi
   return resultat;
 }
 
+// Mois courant en heure de Paris — source de vérité pour toutes les règles
+// d'impayé de l'application.
+export function getTodayParis(): MoisAnnee {
+  const parts = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Europe/Paris",
+    year: "numeric",
+    month: "2-digit",
+  }).formatToParts(new Date());
+  return {
+    mois: Number(parts.find((p) => p.type === "month")!.value),
+    annee: Number(parts.find((p) => p.type === "year")!.value),
+  };
+}
+
+// Vrai si le mois est entièrement écoulé (strictement antérieur au mois courant Paris).
+export function estMoisEcoule(mois: number, annee: number): boolean {
+  const today = getTodayParis();
+  return annee < today.annee || (annee === today.annee && mois < today.mois);
+}
+
+// Statut tenant compte du cycle : le mois en cours n'est jamais "impayé".
+export function calculerStatutPaiementContextuel(
+  sommeRecue: number,
+  loyerActuel: number,
+  mois: number,
+  annee: number,
+): StatutPaiement {
+  if (!estMoisEcoule(mois, annee)) return "en_cours";
+  return calculerStatutPaiement(sommeRecue, loyerActuel);
+}
+
 // Nombre de mois passés (entre la date d'entrée de la Location active et le
-// mois réel courant, exclu) où la somme reçue est strictement inférieure au
-// loyer. Toujours relatif à "aujourd'hui", jamais à la période consultée à
+// mois réel courant Paris, exclu) où la somme reçue est strictement inférieure
+// au loyer. Toujours relatif à "aujourd'hui", jamais à la période consultée à
 // l'écran — décision actée le 28/07/2026 : c'est un indicateur de fiabilité
 // du locataire, pas une vue liée à la navigation temporelle de la page.
 // Ne considère que la Location active (pas l'historique d'éventuelles
@@ -57,10 +88,10 @@ export function calculerMoisImpayesCumules(
   dateEntree: Date,
   loyerActuel: number,
   sommesParMois: Map<string, number>,
-  today: Date = new Date(),
+  todayParis?: MoisAnnee,
 ): number {
   const debut: MoisAnnee = { mois: dateEntree.getUTCMonth() + 1, annee: dateEntree.getUTCFullYear() };
-  const finExclusive: MoisAnnee = { mois: today.getUTCMonth() + 1, annee: today.getUTCFullYear() };
+  const finExclusive: MoisAnnee = todayParis ?? getTodayParis();
 
   return genererMoisEntre(debut, finExclusive).filter(({ mois, annee }) => {
     const somme = sommesParMois.get(cleMois(annee, mois)) ?? 0;

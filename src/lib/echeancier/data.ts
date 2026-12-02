@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { calculerMoisImpayesCumules, cleMois, getTodayParis } from "@/lib/paiements";
 
 export type TypeEcheance = "avis_loyer" | "relance" | "fin_bail";
 export type PrioriteEcheance = "haute" | "normale";
@@ -25,11 +26,10 @@ export interface EcheancierData {
 }
 
 export async function getEcheancierData(userId: number): Promise<EcheancierData> {
+  const { mois, annee } = getTodayParis();
   const aujourdHui = new Date();
-  const mois = aujourdHui.getUTCMonth() + 1;
-  const annee = aujourdHui.getUTCFullYear();
 
-  const [locations, paiementsCeMois] = await Promise.all([
+  const [locations, paiementsHistoriques] = await Promise.all([
     prisma.location.findMany({
       where: { statut: "actif", box: { bien: { utilisateurId: userId } } },
       include: {
@@ -38,16 +38,20 @@ export async function getEcheancierData(userId: number): Promise<EcheancierData>
       },
     }),
     prisma.paiement.findMany({
-      where: {
-        mois,
-        annee,
-        location: { box: { bien: { utilisateurId: userId } } },
-      },
-      select: { locationId: true },
+      where: { location: { statut: "actif", box: { bien: { utilisateurId: userId } } } },
+      select: { locationId: true, mois: true, annee: true, montant: true },
     }),
   ]);
 
-  const locationIdsPayees = new Set(paiementsCeMois.map((p) => p.locationId));
+  const historiqueParLocation = new Map<number, Map<string, number>>();
+  for (const p of paiementsHistoriques) {
+    if (!historiqueParLocation.has(p.locationId)) {
+      historiqueParLocation.set(p.locationId, new Map());
+    }
+    const cle = cleMois(p.annee, p.mois);
+    const map = historiqueParLocation.get(p.locationId)!;
+    map.set(cle, (map.get(cle) ?? 0) + p.montant.toNumber());
+  }
 
   const premierMoisProchain = new Date(Date.UTC(annee, mois, 1));
   const moisProchain = mois === 12 ? 1 : mois + 1;
@@ -62,13 +66,20 @@ export async function getEcheancierData(userId: number): Promise<EcheancierData>
     const bienNom = loc.box.bien.nom;
     const boxNumero = loc.box.numero;
 
-    if (!locationIdsPayees.has(loc.id)) {
+    const sommesParMois = historiqueParLocation.get(loc.id) ?? new Map();
+    const moisEnRetard = calculerMoisImpayesCumules(loc.dateEntree, loyer, sommesParMois);
+
+    if (moisEnRetard > 0) {
+      const descRetard =
+        moisEnRetard === 1
+          ? `Loyer de ${loyer}€ impayé — 1 mois en retard`
+          : `${moisEnRetard} mois de loyer impayés — ${loyer}€/mois`;
       toutes.push({
         id: `relance-${loc.id}`,
         type: "relance",
         dateEcheance: new Date(Date.UTC(annee, mois - 1, 5)),
         titre: `Relance impayé — ${locNom}`,
-        description: `Loyer de ${loyer}€ non réglé pour ${mois}/${annee}`,
+        description: descRetard,
         lien: "/loyers?statut=impaye",
         priorite: "haute",
         locationId: loc.id,

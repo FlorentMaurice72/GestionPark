@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { calculerMoisImpayesCumules, cleMois } from "@/lib/paiements";
+import { calculerMoisImpayesCumules, cleMois, getTodayParis } from "@/lib/paiements";
 import { calculerProrataEntree, aProrataEntree } from "@/lib/prorata";
 
 export interface OptionSimple {
@@ -220,7 +220,7 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
       : null;
 
     if (location.statut === "actif") {
-      moisImpayesCumules = calculerMoisImpayesCumules(location.dateEntree, loyer, sommesParMois, today);
+      moisImpayesCumules = calculerMoisImpayesCumules(location.dateEntree, loyer, sommesParMois);
     }
 
     // Calcul de la grille mensuelle et du total attendu
@@ -230,13 +230,14 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
 
     const debutMois = new Date(Date.UTC(location.dateEntree.getUTCFullYear(), location.dateEntree.getUTCMonth(), 1));
     const finMois = new Date(Date.UTC(fin.getUTCFullYear(), fin.getUTCMonth(), 1));
-    const todayMois = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+    const parisAujourd = getTodayParis();
+    const todayMois = new Date(Date.UTC(parisAujourd.annee, parisAujourd.mois - 1, 1));
     const premierMoisKey = cleMois(location.dateEntree.getUTCFullYear(), location.dateEntree.getUTCMonth() + 1);
 
     for (let d = new Date(debutMois); d <= finMois; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
       const mois = d.getUTCMonth() + 1;
       const annee = d.getUTCFullYear();
-      const estFutur = d > todayMois;
+      const estFutur = d >= todayMois;
       const montant = sommesParMois.get(cleMois(annee, mois)) ?? 0;
       const estPremierMois = cleMois(annee, mois) === premierMoisKey;
       const loyerDu = estPremierMois && prorataEntree !== null ? prorataEntree : loyer;

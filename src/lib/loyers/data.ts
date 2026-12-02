@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import {
   calculerMoisImpayesCumules,
-  calculerStatutPaiement,
+  calculerStatutPaiementContextuel,
   cleMois,
   type StatutPaiement,
 } from "@/lib/paiements";
@@ -57,17 +57,23 @@ export interface LoyersFiltres {
   statut: StatutPaiement | null;
 }
 
-export async function getNombreImpayesMoisActuel(userId: number): Promise<number> {
-  const aujourd = new Date();
-  const mois = aujourd.getMonth() + 1;
-  const annee = aujourd.getFullYear();
-  return prisma.location.count({
-    where: {
-      statut: "actif",
-      box: { bien: { utilisateurId: userId } },
-      paiements: { none: { mois, annee } },
+export async function getNombreImpayes(userId: number): Promise<number> {
+  const locations = await prisma.location.findMany({
+    where: { statut: "actif", box: { bien: { utilisateurId: userId } } },
+    select: {
+      dateEntree: true,
+      loyerActuel: true,
+      paiements: { select: { mois: true, annee: true, montant: true } },
     },
   });
+  return locations.filter((loc) => {
+    const sommesParMois = new Map<string, number>();
+    for (const p of loc.paiements) {
+      const cle = cleMois(p.annee, p.mois);
+      sommesParMois.set(cle, (sommesParMois.get(cle) ?? 0) + p.montant.toNumber());
+    }
+    return calculerMoisImpayesCumules(loc.dateEntree, loc.loyerActuel.toNumber(), sommesParMois) > 0;
+  }).length;
 }
 
 export async function getLoyersPageData(filtres: LoyersFiltres, userId: number): Promise<LoyersPageData> {
@@ -141,12 +147,11 @@ export async function getLoyersPageData(filtres: LoyersFiltres, userId: number):
       locataireTelephone: location.locataire.telephone,
       loyerActuel,
       montantRecu,
-      statut: calculerStatutPaiement(montantRecu, loyerActuel),
+      statut: calculerStatutPaiementContextuel(montantRecu, loyerActuel, filtres.mois, filtres.annee),
       moisImpayesCumules: calculerMoisImpayesCumules(
         location.dateEntree,
         loyerActuel,
         historiqueParLocation.get(location.id) ?? new Map(),
-        today,
       ),
     };
   });

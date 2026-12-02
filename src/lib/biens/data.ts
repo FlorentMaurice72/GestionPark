@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { calculerMoisImpayesCumules, cleMois } from "@/lib/paiements";
 
 export interface BienListItem {
   id: number;
@@ -37,6 +38,7 @@ export interface BoxDetail {
   superficie: number;
   statut: string;
   locataireActuel: string | null;
+  moisImpayesCumules: number;
 }
 
 export interface BienDetail {
@@ -63,7 +65,10 @@ export async function getBienDetail(id: number, userId: number): Promise<BienDet
         include: {
           locations: {
             where: { statut: "actif" },
-            include: { locataire: true },
+            include: {
+              locataire: true,
+              paiements: { select: { mois: true, annee: true, montant: true } },
+            },
             take: 1,
           },
         },
@@ -88,15 +93,26 @@ export async function getBienDetail(id: number, userId: number): Promise<BienDet
     dureeEmprunt: bien.dureeEmprunt ?? null,
     valeurEstimee: bien.valeurEstimee?.toNumber() ?? null,
     boxes: bien.boxes
-      .map((box) => ({
-        id: box.id,
-        numero: box.numero,
-        superficie: box.superficie.toNumber(),
-        statut: box.statut,
-        locataireActuel: box.locations[0]
-          ? `${box.locations[0].locataire.nom} ${box.locations[0].locataire.prenom}`
-          : null,
-      }))
+      .map((box) => {
+        const loc = box.locations[0];
+        let moisImpayesCumules = 0;
+        if (loc) {
+          const sommesParMois = new Map<string, number>();
+          for (const p of loc.paiements) {
+            const cle = cleMois(p.annee, p.mois);
+            sommesParMois.set(cle, (sommesParMois.get(cle) ?? 0) + p.montant.toNumber());
+          }
+          moisImpayesCumules = calculerMoisImpayesCumules(loc.dateEntree, loc.loyerActuel.toNumber(), sommesParMois);
+        }
+        return {
+          id: box.id,
+          numero: box.numero,
+          superficie: box.superficie.toNumber(),
+          statut: box.statut,
+          locataireActuel: loc ? `${loc.locataire.nom} ${loc.locataire.prenom}` : null,
+          moisImpayesCumules,
+        };
+      })
       .sort((a, b) => a.numero.localeCompare(b.numero, "fr", { numeric: true })),
   };
 }

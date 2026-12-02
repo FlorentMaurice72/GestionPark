@@ -17,6 +17,10 @@ const STYLES: Record<StatutPaiement, { label: string; classes: string }> = {
     label: "Trop-perçu",
     classes: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
   },
+  en_cours: {
+    label: "En cours",
+    classes: "bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400",
+  },
 };
 
 export function StatutBadge({ statut }: { statut: StatutPaiement }) {

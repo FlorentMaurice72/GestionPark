@@ -133,6 +133,12 @@ export function PlanBoxes({ boxes, typeBien }: Props) {
               <div className="h-7 w-7">{getIcon(typeBien)}</div>
               <span className="text-[10px] font-bold leading-none">{box.numero}</span>
 
+              {box.statut === "loué" && box.moisImpayesCumules > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white ring-1 ring-white dark:ring-neutral-900">
+                  {box.moisImpayesCumules > 9 ? "9+" : box.moisImpayesCumules}
+                </span>
+              )}
+
               {/* Tooltip */}
               {isHovered && (
                 <div className="pointer-events-none absolute -top-2 left-1/2 z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-2 text-xs text-white shadow-xl dark:bg-neutral-100 dark:text-neutral-900">
@@ -141,6 +147,11 @@ export function PlanBoxes({ boxes, typeBien }: Props) {
                   <div className={getTooltipStatutColor(box.statut)}>
                     {getStatutLabel(box.statut, box.locataireActuel)}
                   </div>
+                  {box.statut === "loué" && box.moisImpayesCumules > 0 && (
+                    <div className="text-red-400 dark:text-red-500">
+                      {box.moisImpayesCumules} mois en retard
+                    </div>
+                  )}
                   {/* Arrow */}
                   <div className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-neutral-900 dark:border-t-neutral-100" />
                 </div>

@@ -1,5 +1,5 @@
 // Calculs du Dashboard — fonctions pures, sans dépendance à Prisma.
-import { calculerStatutPaiement, cleMois, genererMoisEntre } from "@/lib/paiements";
+import { calculerStatutPaiementContextuel, cleMois, genererMoisEntre } from "@/lib/paiements";
 
 export interface LocationPourHistorique {
   id: number;
@@ -58,7 +58,7 @@ export function calculerHistorique12Mois(
 
     const nombreImpayes = locationsActives.filter((l) => {
       const sommesRecues = paiementsParLocationMois.get(l.id)?.get(cleMois(annee, mois)) ?? 0;
-      const statut = calculerStatutPaiement(sommesRecues, l.loyerActuel);
+      const statut = calculerStatutPaiementContextuel(sommesRecues, l.loyerActuel, mois, annee);
       return statut === "impaye" || statut === "impaye_partiel";
     }).length;
 

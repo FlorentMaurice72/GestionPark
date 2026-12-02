@@ -8,6 +8,7 @@ import { NOMS_MOIS } from "@/lib/dates";
 const OPTIONS_STATUT: { valeur: StatutPaiement; label: string }[] = [
   { valeur: "impaye", label: "Impayé" },
   { valeur: "impaye_partiel", label: "Impayé (partiel)" },
+  { valeur: "en_cours", label: "En cours" },
   { valeur: "paye", label: "Payé" },
   { valeur: "trop_percu", label: "Trop-perçu" },
 ];

@@ -1,6 +1,6 @@
 import { auth, signOut } from "@/lib/auth";
 import { getNombreAlertesUrgentes } from "@/lib/alertes/data";
-import { getNombreImpayesMoisActuel } from "@/lib/loyers/data";
+import { getNombreImpayes } from "@/lib/loyers/data";
 import { AppNav } from "./AppNav";
 import { MenuIconDeconnexion } from "./MenuIcons";
 
@@ -12,7 +12,7 @@ export async function AppNavWrapper() {
     const userId = parseInt(session.user.id);
     [nombreUrgentes, nombreImpayesMois] = await Promise.all([
       getNombreAlertesUrgentes(userId),
-      getNombreImpayesMoisActuel(userId),
+      getNombreImpayes(userId),
     ]);
   }
 
