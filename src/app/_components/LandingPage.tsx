@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PricingSection } from "./PricingSection";
 import { ParcInteractif } from "./marketing/ParcInteractif";
+import { DashboardPreview } from "./DashboardPreview";
 import { JsonLd } from "@/components/JsonLd";
 
 // ── SEO structured data ───────────────────────────────────────────────────────
@@ -352,7 +353,7 @@ export function LandingPage() {
                   </svg>
                 </Link>
                 <Link
-                  href="#demo"
+                  href="/demo"
                   className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-7 text-base font-semibold text-white/90 transition-all hover:bg-white/[.18]"
                 >
                   Voir la démonstration
@@ -432,6 +433,34 @@ export function LandingPage() {
                 <p className="mt-1 text-sm text-slate-500">{s.label}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── APERÇU DE L'APPLICATION ─────────────────────────────── */}
+      <section className="py-20 bg-neutral-50 border-b border-neutral-100">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-canard">Aperçu de l&apos;application</p>
+            <h2 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">
+              Découvrez GestionPark en action
+            </h2>
+            <p className="mt-3 text-slate-500">
+              Cliquez sur les onglets pour explorer chaque section.
+            </p>
+          </div>
+          <DashboardPreview />
+          <div className="mt-10 text-center">
+            <Link
+              href="/demo"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-7 text-sm font-semibold text-white hover:bg-brand-dk transition-colors"
+            >
+              Essayer avec un vrai compte démo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </Link>
+            <p className="mt-2 text-xs text-slate-400">Tableau de bord pré-rempli · données fictives réalistes · aucune installation</p>
           </div>
         </div>
       </section>
