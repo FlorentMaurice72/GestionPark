@@ -15,6 +15,7 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+import { headers } from "next/headers";
 import { Footer } from "@/components/Footer";
 import { CrispChat } from "@/components/CrispChat";
 import { CookieBanner } from "@/components/CookieBanner";
@@ -68,11 +69,12 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html
       lang="fr"
@@ -85,9 +87,9 @@ export default function RootLayout({
         </ToastProvider>
         <SpotlightTour />
         <Footer />
-        <CrispChat />
+        <CrispChat nonce={nonce} />
         <CookieBanner />
-        <PlausibleAnalytics />
+        <PlausibleAnalytics nonce={nonce} />
       </body>
     </html>
   );

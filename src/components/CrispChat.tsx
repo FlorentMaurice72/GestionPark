@@ -9,7 +9,7 @@ declare global {
   }
 }
 
-function loadCrisp(websiteId: string) {
+function loadCrisp(websiteId: string, nonce?: string) {
   if (document.getElementById("crisp-script")) return;
   window.$crisp = [];
   window.CRISP_WEBSITE_ID = websiteId;
@@ -23,10 +23,11 @@ function loadCrisp(websiteId: string) {
   script.id = "crisp-script";
   script.src = "https://client.crisp.chat/l.js";
   script.async = true;
+  if (nonce) script.setAttribute("nonce", nonce);
   document.head.appendChild(script);
 }
 
-export function CrispChat() {
+export function CrispChat({ nonce }: { nonce?: string }) {
   const websiteId = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID;
 
   useEffect(() => {
@@ -34,17 +35,17 @@ export function CrispChat() {
 
     try {
       if (localStorage.getItem("gp-cookie-consent") === "accepted") {
-        loadCrisp(websiteId);
+        loadCrisp(websiteId, nonce);
         return;
       }
     } catch {}
 
     function onConsent(e: Event) {
-      if ((e as CustomEvent).detail === "accepted") loadCrisp(websiteId!);
+      if ((e as CustomEvent).detail === "accepted") loadCrisp(websiteId!, nonce);
     }
     window.addEventListener("gp-cookie-consent", onConsent);
     return () => window.removeEventListener("gp-cookie-consent", onConsent);
-  }, [websiteId]);
+  }, [websiteId, nonce]);
 
   return null;
 }
