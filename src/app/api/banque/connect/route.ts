@@ -1,3 +1,4 @@
+import { createHmac } from "crypto";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -19,7 +20,12 @@ export async function POST(req: Request) {
 
   const origin = new URL(req.url).origin;
   const redirectUrl = `${origin}/api/banque/callback`;
-  const reference = `gestionpark-${userId}-${Date.now()}`;
+  const timestamp = Date.now();
+  const hmac = createHmac("sha256", process.env.NEXTAUTH_SECRET ?? "")
+    .update(`${userId}:${timestamp}`)
+    .digest("hex")
+    .slice(0, 32);
+  const reference = `gp-${userId}-${timestamp}-${hmac}`;
 
   try {
     const institutions = await getInstitutions("FR");

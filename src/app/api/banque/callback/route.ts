@@ -1,16 +1,34 @@
+import { createHmac, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getRequisition } from "@/lib/nordigen";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  // Nordigen passes back "ref" query param matching the reference we gave
-  // Format: gestionpark-{adminId}-{timestamp}
   const ref = searchParams.get("ref") ?? "";
+  // Format: gp-{adminId}-{timestamp}-{hmac32}
   const parts = ref.split("-");
-  const adminId = parts.length >= 2 ? parseInt(parts[1]) : NaN;
-
-  if (isNaN(adminId)) {
+  if (parts.length !== 4 || parts[0] !== "gp") {
+    return NextResponse.redirect(new URL("/loyers/banque?erreur=callback", req.url));
+  }
+  const adminId = parseInt(parts[1]);
+  const timestamp = parseInt(parts[2]);
+  const hmac = parts[3];
+  if (isNaN(adminId) || isNaN(timestamp)) {
+    return NextResponse.redirect(new URL("/loyers/banque?erreur=callback", req.url));
+  }
+  if (Date.now() - timestamp > 3_600_000) {
+    return NextResponse.redirect(new URL("/loyers/banque?erreur=expire", req.url));
+  }
+  const expected = createHmac("sha256", process.env.NEXTAUTH_SECRET ?? "")
+    .update(`${adminId}:${timestamp}`)
+    .digest("hex")
+    .slice(0, 32);
+  try {
+    if (!timingSafeEqual(Buffer.from(hmac), Buffer.from(expected))) {
+      return NextResponse.redirect(new URL("/loyers/banque?erreur=callback", req.url));
+    }
+  } catch {
     return NextResponse.redirect(new URL("/loyers/banque?erreur=callback", req.url));
   }
 
