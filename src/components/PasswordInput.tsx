@@ -10,9 +10,10 @@ interface PasswordInputProps {
   autoComplete?: string;
   placeholder?: string;
   className?: string;
+  onValueChange?: (value: string) => void;
 }
 
-export function PasswordInput({ id, name, required, minLength, autoComplete, placeholder, className }: PasswordInputProps) {
+export function PasswordInput({ id, name, required, minLength, autoComplete, placeholder, className, onValueChange }: PasswordInputProps) {
   const [visible, setVisible] = useState(false);
 
   return (
@@ -25,6 +26,7 @@ export function PasswordInput({ id, name, required, minLength, autoComplete, pla
         minLength={minLength}
         autoComplete={autoComplete}
         placeholder={placeholder}
+        onChange={onValueChange ? (e) => onValueChange(e.target.value) : undefined}
         className={className ? `${className} pr-10` : "pr-10"}
       />
       <button

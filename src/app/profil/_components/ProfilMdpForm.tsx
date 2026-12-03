@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { changerMotDePasse, type ChangerMdpState } from "@/lib/profil/actions";
 import { PasswordInput } from "@/components/PasswordInput";
 
@@ -8,6 +8,9 @@ const ETAT_INITIAL: ChangerMdpState = { success: false };
 
 export function ProfilMdpForm() {
   const [etat, formAction, enCours] = useActionState(changerMotDePasse, ETAT_INITIAL);
+  const [nouveau, setNouveau] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const mismatch = confirmation.length > 0 && nouveau !== confirmation;
 
   return (
     <form action={formAction} className="space-y-4">
@@ -32,6 +35,7 @@ export function ProfilMdpForm() {
           minLength={8}
           autoComplete="new-password"
           className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100"
+          onValueChange={setNouveau}
         />
       </div>
       <div>
@@ -44,7 +48,11 @@ export function ProfilMdpForm() {
           minLength={8}
           autoComplete="new-password"
           className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100"
+          onValueChange={setConfirmation}
         />
+        {mismatch && (
+          <p className="mt-1 text-xs text-red-600 dark:text-red-400">Les mots de passe ne correspondent pas.</p>
+        )}
       </div>
 
       {etat.error && (
@@ -56,7 +64,7 @@ export function ProfilMdpForm() {
 
       <button
         type="submit"
-        disabled={enCours}
+        disabled={enCours || mismatch}
         className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-dk disabled:opacity-50 dark:hover:bg-neutral-300"
       >
         {enCours ? "Modification…" : "Modifier le mot de passe"}

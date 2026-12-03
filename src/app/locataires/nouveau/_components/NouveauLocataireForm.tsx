@@ -113,7 +113,7 @@ export function NouveauLocataireForm({ boxesVacants }: { boxesVacants: BoxVacant
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-neutral-500">Téléphone</label>
-            <input name="telephone" className={champClasses} />
+            <input name="telephone" type="tel" className={champClasses} />
           </div>
           <div className="sm:col-span-2">
             <label className="mb-1 block text-xs font-medium text-neutral-500">Adresse</label>

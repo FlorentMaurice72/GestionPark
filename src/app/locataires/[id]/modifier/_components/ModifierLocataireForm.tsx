@@ -75,7 +75,7 @@ export function ModifierLocataireForm({ locataire }: { locataire: LocataireDetai
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-neutral-500">Téléphone</label>
-            <input name="telephone" defaultValue={sansTiret(locataire.telephone)} className={champClasses} />
+            <input name="telephone" type="tel" defaultValue={sansTiret(locataire.telephone)} className={champClasses} />
           </div>
           <div className="sm:col-span-2">
             <label className="mb-1 block text-xs font-medium text-neutral-500">Adresse</label>

@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { PasswordInput } from "@/components/PasswordInput";
+import { SignupPasswordFields } from "./_components/SignupPasswordFields";
 import { hashPassword } from "@/lib/password";
 import { envoyerEmailBienvenue } from "@/lib/email";
 
@@ -210,34 +210,7 @@ export default async function SignupPage({
                 />
               </div>
 
-              <div>
-                <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-neutral-700 dark:text-neutral-300">
-                  Mot de passe
-                </label>
-                <PasswordInput
-                  id="password"
-                  name="password"
-                  required
-                  minLength={8}
-                  autoComplete="new-password"
-                  placeholder="8 caractères minimum"
-                  className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 shadow-sm transition-colors focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder-neutral-600"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="confirmation" className="mb-1.5 block text-sm font-medium text-neutral-700 dark:text-neutral-300">
-                  Confirmer le mot de passe
-                </label>
-                <PasswordInput
-                  id="confirmation"
-                  name="confirmation"
-                  required
-                  autoComplete="new-password"
-                  placeholder="••••••••"
-                  className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 shadow-sm transition-colors focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder-neutral-600"
-                />
-              </div>
+              <SignupPasswordFields />
 
               {error && messages[error] && (
                 <p role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">

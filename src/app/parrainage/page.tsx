@@ -2,34 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { CopyButton } from "@/components/CopyButton";
 
 export const metadata: Metadata = {
   title: "Programme de parrainage — GestionPark",
   description: "Parrainez un ami propriétaire de boxs et recevez 1 mois offert. Sans limite de parrainages.",
 };
 
-function CopyScript() {
-  return (
-    <script
-      dangerouslySetInnerHTML={{
-        __html: `
-          document.querySelectorAll('.copy-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-              var text = btn.getAttribute('data-copy');
-              if (navigator.clipboard) {
-                navigator.clipboard.writeText(text).then(function() {
-                  var orig = btn.textContent;
-                  btn.textContent = 'Copié !';
-                  setTimeout(function() { btn.textContent = orig; }, 1500);
-                });
-              }
-            });
-          });
-        `,
-      }}
-    />
-  );
-}
 
 export default async function ParrainagePage() {
   const session = await auth();
@@ -106,19 +85,14 @@ export default async function ParrainagePage() {
               <code className="flex-1 truncate text-sm text-neutral-700 dark:text-neutral-300">
                 {lienParrainage}
               </code>
-              <button
-                type="button"
-                onClick={undefined}
-                data-copy={lienParrainage}
-                className="copy-btn flex-shrink-0 rounded-md bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900"
-              >
-                Copier
-              </button>
+              <CopyButton
+                text={lienParrainage}
+                className="flex-shrink-0 rounded-md bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900"
+              />
             </div>
             <p className="text-xs text-neutral-400">
               Code personnel : <strong className="text-neutral-600 dark:text-neutral-300">{referralCode}</strong>
             </p>
-            <CopyScript />
           </div>
         ) : (
           <div className="rounded-xl border border-neutral-200 bg-white p-6 text-center dark:border-neutral-800 dark:bg-neutral-900">

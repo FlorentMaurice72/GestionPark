@@ -71,13 +71,27 @@ export function FiltresLocataires({ biens, statut, bienId, recherche }: Props) {
 
       <div>
         <label className="mb-1 block text-xs font-medium text-neutral-500">Recherche (nom)</label>
-        <input
-          type="search"
-          value={rechercheLocale}
-          onChange={(e) => handleRecherche(e.target.value)}
-          placeholder="Nom ou prénom…"
-          className="rounded-md border border-neutral-300 px-2 py-1.5 text-sm dark:border-neutral-700 dark:bg-neutral-800"
-        />
+        <div className="relative">
+          <input
+            type="search"
+            value={rechercheLocale}
+            onChange={(e) => handleRecherche(e.target.value)}
+            placeholder="Nom ou prénom…"
+            className="rounded-md border border-neutral-300 px-2 py-1.5 pr-7 text-sm dark:border-neutral-700 dark:bg-neutral-800"
+          />
+          {rechercheLocale && (
+            <button
+              type="button"
+              onClick={() => handleRecherche("")}
+              aria-label="Effacer la recherche"
+              className="absolute inset-y-0 right-1.5 flex items-center text-neutral-400 hover:text-neutral-600"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
