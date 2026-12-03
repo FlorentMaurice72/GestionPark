@@ -23,6 +23,7 @@ export async function GET(req: Request) {
   }
 
   const userId = parseInt(session.user.id);
+  if (isNaN(userId)) return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
   const url = new URL(req.url);
   const anneeParam = url.searchParams.get("annee");
   const bienIdParam = url.searchParams.get("bienId");

@@ -10,8 +10,10 @@ export async function POST() {
     return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
   }
 
+  const userId = parseInt(session.user.id);
+  if (isNaN(userId)) return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
   const admin = await prisma.admin.findUnique({
-    where: { id: parseInt(session.user.id) },
+    where: { id: userId },
   });
   if (!admin?.stripeCustomerId) {
     return NextResponse.json({ error: "Aucun abonnement actif" }, { status: 400 });

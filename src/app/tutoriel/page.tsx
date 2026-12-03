@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+
 export const metadata: Metadata = {
   title: "Comment fonctionne GestionPark — Tutoriel",
   description:
     "Du compte créé au premier bilan : découvrez les 7 étapes pour gérer vos boxs, places de parking et garages avec GestionPark. Démarrez en 7 minutes.",
+  alternates: { canonical: `${SITE_URL}/tutoriel` },
 };
 
 function Nav() {

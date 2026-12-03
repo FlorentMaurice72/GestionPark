@@ -88,9 +88,12 @@ export async function getLoyersPageData(filtres: LoyersFiltres, userId: number):
         statut: "actif",
         box: { bien: { utilisateurId: userId }, ...(filtres.bienId ? { bienId: filtres.bienId } : {}) },
       },
-      include: {
-        box: { include: { bien: true } },
-        locataire: true,
+      select: {
+        id: true,
+        loyerActuel: true,
+        dateEntree: true,
+        box: { select: { id: true, numero: true, bienId: true, bien: { select: { id: true, nom: true } } } },
+        locataire: { select: { id: true, nom: true, prenom: true, email: true, telephone: true } },
       },
     }),
     prisma.location.aggregate({ _min: { dateEntree: true }, where: { box: { bien: { utilisateurId: userId } } } }),

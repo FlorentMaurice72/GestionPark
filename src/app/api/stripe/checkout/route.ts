@@ -25,8 +25,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Formule inconnue ou prix non configuré" }, { status: 400 });
   }
 
+  const userId = parseInt(session.user.id);
+  if (isNaN(userId)) return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
   const admin = await prisma.admin.findUnique({
-    where: { id: parseInt(session.user.id) },
+    where: { id: userId },
   });
   if (!admin) return NextResponse.json({ error: "Introuvable" }, { status: 404 });
 

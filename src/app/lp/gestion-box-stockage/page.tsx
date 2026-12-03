@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+
 export const metadata: Metadata = {
-  title: "Logiciel de gestion de box de stockage — GestionPark",
+  title: "Application de gestion de boxs de stockage — GestionPark",
   description:
-    "Gérez vos box de stockage en 5 minutes par mois. Loyers, quittances PDF, relances automatiques. À partir de 9,90 €/mois. Essai gratuit sans carte bancaire.",
+    "Gérez vos boxs de stockage en 5 minutes par mois. Loyers, quittances PDF, relances automatiques. À partir de 9,90 €/mois. Essai gratuit sans carte bancaire.",
   robots: { index: true, follow: true },
+  alternates: { canonical: `${SITE_URL}/lp/gestion-box-stockage` },
 };
 
 function CheckIcon() {
@@ -38,10 +41,10 @@ export default function LpGestionBoxStockage() {
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="mx-auto max-w-4xl px-6 pb-16 pt-16 text-center sm:pt-24">
         <p className="mb-4 inline-block rounded-full border border-[#0047AB]/20 bg-blue-50 px-4 py-1 text-sm font-medium text-[#0047AB] dark:bg-blue-950/30">
-          Le seul logiciel pensé pour les bailleurs particuliers de box
+          La seule application pensée pour les bailleurs particuliers de boxs
         </p>
         <h1 className="font-display mb-6 text-4xl font-black leading-tight tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl">
-          Gérez vos box de stockage<br />
+          Gérez vos boxs de stockage<br />
           <span className="text-[#0047AB]">en 5 minutes par mois</span>
         </h1>
         <p className="mx-auto mb-10 max-w-2xl text-lg text-neutral-600 dark:text-neutral-400">
@@ -165,7 +168,7 @@ export default function LpGestionBoxStockage() {
         <h2 className="font-display mb-4 text-center text-3xl font-black text-neutral-900 dark:text-neutral-100">
           Pas pour les grands centres. Pour vous.
         </h2>
-        <p className="mb-10 text-center text-neutral-500">Les logiciels de self-stockage existants sont conçus pour des entreprises avec 100+ box. GestionPark est fait pour le bailleur particulier.</p>
+        <p className="mb-10 text-center text-neutral-500">Les logiciels de self-stockage existants sont conçus pour des entreprises avec 100+ unités. GestionPark est fait pour le bailleur particulier.</p>
         <div className="overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-sm">
             <thead>
@@ -261,7 +264,7 @@ export default function LpGestionBoxStockage() {
           {[
             {
               q: "C'est fait pour quel type de bailleur ?",
-              a: "GestionPark est conçu pour les particuliers et investisseurs qui possèdent entre 1 et 50 box de stockage dans une résidence, un parking ou un immeuble. Si vous gérez un centre de self-stockage avec 100+ unités, nos concurrents seront plus adaptés.",
+              a: "GestionPark est conçu pour les particuliers et investisseurs qui possèdent entre 1 et 50 boxs de stockage dans une résidence, un parking ou un immeuble. Si vous gérez un centre de self-stockage avec 100+ unités, nos concurrents seront plus adaptés.",
             },
             {
               q: "Faut-il un engagement de durée ?",

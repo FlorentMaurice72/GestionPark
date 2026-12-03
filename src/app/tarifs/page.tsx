@@ -2,10 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PricingSection } from "@/app/_components/PricingSection";
 
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+
 export const metadata: Metadata = {
   title: "Tarifs — GestionPark",
   description:
     "Plans Essentiel (9,90 €/mois) et Pro (24,90 €/mois). 30 jours d'essai gratuit sans carte bancaire. Gestion de boxs de stockage, places de parking et garages.",
+  alternates: { canonical: `${SITE_URL}/tarifs` },
 };
 
 function Nav() {

@@ -20,6 +20,7 @@ export async function GET(
   }
 
   const userId = parseInt(session.user.id);
+  if (isNaN(userId)) return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
 
   const [location, admin] = await Promise.all([
     prisma.location.findFirst({

@@ -9,6 +9,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
   }
   const userId = parseInt(session.user.id);
+  if (isNaN(userId)) return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
 
   const body = (await req.json()) as { institutionId?: string };
   const { institutionId } = body;
