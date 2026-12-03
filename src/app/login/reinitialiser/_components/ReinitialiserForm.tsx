@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { reinitialiserMotDePasse, type ActionState } from "@/lib/reset-password/actions";
+import { PasswordInput } from "@/components/PasswordInput";
 
 const ETAT_INITIAL: ActionState = { success: false };
 
@@ -16,10 +17,9 @@ export function ReinitialiserForm({ token }: { token: string }) {
         <label htmlFor="motDePasse" className="mb-1 block text-sm font-medium text-neutral-700 dark:text-neutral-300">
           Nouveau mot de passe
         </label>
-        <input
+        <PasswordInput
           id="motDePasse"
           name="motDePasse"
-          type="password"
           required
           minLength={8}
           autoComplete="new-password"
@@ -31,10 +31,9 @@ export function ReinitialiserForm({ token }: { token: string }) {
         <label htmlFor="confirmation" className="mb-1 block text-sm font-medium text-neutral-700 dark:text-neutral-300">
           Confirmer le mot de passe
         </label>
-        <input
+        <PasswordInput
           id="confirmation"
           name="confirmation"
-          type="password"
           required
           minLength={8}
           autoComplete="new-password"

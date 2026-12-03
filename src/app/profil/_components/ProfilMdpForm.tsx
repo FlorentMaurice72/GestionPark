@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { changerMotDePasse, type ChangerMdpState } from "@/lib/profil/actions";
+import { PasswordInput } from "@/components/PasswordInput";
 
 const ETAT_INITIAL: ChangerMdpState = { success: false };
 
@@ -14,8 +15,7 @@ export function ProfilMdpForm() {
         <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">
           Mot de passe actuel
         </label>
-        <input
-          type="password"
+        <PasswordInput
           name="motDePasseActuel"
           required
           autoComplete="current-password"
@@ -26,8 +26,7 @@ export function ProfilMdpForm() {
         <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">
           Nouveau mot de passe
         </label>
-        <input
-          type="password"
+        <PasswordInput
           name="nouveauMotDePasse"
           required
           minLength={8}
@@ -39,8 +38,7 @@ export function ProfilMdpForm() {
         <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">
           Confirmer le nouveau mot de passe
         </label>
-        <input
-          type="password"
+        <PasswordInput
           name="confirmation"
           required
           minLength={8}

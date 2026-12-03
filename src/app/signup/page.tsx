@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { PasswordInput } from "@/components/PasswordInput";
 import { hashPassword } from "@/lib/password";
 import { envoyerEmailBienvenue } from "@/lib/email";
 
@@ -213,10 +214,9 @@ export default async function SignupPage({
                 <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-neutral-700 dark:text-neutral-300">
                   Mot de passe
                 </label>
-                <input
+                <PasswordInput
                   id="password"
                   name="password"
-                  type="password"
                   required
                   minLength={8}
                   autoComplete="new-password"
@@ -229,10 +229,9 @@ export default async function SignupPage({
                 <label htmlFor="confirmation" className="mb-1.5 block text-sm font-medium text-neutral-700 dark:text-neutral-300">
                   Confirmer le mot de passe
                 </label>
-                <input
+                <PasswordInput
                   id="confirmation"
                   name="confirmation"
-                  type="password"
                   required
                   autoComplete="new-password"
                   placeholder="••••••••"

@@ -5,6 +5,7 @@ import { signIn } from "@/lib/auth";
 import { TropDeTentatives } from "@/lib/login-rate-limit";
 import { DemoModal } from "@/components/DemoModal";
 import { LoginSubmitButton } from "./_components/LoginSubmitButton";
+import { PasswordInput } from "@/components/PasswordInput";
 
 async function login(formData: FormData) {
   "use server";
@@ -151,10 +152,9 @@ export default async function LoginPage({
                     Oublié ?
                   </Link>
                 </div>
-                <input
+                <PasswordInput
                   id="password"
                   name="password"
-                  type="password"
                   required
                   autoComplete="current-password"
                   placeholder="••••••••"
