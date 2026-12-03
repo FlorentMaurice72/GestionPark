@@ -14,11 +14,41 @@ const ROUTES_LIBRES = ["/", "/abonnement", "/login", "/signup", "/admin"];
 const ROUTES_PUBLIQUES = ["/login", "/signup", "/api/auth", "/api/stripe/webhook", "/api/universign/webhook", "/api/banque/callback", "/videos", "/mentions-legales", "/confidentialite", "/cgu", "/abonnement", "/tarifs", "/blog", "/parrainage", "/guide", "/tutoriel", "/demo", "/lp"];
 
 export default auth(async function middleware(req: NextRequest & { auth: unknown }) {
+  const nonce = btoa(crypto.randomUUID());
+  const csp = [
+    `default-src 'self'`,
+    `script-src 'nonce-${nonce}' 'strict-dynamic'`,
+    `style-src 'self' 'unsafe-inline'`,
+    `img-src 'self' data: blob: https:`,
+    `connect-src 'self' wss://client.relay.crisp.chat https://client.relay.crisp.chat https://plausible.io https://events.crisp.chat`,
+    `font-src 'self' data:`,
+    `frame-src 'none'`,
+    `object-src 'none'`,
+    `base-uri 'self'`,
+    `form-action 'self'`,
+    `frame-ancestors 'none'`,
+    `upgrade-insecure-requests`,
+  ].join("; ");
+
+  function nextWithNonce(): NextResponse {
+    const requestHeaders = new Headers(req.headers);
+    requestHeaders.set("x-nonce", nonce);
+    requestHeaders.set("Content-Security-Policy", csp);
+    const res = NextResponse.next({ request: { headers: requestHeaders } });
+    res.headers.set("Content-Security-Policy", csp);
+    return res;
+  }
+
+  function withCsp(res: NextResponse): NextResponse {
+    res.headers.set("Content-Security-Policy", csp);
+    return res;
+  }
+
   const { pathname } = req.nextUrl;
 
   // Laisse passer les routes entièrement publiques.
   if (ROUTES_PUBLIQUES.some((r) => pathname.startsWith(r))) {
-    return NextResponse.next();
+    return nextWithNonce();
   }
 
   // Laisse passer les assets Next.js.
@@ -29,13 +59,13 @@ export default auth(async function middleware(req: NextRequest & { auth: unknown
   const session = (req as { auth?: { user?: { id?: string } } }).auth;
   if (!session?.user?.id) {
     // Pas connecté : page / → landing (géré dans page.tsx), autres → login.
-    if (pathname === "/") return NextResponse.next();
-    return NextResponse.redirect(new URL("/login", req.url));
+    if (pathname === "/") return nextWithNonce();
+    return withCsp(NextResponse.redirect(new URL("/login", req.url)));
   }
 
   // Routes libres (abonnement non requis).
   if (ROUTES_LIBRES.some((r) => pathname.startsWith(r))) {
-    return NextResponse.next();
+    return nextWithNonce();
   }
 
   // Vérifie l'abonnement depuis le JWT (pas de requête DB).
@@ -50,10 +80,10 @@ export default auth(async function middleware(req: NextRequest & { auth: unknown
   const abonnementActif = subscriptionStatus === "active" || trialActif;
 
   if (!abonnementActif) {
-    return NextResponse.redirect(new URL("/abonnement", req.url));
+    return withCsp(NextResponse.redirect(new URL("/abonnement", req.url)));
   }
 
-  return NextResponse.next();
+  return nextWithNonce();
 });
 
 export const config = {
