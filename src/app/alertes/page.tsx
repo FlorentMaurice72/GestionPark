@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getAlertesData } from "@/lib/alertes/data";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 import { AppNavWrapper } from "@/components/AppNavWrapper";
 import { AlertesTabs } from "./_components/AlertesTabs";
 import { CreerRappelModal } from "./_components/CreerRappelModal";

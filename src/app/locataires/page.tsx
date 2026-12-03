@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getLocatairesPageData } from "@/lib/locataires/data";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 import { AppNavWrapper } from "@/components/AppNavWrapper";
 import { DeconnexionButton } from "@/components/DeconnexionButton";
 import { FiltresLocataires } from "./_components/FiltresLocataires";

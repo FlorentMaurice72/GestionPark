@@ -99,7 +99,9 @@ export async function POST(req: NextRequest) {
         if (!admin) break;
         await prisma.admin.update({ where: { id: admin.id }, data: updateData });
       } else {
-        await prisma.admin.update({ where: { id: parseInt(adminId) }, data: updateData });
+        const id = parseInt(adminId);
+        if (isNaN(id)) break;
+        await prisma.admin.update({ where: { id }, data: updateData });
       }
       break;
     }

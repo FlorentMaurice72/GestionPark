@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getFinancesPageData } from "@/lib/finances/data";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 import { getDocumentsPageData } from "@/lib/documents/data";
 import { AppNavWrapper } from "@/components/AppNavWrapper";
 import { DeconnexionButton } from "@/components/DeconnexionButton";

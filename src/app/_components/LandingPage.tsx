@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 // ── SEO structured data ───────────────────────────────────────────────────────
 
-const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestion-park.fr";
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
 
 const SOFTWARE_APP_LD = {
   "@context": "https://schema.org",

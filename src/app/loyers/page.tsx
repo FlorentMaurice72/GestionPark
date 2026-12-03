@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getLoyersPageData } from "@/lib/loyers/data";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 import { getEcheancierData } from "@/lib/echeancier/data";
 import type { StatutPaiement } from "@/lib/paiements";
 import { AppNavWrapper } from "@/components/AppNavWrapper";
