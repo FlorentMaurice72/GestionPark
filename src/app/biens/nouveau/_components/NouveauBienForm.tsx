@@ -48,16 +48,16 @@ export function NouveauBienForm() {
         <legend className="px-1 text-sm font-semibold text-neutral-900 dark:text-neutral-100">Finances</legend>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Champ label="Taxe foncière (€)">
-            <input name="taxeFonciere" type="number" step="0.01" min="0" required className={champClasses} />
+            <input name="taxeFonciere" type="number" step="0.01" inputMode="decimal" min="0" required className={champClasses} />
           </Champ>
           <Champ label="Assurance (€)">
-            <input name="assurance" type="number" step="0.01" min="0" required className={champClasses} />
+            <input name="assurance" type="number" step="0.01" inputMode="decimal" min="0" required className={champClasses} />
           </Champ>
           <Champ label="Montant emprunt (€)">
-            <input name="montantEmprunt" type="number" step="0.01" min="0" required className={champClasses} />
+            <input name="montantEmprunt" type="number" step="0.01" inputMode="decimal" min="0" required className={champClasses} />
           </Champ>
           <Champ label="Mensualité emprunt (€)">
-            <input name="mensualiteEmprunt" type="number" step="0.01" min="0" required className={champClasses} />
+            <input name="mensualiteEmprunt" type="number" step="0.01" inputMode="decimal" min="0" required className={champClasses} />
           </Champ>
           <Champ label="Taux emprunt (%)">
             <input name="tauxEmprunt" type="number" step="0.001" min="0" required className={champClasses} />
@@ -75,7 +75,7 @@ export function NouveauBienForm() {
             <input name="dateDebutEmprunt" type="date" defaultValue={todayISO()} required className={champClasses} />
           </Champ>
           <Champ label="Valeur estimée (€, optionnel)">
-            <input name="valeurEstimee" type="number" step="0.01" min="0.01" className={champClasses} />
+            <input name="valeurEstimee" type="number" step="0.01" inputMode="decimal" min="0.01" className={champClasses} />
           </Champ>
         </div>
         <p className="mt-2 text-xs text-neutral-500">
@@ -105,7 +105,7 @@ export function NouveauBienForm() {
             <input name="suffixeBox" className={champClasses} />
           </Champ>
           <Champ label={`Superficie par ${unit.singulier} (m²)`}>
-            <input name="superficieBox" type="number" step="0.01" min="0.01" required className={champClasses} />
+            <input name="superficieBox" type="number" step="0.01" inputMode="decimal" min="0.01" required className={champClasses} />
           </Champ>
         </div>
       </fieldset>

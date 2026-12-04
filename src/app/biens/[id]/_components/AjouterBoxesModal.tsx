@@ -64,7 +64,7 @@ export function AjouterBoxesModal({ bienId, typeBien }: { bienId: number; typeBi
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-medium text-neutral-500">{cap(unit.singulier === "unité" ? "Superficie par unité" : `Superficie par ${unit.singulier}`)} (m²)</label>
-                  <input name="superficieBox" type="number" step="0.01" min="0.01" required className={champClasses} />
+                  <input name="superficieBox" type="number" step="0.01" inputMode="decimal" min="0.01" required className={champClasses} />
                 </div>
               </div>
 

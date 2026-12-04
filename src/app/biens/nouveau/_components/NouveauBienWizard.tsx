@@ -248,6 +248,7 @@ export function NouveauBienWizard() {
                   type="number"
                   min="0"
                   step="0.01"
+                  inputMode="decimal"
                   value={champs.taxeFonciere}
                   onChange={(e) => maj("taxeFonciere", e.target.value)}
                   className={champClasses}
@@ -259,6 +260,7 @@ export function NouveauBienWizard() {
                   type="number"
                   min="0"
                   step="0.01"
+                  inputMode="decimal"
                   value={champs.assurance}
                   onChange={(e) => maj("assurance", e.target.value)}
                   className={champClasses}
@@ -323,6 +325,7 @@ export function NouveauBienWizard() {
                   type="number"
                   min="0"
                   step="0.01"
+                  inputMode="decimal"
                   value={champs.valeurEstimee}
                   onChange={(e) => maj("valeurEstimee", e.target.value)}
                   placeholder="Laissez vide si inconnu"

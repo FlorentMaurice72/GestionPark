@@ -72,7 +72,7 @@ export function AjouterChargeModal({ biens }: { biens: OptionSimple[] }) {
 
               <div>
                 <label className="mb-1 block text-xs font-medium text-neutral-500">Montant (€)</label>
-                <input name="chargeMontant" type="number" step="0.01" min="0.01" required className={champClasses} />
+                <input name="chargeMontant" type="number" step="0.01" inputMode="decimal" min="0.01" required className={champClasses} />
               </div>
 
               <div>

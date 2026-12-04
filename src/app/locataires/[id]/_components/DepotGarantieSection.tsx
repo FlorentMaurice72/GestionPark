@@ -132,6 +132,7 @@ export function DepotGarantieSection({
                     min="0"
                     max={depotGarantie}
                     step="0.01"
+                    inputMode="decimal"
                     value={montantRetenu}
                     onChange={(e) => setMontantRetenu(e.target.value)}
                     className="mt-0.5 w-full rounded-md border border-neutral-300 px-2 py-1 text-xs dark:border-neutral-700 dark:bg-neutral-800"
@@ -145,6 +146,7 @@ export function DepotGarantieSection({
                     min="0"
                     max={depotGarantie}
                     step="0.01"
+                    inputMode="decimal"
                     defaultValue={depotGarantie - parseFloat(montantRetenu || "0")}
                     className="mt-0.5 w-full rounded-md border border-neutral-300 px-2 py-1 text-xs dark:border-neutral-700 dark:bg-neutral-800"
                   />

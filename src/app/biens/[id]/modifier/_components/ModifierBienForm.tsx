@@ -54,6 +54,7 @@ export function ModifierBienForm({ bien }: { bien: BienDetail }) {
               name="taxeFonciere"
               type="number"
               step="0.01"
+              inputMode="decimal"
               min="0"
               defaultValue={bien.taxeFonciere}
               required
@@ -65,6 +66,7 @@ export function ModifierBienForm({ bien }: { bien: BienDetail }) {
               name="assurance"
               type="number"
               step="0.01"
+              inputMode="decimal"
               min="0"
               defaultValue={bien.assurance}
               required
@@ -76,6 +78,7 @@ export function ModifierBienForm({ bien }: { bien: BienDetail }) {
               name="montantEmprunt"
               type="number"
               step="0.01"
+              inputMode="decimal"
               min="0"
               defaultValue={bien.montantEmprunt ?? ""}
               className={champClasses}
@@ -86,6 +89,7 @@ export function ModifierBienForm({ bien }: { bien: BienDetail }) {
               name="mensualiteEmprunt"
               type="number"
               step="0.01"
+              inputMode="decimal"
               min="0"
               defaultValue={bien.mensualiteEmprunt ?? ""}
               className={champClasses}
@@ -130,6 +134,7 @@ export function ModifierBienForm({ bien }: { bien: BienDetail }) {
               name="valeurEstimee"
               type="number"
               step="0.01"
+              inputMode="decimal"
               min="0.01"
               defaultValue={bien.valeurEstimee ?? ""}
               className={champClasses}

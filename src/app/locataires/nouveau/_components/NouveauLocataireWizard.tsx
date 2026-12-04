@@ -353,6 +353,7 @@ export function NouveauLocataireWizard({ boxesVacants }: { boxesVacants: BoxVaca
                   type="number"
                   min="0.01"
                   step="0.01"
+                  inputMode="decimal"
                   value={champs.loyerActuel}
                   onChange={(e) => maj("loyerActuel", e.target.value)}
                   className={champClasses}
@@ -366,6 +367,7 @@ export function NouveauLocataireWizard({ boxesVacants }: { boxesVacants: BoxVaca
                   type="number"
                   min="0"
                   step="0.01"
+                  inputMode="decimal"
                   value={champs.depotGarantie}
                   onChange={(e) => maj("depotGarantie", e.target.value)}
                   className={champClasses}

@@ -141,11 +141,11 @@ export function NouveauLocataireForm({ boxesVacants }: { boxesVacants: BoxVacant
             <label className="mb-1 block text-xs font-medium text-neutral-500">
               Loyer (€){selectedBoxIds.length > 1 ? " — par box" : ""}
             </label>
-            <input name="loyerActuel" type="number" step="0.01" min="0.01" required className={champClasses} />
+            <input name="loyerActuel" type="number" step="0.01" inputMode="decimal" min="0.01" required className={champClasses} />
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-neutral-500">Dépôt de garantie (€)</label>
-            <input name="depotGarantie" type="number" step="0.01" min="0" required className={champClasses} />
+            <input name="depotGarantie" type="number" step="0.01" inputMode="decimal" min="0" required className={champClasses} />
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-neutral-500">Date de révision (optionnel)</label>
