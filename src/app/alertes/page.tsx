@@ -23,7 +23,7 @@ export default async function AlertesPage() {
       <main className="mx-auto max-w-3xl px-4 py-8">
         <div className="mb-6 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+            <h1 className="font-display text-2xl font-bold text-neutral-900 dark:text-neutral-100">
               Alertes et reports
             </h1>
             <p className="mt-1 text-sm text-neutral-500">

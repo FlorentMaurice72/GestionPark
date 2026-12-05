@@ -7,7 +7,7 @@ import type { BoxVacantOption } from "@/lib/locataires/data";
 const ETAT_INITIAL: ActionState = { success: false };
 
 const champClasses =
-  "w-full rounded-md border border-neutral-300 px-2 py-1.5 text-sm dark:border-neutral-700 dark:bg-neutral-800";
+  "w-full rounded-md border border-neutral-300 px-2 py-1.5 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-neutral-700 dark:bg-neutral-800";
 
 function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
@@ -76,7 +76,7 @@ export function NouveauLocataireForm({ boxesVacants }: { boxesVacants: BoxVacant
                 onClick={() => setType(t)}
                 className={`rounded-md border px-3 py-1.5 text-sm ${
                   type === t
-                    ? "border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900"
+                    ? "border-brand bg-brand text-white"
                     : "border-neutral-300 dark:border-neutral-700"
                 }`}
               >
