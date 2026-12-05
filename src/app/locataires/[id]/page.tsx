@@ -14,6 +14,7 @@ import { BailSignatureSection } from "./_components/BailSignatureSection";
 import { DepotGarantieSection } from "./_components/DepotGarantieSection";
 import { HistoriqueEnvois } from "./_components/HistoriqueEnvois";
 import { EtatDesLieuxSection } from "./_components/EtatDesLieuxSection";
+import { ModifierLocationForm } from "./_components/ModifierLocationForm";
 
 const TERME_LABELS: Record<string, string> = {
   a_echoir: "À échoir (début de mois)",
@@ -123,6 +124,15 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
 
           return (
             <div key={loc.id} className="flex flex-col gap-4">
+              {/* Modifier conditions de location */}
+              <ModifierLocationForm
+                locationId={loc.id}
+                dateEntree={loc.dateEntree}
+                loyerActuel={loc.loyerActuel}
+                depotGarantie={loc.depotGarantie}
+                dateRevisionIRL={loc.dateRevisionIRL}
+                indiceRevision={loc.indiceRevision}
+              />
               {/* KPI solde */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <KPITile

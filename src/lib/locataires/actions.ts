@@ -107,6 +107,46 @@ export async function creerLocataire(_prevState: ActionState, formData: FormData
   redirect(`/locataires/${locataire.id}`);
 }
 
+export async function modifierLocation(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const locationId = Number(formData.get("locationId"));
+  const dateEntreeStr = String(formData.get("dateEntree") ?? "").trim();
+  const loyerActuel = Number(formData.get("loyerActuel"));
+  const depotGarantie = Number(formData.get("depotGarantie"));
+  const dateRevisionIRLStr = String(formData.get("dateRevisionIRL") ?? "").trim();
+  const indiceRevision = String(formData.get("indiceRevision") ?? "ICC").trim();
+
+  if (!Number.isInteger(locationId) || locationId <= 0) return { success: false, error: "Location invalide." };
+  if (!dateEntreeStr) return { success: false, error: "Date d'entrée requise." };
+  if (!Number.isFinite(loyerActuel) || loyerActuel <= 0) return { success: false, error: "Loyer invalide." };
+  if (!Number.isFinite(depotGarantie) || depotGarantie < 0) return { success: false, error: "Dépôt de garantie invalide." };
+
+  const session = await auth();
+  if (!session?.user?.id) return { success: false, error: "Non authentifié." };
+  const userId = parseInt(session.user.id);
+
+  const location = await prisma.location.findUnique({
+    where: { id: locationId },
+    include: { locataire: { select: { id: true, utilisateurId: true } } },
+  });
+  if (!location || location.locataire.utilisateurId !== userId) return { success: false, error: "Location introuvable." };
+
+  await prisma.location.update({
+    where: { id: locationId },
+    data: {
+      dateEntree: new Date(dateEntreeStr),
+      loyerActuel,
+      depotGarantie,
+      indiceRevision,
+      dateRevisionIRL: dateRevisionIRLStr ? new Date(dateRevisionIRLStr) : null,
+    },
+  });
+
+  revalidatePath(`/locataires/${location.locataire.id}`);
+  revalidatePath("/locataires");
+  revalidatePath("/loyers");
+  return { success: true };
+}
+
 export async function modifierLocataire(_prevState: ActionState, formData: FormData): Promise<ActionState> {
   const id = Number(formData.get("id"));
   const nom = String(formData.get("nom") ?? "").trim();
