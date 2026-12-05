@@ -107,6 +107,43 @@ export async function creerLocataire(_prevState: ActionState, formData: FormData
   redirect(`/locataires/${locataire.id}`);
 }
 
+export async function changerBoxLocation(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const locationId = Number(formData.get("locationId"));
+  const nouveauBoxId = Number(formData.get("boxId"));
+
+  if (!Number.isInteger(locationId) || locationId <= 0) return { success: false, error: "Location invalide." };
+  if (!Number.isInteger(nouveauBoxId) || nouveauBoxId <= 0) return { success: false, error: "Box invalide." };
+
+  const session = await auth();
+  if (!session?.user?.id) return { success: false, error: "Non authentifié." };
+  const userId = parseInt(session.user.id);
+
+  const location = await prisma.location.findUnique({
+    where: { id: locationId },
+    include: { locataire: { select: { id: true, utilisateurId: true } }, box: { select: { id: true } } },
+  });
+  if (!location || location.locataire.utilisateurId !== userId) return { success: false, error: "Location introuvable." };
+  if (location.boxId === nouveauBoxId) return { success: false, error: "C'est déjà le box assigné." };
+
+  const nouveauBox = await prisma.box.findFirst({
+    where: { id: nouveauBoxId, bien: { utilisateurId: userId } },
+  });
+  if (!nouveauBox) return { success: false, error: "Box introuvable." };
+  if (nouveauBox.statut !== "vacant") return { success: false, error: `Le box ${nouveauBox.numero} n'est pas vacant.` };
+
+  await prisma.$transaction(async (tx) => {
+    await tx.location.update({ where: { id: locationId }, data: { boxId: nouveauBoxId } });
+    await tx.box.update({ where: { id: location.boxId }, data: { statut: "vacant" } });
+    await tx.box.update({ where: { id: nouveauBoxId }, data: { statut: "loué" } });
+  });
+
+  revalidatePath(`/locataires/${location.locataire.id}`);
+  revalidatePath("/locataires");
+  revalidatePath("/biens");
+  revalidatePath("/loyers");
+  return { success: true };
+}
+
 export async function modifierLocation(_prevState: ActionState, formData: FormData): Promise<ActionState> {
   const locationId = Number(formData.get("locationId"));
   const dateEntreeStr = String(formData.get("dateEntree") ?? "").trim();

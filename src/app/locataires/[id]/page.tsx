@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { getLocataireDetail } from "@/lib/locataires/data";
+import { getLocataireDetail, getBoxesVacantsDisponibles } from "@/lib/locataires/data";
 import { AppNavWrapper } from "@/components/AppNavWrapper";
 import { DeconnexionButton } from "@/components/DeconnexionButton";
 import { formaterMontant } from "@/lib/format";
@@ -15,6 +15,7 @@ import { DepotGarantieSection } from "./_components/DepotGarantieSection";
 import { HistoriqueEnvois } from "./_components/HistoriqueEnvois";
 import { EtatDesLieuxSection } from "./_components/EtatDesLieuxSection";
 import { ModifierLocationForm } from "./_components/ModifierLocationForm";
+import { ChangerBoxForm } from "./_components/ChangerBoxForm";
 
 const TERME_LABELS: Record<string, string> = {
   a_echoir: "À échoir (début de mois)",
@@ -42,12 +43,13 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
   const locataireId = Number(id);
   if (!Number.isInteger(locataireId) || locataireId <= 0) notFound();
 
-  const [locataire, admin] = await Promise.all([
+  const [locataire, admin, boxesVacants] = await Promise.all([
     getLocataireDetail(locataireId, userId),
     prisma.admin.findUnique({
       where: { id: userId },
       select: { nomBailleur: true, adresseBailleur: true },
     }),
+    getBoxesVacantsDisponibles(userId),
   ]);
   if (!locataire) notFound();
 
@@ -124,15 +126,22 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
 
           return (
             <div key={loc.id} className="flex flex-col gap-4">
-              {/* Modifier conditions de location */}
-              <ModifierLocationForm
-                locationId={loc.id}
-                dateEntree={loc.dateEntree}
-                loyerActuel={loc.loyerActuel}
-                depotGarantie={loc.depotGarantie}
-                dateRevisionIRL={loc.dateRevisionIRL}
-                indiceRevision={loc.indiceRevision}
-              />
+              {/* Modifier conditions de location / changer de box */}
+              <div className="flex gap-4">
+                <ModifierLocationForm
+                  locationId={loc.id}
+                  dateEntree={loc.dateEntree}
+                  loyerActuel={loc.loyerActuel}
+                  depotGarantie={loc.depotGarantie}
+                  dateRevisionIRL={loc.dateRevisionIRL}
+                  indiceRevision={loc.indiceRevision}
+                />
+                <ChangerBoxForm
+                  locationId={loc.id}
+                  boxActuel={`Box ${loc.boxNumero} — ${loc.bienNom}`}
+                  boxesVacants={boxesVacants}
+                />
+              </div>
               {/* KPI solde */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <KPITile
