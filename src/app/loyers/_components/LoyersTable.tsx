@@ -40,7 +40,9 @@ export function LoyersTable({ lignes, afficherColonneBien, mois, annee }: Props)
                   </Link>
                 </p>
                 <p className="mt-0.5 text-xs text-neutral-500">
-                  {afficherColonneBien && ligne.bienNom ? `${ligne.bienNom} · ` : ""}Box {ligne.boxNumero}
+                  {afficherColonneBien && ligne.bienNom ? (
+                    <><Link href={`/biens/${ligne.bienId}`} className="hover:underline">{ligne.bienNom}</Link>{" · "}</>
+                  ) : null}Box {ligne.boxNumero}
                 </p>
               </div>
               <StatutBadge statut={ligne.statut} />
@@ -115,7 +117,11 @@ export function LoyersTable({ lignes, afficherColonneBien, mois, annee }: Props)
                 key={ligne.locationId}
                 className="border-b border-neutral-100 last:border-0 dark:border-neutral-800/60"
               >
-                {afficherColonneBien && <td className="px-4 py-3">{ligne.bienNom}</td>}
+                {afficherColonneBien && (
+                  <td className="px-4 py-3">
+                    <Link href={`/biens/${ligne.bienId}`} className="hover:underline">{ligne.bienNom}</Link>
+                  </td>
+                )}
                 <td className="px-4 py-3 font-medium">{ligne.boxNumero}</td>
                 <td className="px-4 py-3">
                   <Link href={`/locataires/${ligne.locataireId}`} className="hover:underline">
