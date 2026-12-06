@@ -38,6 +38,7 @@ export interface BoxDetail {
   superficie: number;
   statut: string;
   locataireActuel: string | null;
+  locataireId: number | null;
   moisImpayesCumules: number;
 }
 
@@ -110,6 +111,7 @@ export async function getBienDetail(id: number, userId: number): Promise<BienDet
           superficie: box.superficie.toNumber(),
           statut: box.statut,
           locataireActuel: loc ? `${loc.locataire.nom} ${loc.locataire.prenom}` : null,
+          locataireId: loc ? loc.locataire.id : null,
           moisImpayesCumules,
         };
       })

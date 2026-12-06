@@ -5,7 +5,7 @@ import { creerLocataire, type ActionState } from "@/lib/locataires/actions";
 import type { BoxVacantOption } from "@/lib/locataires/data";
 
 const champClasses =
-  "w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:border-neutral-700 dark:bg-neutral-800 dark:focus:ring-neutral-100";
+  "w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-neutral-700 dark:bg-neutral-800";
 const labelClasses = "mb-1 block text-xs font-medium text-neutral-500 uppercase tracking-wide";
 
 function todayISO(): string {

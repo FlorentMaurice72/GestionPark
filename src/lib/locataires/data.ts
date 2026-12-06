@@ -106,6 +106,7 @@ export interface LocationHistorique {
   id: number;
   boxNumero: string;
   bienNom: string;
+  bienId: number;
   dateEntree: Date;
   dateFin: Date | null;
   dateRevisionIRL: Date | null;
@@ -259,6 +260,7 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
       id: location.id,
       boxNumero: location.box.numero,
       bienNom: location.box.bien.nom,
+      bienId: location.box.bien.id,
       dateEntree: location.dateEntree,
       dateFin: location.dateFin,
       dateRevisionIRL: location.dateRevisionIRL ?? null,

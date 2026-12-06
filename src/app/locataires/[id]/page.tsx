@@ -172,6 +172,7 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
                   label="Type de bail"
                   valeur={TYPE_BAIL_LABELS[loc.typeBail ?? "bail_box"] ?? loc.typeBail ?? "—"}
                   sous={`${loc.bienNom} · Box ${loc.boxNumero}`}
+                  sousHref={`/biens/${loc.bienId}`}
                 />
                 {loc.dateRevisionIRL && (
                   <KPITile
@@ -320,12 +321,16 @@ function Info({ label, valeur, pleineLargeur }: { label: string; valeur: string;
   );
 }
 
-function KPITile({ label, valeur, sous, couleur }: { label: string; valeur: string; sous?: string; couleur?: string }) {
+function KPITile({ label, valeur, sous, sousHref, couleur }: { label: string; valeur: string; sous?: string; sousHref?: string; couleur?: string }) {
   return (
     <div className="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
       <p className="mb-1 text-xs text-neutral-500">{label}</p>
       <p className={`text-lg font-bold ${couleur ?? "text-neutral-900 dark:text-neutral-100"}`}>{valeur}</p>
-      {sous && <p className="mt-0.5 text-xs text-neutral-400">{sous}</p>}
+      {sous && sousHref ? (
+        <Link href={sousHref} className="mt-0.5 block text-xs text-neutral-400 hover:underline">{sous}</Link>
+      ) : sous ? (
+        <p className="mt-0.5 text-xs text-neutral-400">{sous}</p>
+      ) : null}
     </div>
   );
 }

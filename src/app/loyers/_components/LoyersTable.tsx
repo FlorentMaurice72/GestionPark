@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { LigneLoyer } from "@/lib/loyers/data";
 import { formaterMontant } from "@/lib/format";
 import { StatutBadge, ImpayesCumulesBadge } from "./StatutBadge";
@@ -34,7 +35,9 @@ export function LoyersTable({ lignes, afficherColonneBien, mois, annee }: Props)
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-                  {ligne.locataireNom} {ligne.locatairePrenom}
+                  <Link href={`/locataires/${ligne.locataireId}`} className="hover:underline">
+                    {ligne.locataireNom} {ligne.locatairePrenom}
+                  </Link>
                 </p>
                 <p className="mt-0.5 text-xs text-neutral-500">
                   {afficherColonneBien && ligne.bienNom ? `${ligne.bienNom} · ` : ""}Box {ligne.boxNumero}
@@ -115,7 +118,9 @@ export function LoyersTable({ lignes, afficherColonneBien, mois, annee }: Props)
                 {afficherColonneBien && <td className="px-4 py-3">{ligne.bienNom}</td>}
                 <td className="px-4 py-3 font-medium">{ligne.boxNumero}</td>
                 <td className="px-4 py-3">
-                  {ligne.locataireNom} {ligne.locatairePrenom}
+                  <Link href={`/locataires/${ligne.locataireId}`} className="hover:underline">
+                    {ligne.locataireNom} {ligne.locatairePrenom}
+                  </Link>
                 </td>
                 <td className="px-4 py-3">{formaterMontant(ligne.loyerActuel)}</td>
                 <td className="px-4 py-3">

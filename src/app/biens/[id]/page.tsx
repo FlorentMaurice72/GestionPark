@@ -108,7 +108,13 @@ export default async function BienDetailPage({ params }: { params: Promise<{ id:
                         : "Vacant"}
                     </span>
                   </td>
-                  <td className="px-4 py-3">{box.locataireActuel ?? "—"}</td>
+                  <td className="px-4 py-3">
+                    {box.locataireId ? (
+                      <Link href={`/locataires/${box.locataireId}`} className="text-brand hover:underline">
+                        {box.locataireActuel}
+                      </Link>
+                    ) : "—"}
+                  </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       {box.statut === "vacant" && (
