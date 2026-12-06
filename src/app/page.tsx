@@ -69,8 +69,6 @@ export default async function DashboardPage({
     ...echeancierData.leMoisProchain,
   ].slice(0, 5);
 
-  const messageImportRequis = `Import CSV nécessaire pour ce mois`;
-
   return (
     <div className="min-h-screen bg-neutral-50 pb-16 dark:bg-neutral-950 md:pb-0">
       <AppNavWrapper />
@@ -115,11 +113,6 @@ export default async function DashboardPage({
             label="Loyers encaissés (mois)"
             valeur={data.kpiLoyersEncaisses !== null ? formaterMontant(data.kpiLoyersEncaisses) : "—"}
             href="/loyers"
-            indisponible={
-              data.kpiLoyersEncaisses === null
-                ? { message: messageImportRequis, hrefAction: "/loyers/import", labelAction: "Importer le CSV" }
-                : undefined
-            }
           />
 
           <KPICard
@@ -127,11 +120,6 @@ export default async function DashboardPage({
             valeur={data.kpiImpayes !== null ? String(data.kpiImpayes) : "—"}
             href="/loyers?statut=impaye"
             accent={data.kpiImpayes !== null && data.kpiImpayes > 0 ? "danger" : undefined}
-            indisponible={
-              data.kpiImpayes === null
-                ? { message: messageImportRequis, hrefAction: "/loyers/import", labelAction: "Importer le CSV" }
-                : undefined
-            }
           />
 
           <KPICard
