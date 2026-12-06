@@ -38,7 +38,7 @@ export function normaliser(texte: string): string {
 // Mots génériques présents dans les libellés bancaires — à ignorer
 const MOTS_GENERIQUES = new Set([
   "virt", "vire", "sepa", "regl", "prlv", "remb", "cred", "debi", "paye",
-  "euro", "chez", "pour", "vers", "votre", "notre", "avec", "sans", "chez",
+  "euro", "chez", "pour", "vers", "votre", "notre", "avec", "sans",
   "type", "motif", "reference", "ref", "code", "emis", "recu", "envoi",
   "loyer", "garage", "location", "bail", "locat",
 ]);

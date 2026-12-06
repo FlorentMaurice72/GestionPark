@@ -44,7 +44,7 @@ export async function creerLocataire(_prevState: ActionState, formData: FormData
     where: { id: { in: boxIds } },
     include: { bien: { select: { utilisateurId: true } } },
   });
-  if (boxes.length !== boxIds.length) return { success: false, error: "Un ou plusieurs boxes introuvables." };
+  if (boxes.length !== boxIds.length) return { success: false, error: "Un ou plusieurs boxs introuvables." };
   if (boxes.some((b) => b.bien.utilisateurId !== userId)) return { success: false, error: "Box non autorisé." };
   const boxOccupe = boxes.find((b) => b.statut !== "vacant");
   if (boxOccupe) return { success: false, error: `Le box ${boxOccupe.numero} n'est plus vacant.` };
