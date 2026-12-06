@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useEffect } from "react";
 import { ajouterBoxAuLocataire, type ActionState } from "@/lib/locataires/actions";
 import type { BoxVacantOption } from "@/lib/locataires/data";
 
@@ -22,6 +22,7 @@ interface Props {
 export function AjouterBoxForm({ locataireId, boxesVacants, loyerDefaut }: Props) {
   const [ouvert, setOuvert] = useState(false);
   const [etat, formAction, enCours] = useActionState(ajouterBoxAuLocataire, ETAT_INITIAL);
+  useEffect(() => { if (etat.success) setOuvert(false); }, [etat.success]);
 
   if (!ouvert) {
     return (
@@ -37,10 +38,7 @@ export function AjouterBoxForm({ locataireId, boxesVacants, loyerDefaut }: Props
 
   return (
     <form
-      action={async (fd) => {
-        await formAction(fd);
-        setOuvert(false);
-      }}
+      action={formAction}
       className="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
     >
       <input type="hidden" name="locataireId" value={locataireId} />

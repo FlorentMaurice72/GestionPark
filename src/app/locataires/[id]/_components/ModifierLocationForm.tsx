@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useEffect } from "react";
 import { modifierLocation, type ActionState } from "@/lib/locataires/actions";
 
 const ETAT_INITIAL: ActionState = { success: false };
@@ -31,6 +31,7 @@ export function ModifierLocationForm({
 }: Props) {
   const [ouvert, setOuvert] = useState(false);
   const [etat, formAction, enCours] = useActionState(modifierLocation, ETAT_INITIAL);
+  useEffect(() => { if (etat.success) setOuvert(false); }, [etat.success]);
 
   if (!ouvert) {
     return (
@@ -46,10 +47,7 @@ export function ModifierLocationForm({
 
   return (
     <form
-      action={async (fd) => {
-        await formAction(fd);
-        setOuvert(false);
-      }}
+      action={formAction}
       className="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
     >
       <input type="hidden" name="locationId" value={locationId} />
