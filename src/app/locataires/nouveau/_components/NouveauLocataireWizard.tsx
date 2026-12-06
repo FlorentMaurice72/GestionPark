@@ -104,9 +104,9 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
   );
 }
 
-export function NouveauLocataireWizard({ boxesVacants }: { boxesVacants: BoxVacantOption[] }) {
+export function NouveauLocataireWizard({ boxesVacants, boxIdInitial }: { boxesVacants: BoxVacantOption[]; boxIdInitial?: string }) {
   const [etape, setEtape] = useState(0);
-  const [champs, setChamps] = useState<Champs>(INITIAL);
+  const [champs, setChamps] = useState<Champs>({ ...INITIAL, boxId: boxIdInitial ?? "" });
   const [erreur, setErreur] = useState<string | null>(null);
   const [enCours, setEnCours] = useState(false);
 

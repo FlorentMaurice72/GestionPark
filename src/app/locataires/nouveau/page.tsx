@@ -6,11 +6,16 @@ import { AppNavWrapper } from "@/components/AppNavWrapper";
 import { DeconnexionButton } from "@/components/DeconnexionButton";
 import { NouveauLocataireWizard } from "./_components/NouveauLocataireWizard";
 
-export default async function NouveauLocatairePage() {
+export default async function NouveauLocatairePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ boxId?: string }>;
+}) {
   const session = await auth();
   if (!session) redirect("/login");
   const userId = parseInt(session.user!.id!);
 
+  const { boxId } = await searchParams;
   const boxesVacants = await getBoxesVacantsDisponibles(userId);
 
   return (
@@ -30,7 +35,7 @@ export default async function NouveauLocatairePage() {
       </header>
 
       <main className="mx-auto max-w-3xl px-6 py-6">
-        <NouveauLocataireWizard boxesVacants={boxesVacants} />
+        <NouveauLocataireWizard boxesVacants={boxesVacants} boxIdInitial={boxId} />
       </main>
     </div>
   );
