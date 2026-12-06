@@ -2,11 +2,12 @@
 -- Script de migration production — à exécuter UNE SEULE FOIS
 -- dans l'éditeur SQL de Supabase / Neon / votre dashboard PostgreSQL
 --
--- Contient les 4 migrations ajoutées depuis le dernier déploiement stable :
+-- Contient les migrations ajoutées depuis le dernier déploiement stable :
 --   20261129000000  fix_box_numero_unique_per_bien
 --   20261129000001  add_performance_indexes
 --   20261129000002  depot_garantie_lifecycle
 --   20261129000003  relance_niveau
+--   20261206000001  remove_one_active_per_locataire  ← REQUIS pour multi-boxs
 --
 -- Ces commandes sont idempotentes (IF NOT EXISTS / IF EXISTS) sauf ADD COLUMN.
 -- Si certaines migrations ont déjà été appliquées partiellement,
@@ -44,6 +45,11 @@ ALTER TABLE "locations"
 ALTER TABLE "relances"
   ADD COLUMN IF NOT EXISTS "niveau" INTEGER NOT NULL DEFAULT 1;
 
+-- ── 20261206000001 : Suppression de la contrainte 1 location active / locataire ─
+-- Permet à un locataire de louer plusieurs boxs simultanément.
+-- L'unicité box ↔ locataire reste garantie par locations_box_id_actif_unique.
+DROP INDEX IF EXISTS "locations_one_active_per_locataire";
+
 -- ── Enregistrement dans la table Prisma _prisma_migrations ───────────────────
 -- (optionnel mais recommandé pour que prisma migrate status soit cohérent)
 INSERT INTO "_prisma_migrations" (id, checksum, finished_at, migration_name, logs, rolled_back_at, started_at, applied_steps_count)
@@ -51,7 +57,8 @@ VALUES
   (gen_random_uuid(), 'manual', NOW(), '20261129000000_fix_box_numero_unique_per_bien',   NULL, NULL, NOW(), 1),
   (gen_random_uuid(), 'manual', NOW(), '20261129000001_add_performance_indexes',           NULL, NULL, NOW(), 1),
   (gen_random_uuid(), 'manual', NOW(), '20261129000002_depot_garantie_lifecycle',          NULL, NULL, NOW(), 1),
-  (gen_random_uuid(), 'manual', NOW(), '20261129000003_relance_niveau',                    NULL, NULL, NOW(), 1)
+  (gen_random_uuid(), 'manual', NOW(), '20261129000003_relance_niveau',                    NULL, NULL, NOW(), 1),
+  (gen_random_uuid(), 'manual', NOW(), '20261206000001_remove_one_active_per_locataire',   NULL, NULL, NOW(), 1)
 ON CONFLICT (migration_name) DO NOTHING;
 
 COMMIT;
