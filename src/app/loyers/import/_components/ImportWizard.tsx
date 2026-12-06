@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { extraireTransactions } from "@/lib/import/csv";
 import { trouverLocationCorrespondante } from "@/lib/import/matching";
 import { importerPaiements, enregistrerTransactionsNonIdentifiees } from "@/lib/import/actions";
+import { modifierMatchingInputs } from "@/lib/locataires/actions";
 import type { LocationOption, PresetOption } from "@/lib/import/data";
 import type { PresetCreated } from "@/lib/import/preset-actions";
 import { StepIndicator } from "./StepIndicator";
@@ -49,6 +50,9 @@ export function ImportWizard({ presets: presetsProp, locations }: Props) {
   const [erreurImport, setErreurImport] = useState<string | null>(null);
   const [enCoursImport, setEnCoursImport] = useState(false);
   const [resultat, setResultat] = useState<ResultatImportAffichage | null>(null);
+
+  // Mots-clés acceptés manuellement lors de la vérification : locationId → mots
+  const [keywordsAAccepter, setKeywordsAAccepter] = useState<Map<number, string[]>>(new Map());
 
   // Détection automatique du mois dès que fichier + préréglage sont disponibles
   useEffect(() => {
@@ -158,6 +162,18 @@ export function ImportWizard({ presets: presetsProp, locations }: Props) {
     );
   }
 
+  function handleAccepterSuggestion(ligneIndex: number, locationId: number, motCle: string) {
+    handleChangeAffectation(ligneIndex, locationId);
+    setKeywordsAAccepter((prev) => {
+      const next = new Map(prev);
+      const existants = next.get(locationId) ?? [];
+      if (!existants.includes(motCle)) {
+        next.set(locationId, [...existants, motCle]);
+      }
+      return next;
+    });
+  }
+
   useEffect(() => {
     if (etape !== "import") return;
     let annule = false;
@@ -189,6 +205,13 @@ export function ImportWizard({ presets: presetsProp, locations }: Props) {
         .filter((l) => l.locationId === null)
         .map((l) => ({ libelle: l.libelle, montant: l.montant, datePaiement: toISODate(l.date) }));
       await enregistrerTransactionsNonIdentifiees(mois, annee, nonIdentifiees);
+
+      // Enregistrer les mots-clés acceptés manuellement
+      for (const [locationId, nouveauxMots] of keywordsAAccepter.entries()) {
+        const loc = locations.find((l) => l.id === locationId);
+        const tous = [...new Set([...(loc?.matchingInputs ?? []), ...nouveauxMots])];
+        await modifierMatchingInputs(locationId, tous);
+      }
 
       setResultat({
         total: entrees.length,
@@ -239,6 +262,7 @@ export function ImportWizard({ presets: presetsProp, locations }: Props) {
     setErreursFormat([]);
     setErreurImport(null);
     setResultat(null);
+    setKeywordsAAccepter(new Map());
   }
 
   return (
@@ -276,6 +300,7 @@ export function ImportWizard({ presets: presetsProp, locations }: Props) {
           erreurImport={erreurImport}
           enCours={enCoursImport}
           onChangeAffectation={handleChangeAffectation}
+          onAccepterSuggestion={handleAccepterSuggestion}
           onRetour={() => setEtape("selection")}
           onConfirmer={handleConfirmerImport}
         />

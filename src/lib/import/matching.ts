@@ -1,8 +1,10 @@
 // Matching transaction bancaire -> Location, fonctions pures.
 //
-// Règle : une Location est candidate si un de ses matching_inputs apparaît
-// comme sous-chaîne dans le libellé de la transaction, comparaison
-// insensible à la casse et aux accents.
+// Matching exact  : une Location est candidate si un de ses matching_inputs
+//                   apparaît comme sous-chaîne dans le libellé.
+// Matching fuzzy  : suggererLocations cherche les mots du libellé dans les
+//                   infos de chaque location (nom, prénom, box, bien) pour
+//                   proposer des rapprochements à confirmer manuellement.
 
 export interface LocationMatchable {
   id: number;
@@ -31,6 +33,69 @@ const DIACRITIQUES = new RegExp(
 
 export function normaliser(texte: string): string {
   return texte.normalize("NFD").replace(DIACRITIQUES, "").toLowerCase().trim();
+}
+
+// Mots génériques présents dans les libellés bancaires — à ignorer
+const MOTS_GENERIQUES = new Set([
+  "virt", "vire", "sepa", "regl", "prlv", "remb", "cred", "debi", "paye",
+  "euro", "chez", "pour", "vers", "votre", "notre", "avec", "sans", "chez",
+  "type", "motif", "reference", "ref", "code", "emis", "recu", "envoi",
+  "loyer", "garage", "location", "bail", "locat",
+]);
+
+export interface SuggestionMatching {
+  locationId: number;
+  motCle: string; // mot original du libellé (en majuscules) à sauvegarder
+}
+
+export function suggererLocations(
+  libelle: string,
+  locations: Array<{
+    id: number;
+    locataireNom: string;
+    locatairePrenom: string;
+    boxNumero: string;
+    bienNom: string;
+  }>,
+): SuggestionMatching[] {
+  // Découper le libellé en tokens significatifs
+  const tokens = libelle
+    .split(/[\s\-\/\\.,;:_°#@&()+]+/)
+    .filter((m) => {
+      const n = normaliser(m);
+      return (
+        n.length >= 4 &&
+        !MOTS_GENERIQUES.has(n) &&
+        !/^\d+$/.test(n) &&           // pas purement numérique
+        !/^[a-z]{1,2}\d{5,}/.test(n) // pas une ref type C08V26335
+      );
+    });
+
+  const suggestions: SuggestionMatching[] = [];
+
+  for (const location of locations) {
+    const cibles = [
+      normaliser(location.locataireNom),
+      normaliser(location.locatairePrenom),
+      normaliser(location.boxNumero),
+      normaliser(location.bienNom),
+    ].filter((c) => c.length >= 3);
+
+    for (const token of tokens) {
+      const tokenNorm = normaliser(token);
+      const correspond = cibles.some(
+        (c) => c.includes(tokenNorm) || (tokenNorm.length >= 4 && tokenNorm.includes(c)),
+      );
+
+      if (correspond && !suggestions.some((s) => s.locationId === location.id)) {
+        suggestions.push({ locationId: location.id, motCle: token.toUpperCase() });
+        break;
+      }
+    }
+  }
+
+  // Les mots-clés les plus longs en premier (plus spécifiques)
+  return suggestions.sort((a, b) => b.motCle.length - a.motCle.length);
 }
 
 export function trouverLocationCorrespondante(

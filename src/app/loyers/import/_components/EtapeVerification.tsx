@@ -1,6 +1,8 @@
 "use client";
 
+import { useMemo } from "react";
 import type { LocationOption } from "@/lib/import/data";
+import { suggererLocations } from "@/lib/import/matching";
 import { formaterMontant } from "@/lib/format";
 import type { ErreurFormatLigne, LigneImport } from "./types";
 
@@ -11,12 +13,17 @@ interface Props {
   erreurImport: string | null;
   enCours: boolean;
   onChangeAffectation: (ligneIndex: number, locationId: number | null) => void;
+  onAccepterSuggestion: (ligneIndex: number, locationId: number, motCle: string) => void;
   onRetour: () => void;
   onConfirmer: () => void;
 }
 
 function labelLocation(location: LocationOption): string {
   return `${location.bienNom} · Box ${location.boxNumero} · ${location.locataireNom} ${location.locatairePrenom}`;
+}
+
+function labelLocationCourt(location: LocationOption): string {
+  return `${location.locataireNom} ${location.locatairePrenom} · Box ${location.boxNumero}`;
 }
 
 function formaterDate(date: Date): string {
@@ -30,12 +37,13 @@ export function EtapeVerification({
   erreurImport,
   enCours,
   onChangeAffectation,
+  onAccepterSuggestion,
   onRetour,
   onConfirmer,
 }: Props) {
   const locationsParId = new Map(locations.map((l) => [l.id, l]));
 
-  const groupesAffectes = new Map<number, number[]>(); // locationId -> indices dans lignes
+  const groupesAffectes = new Map<number, number[]>();
   const indicesNonAffectes: number[] = [];
 
   lignes.forEach((ligne, index) => {
@@ -49,6 +57,26 @@ export function EtapeVerification({
   });
 
   const nombreAffectes = lignes.filter((l) => l.locationId !== null).length;
+
+  // Calcul des suggestions fuzzy pour chaque transaction non identifiée
+  const suggestionsParIndex = useMemo(() => {
+    const map = new Map<number, { locationId: number; motCle: string; label: string } | null>();
+    for (const i of indicesNonAffectes) {
+      const suggestions = suggererLocations(lignes[i].libelle, locations);
+      if (suggestions.length > 0) {
+        const loc = locationsParId.get(suggestions[0].locationId);
+        map.set(i, {
+          locationId: suggestions[0].locationId,
+          motCle: suggestions[0].motCle,
+          label: loc ? labelLocationCourt(loc) : `Location #${suggestions[0].locationId}`,
+        });
+      } else {
+        map.set(i, null);
+      }
+    }
+    return map;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lignes, locations]);
 
   return (
     <div className="space-y-6">
@@ -106,30 +134,54 @@ export function EtapeVerification({
           <p className="text-sm text-orange-800 dark:text-orange-300">Toutes les transactions ont été identifiées.</p>
         )}
 
-        <ul className="space-y-2">
-          {indicesNonAffectes.map((i) => (
-            <li key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-white px-3 py-2 text-sm dark:bg-neutral-900">
-              <span>
-                {formaterDate(lignes[i].date)} · {lignes[i].libelle} ·{" "}
-                <span className="font-medium">{formaterMontant(lignes[i].montant)}</span>
-                {lignes[i].raisonNonAffecte === "correspondances_multiples" && (
-                  <span className="ml-2 text-xs text-orange-700 dark:text-orange-400">(plusieurs locations possibles)</span>
-                )}
-              </span>
-              <select
-                value=""
-                onChange={(e) => onChangeAffectation(i, e.target.value ? Number(e.target.value) : null)}
-                className="rounded-md border border-neutral-300 px-2 py-1 text-xs dark:border-neutral-700 dark:bg-neutral-800"
-              >
-                <option value="">Affecter à…</option>
-                {locations.map((location) => (
-                  <option key={location.id} value={location.id}>
-                    {labelLocation(location)}
-                  </option>
-                ))}
-              </select>
-            </li>
-          ))}
+        <ul className="space-y-3">
+          {indicesNonAffectes.map((i) => {
+            const suggestion = suggestionsParIndex.get(i) ?? null;
+            return (
+              <li key={i} className="rounded-md bg-white px-3 py-3 text-sm dark:bg-neutral-900">
+                {/* Libellé + montant */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-neutral-700 dark:text-neutral-300">
+                    {formaterDate(lignes[i].date)} · {lignes[i].libelle} ·{" "}
+                    <span className="font-medium">{formaterMontant(lignes[i].montant)}</span>
+                    {lignes[i].raisonNonAffecte === "correspondances_multiples" && (
+                      <span className="ml-2 text-xs text-orange-700 dark:text-orange-400">(plusieurs locations possibles)</span>
+                    )}
+                  </span>
+                </div>
+
+                {/* Suggestion fuzzy + dropdown */}
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  {suggestion && (
+                    <button
+                      type="button"
+                      onClick={() => onAccepterSuggestion(i, suggestion.locationId, suggestion.motCle)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-green-300 bg-green-50 px-3 py-1 text-xs font-medium text-green-800 hover:bg-green-100 dark:border-green-700 dark:bg-green-900/20 dark:text-green-300 dark:hover:bg-green-900/40"
+                      title={`Affecter et enregistrer le mot-clé "${suggestion.motCle}"`}
+                    >
+                      <span>✓</span>
+                      <span>{suggestion.label}</span>
+                      <span className="rounded bg-green-200 px-1 font-mono text-green-900 dark:bg-green-800 dark:text-green-100">
+                        {suggestion.motCle}
+                      </span>
+                    </button>
+                  )}
+                  <select
+                    value=""
+                    onChange={(e) => onChangeAffectation(i, e.target.value ? Number(e.target.value) : null)}
+                    className="rounded-md border border-neutral-300 px-2 py-1 text-xs dark:border-neutral-700 dark:bg-neutral-800"
+                  >
+                    <option value="">Affecter à…</option>
+                    {locations.map((location) => (
+                      <option key={location.id} value={location.id}>
+                        {labelLocation(location)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
 
