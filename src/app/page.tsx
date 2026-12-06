@@ -7,7 +7,6 @@ import { DeconnexionButton } from "@/components/DeconnexionButton";
 import { NotificationBell } from "@/components/NotificationBell";
 import { formaterMontant, formaterPourcentage } from "@/lib/format";
 import { KPICard } from "./_components/KPICard";
-import { ImportTimeline } from "./_components/ImportTimeline";
 import { ActionsUrgentes } from "./_components/ActionsUrgentes";
 import { GraphiqueLoyers12Mois } from "./_components/GraphiqueLoyers12Mois";
 import { GraphiqueTauxOccupation } from "./_components/GraphiqueTauxOccupation";
@@ -128,8 +127,6 @@ export default async function DashboardPage({
             href="/locataires?statut=actif"
           />
         </div>
-
-        <ImportTimeline dernierImport={data.dernierImport} mois={data.mois} />
 
         <ActionsUrgentes
           nombreImpayes={data.kpiImpayes ?? 0}
