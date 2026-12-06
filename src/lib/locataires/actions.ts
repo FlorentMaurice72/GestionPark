@@ -150,8 +150,9 @@ export async function ajouterBoxAuLocataire(_prevState: ActionState, formData: F
       });
       await tx.box.update({ where: { id: boxId }, data: { statut: "loué" } });
     });
-  } catch {
-    return { success: false, error: "Erreur lors de l'enregistrement. Vérifiez les données et réessayez." };
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return { success: false, error: `DB: ${msg.slice(0, 300)}` };
   }
 
   revalidatePath(`/locataires/${locataireId}`);
