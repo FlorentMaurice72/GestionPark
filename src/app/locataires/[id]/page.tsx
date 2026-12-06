@@ -16,6 +16,7 @@ import { HistoriqueEnvois } from "./_components/HistoriqueEnvois";
 import { EtatDesLieuxSection } from "./_components/EtatDesLieuxSection";
 import { ModifierLocationForm } from "./_components/ModifierLocationForm";
 import { ChangerBoxForm } from "./_components/ChangerBoxForm";
+import { AjouterBoxForm } from "./_components/AjouterBoxForm";
 
 const TERME_LABELS: Record<string, string> = {
   a_echoir: "À échoir (début de mois)",
@@ -92,6 +93,13 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
             >
               Modifier
             </Link>
+          )}
+          {locataire.statut === "actif" && !locataire.anonymise && (
+            <AjouterBoxForm
+              locataireId={locataire.id}
+              boxesVacants={boxesVacants}
+              loyerDefaut={locataire.locations.find((l) => l.statut === "actif")?.loyerActuel}
+            />
           )}
           {locataire.statut === "actif" && <ArchiverButton id={locataire.id} nomComplet={nomComplet} />}
           {locataire.statut === "archivé" && !locataire.anonymise && (

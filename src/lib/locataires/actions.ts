@@ -107,6 +107,56 @@ export async function creerLocataire(_prevState: ActionState, formData: FormData
   redirect(`/locataires/${locataire.id}`);
 }
 
+export async function ajouterBoxAuLocataire(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const locataireId = Number(formData.get("locataireId"));
+  const boxId = Number(formData.get("boxId"));
+  const dateEntreeStr = String(formData.get("dateEntree") ?? "").trim();
+  const loyerActuel = Number(formData.get("loyerActuel"));
+  const depotGarantie = Number(formData.get("depotGarantie"));
+  const dateRevisionIRLStr = String(formData.get("dateRevisionIRL") ?? "").trim();
+  const indiceRevisionRaw = String(formData.get("indiceRevision") ?? "ICC").trim();
+  const indiceRevision = ["IRL", "ICC", "fixe"].includes(indiceRevisionRaw) ? indiceRevisionRaw : "ICC";
+
+  if (!Number.isInteger(locataireId) || locataireId <= 0) return { success: false, error: "Locataire invalide." };
+  if (!Number.isInteger(boxId) || boxId <= 0) return { success: false, error: "Box invalide." };
+  if (!dateEntreeStr) return { success: false, error: "Date d'entrée requise." };
+  if (!Number.isFinite(loyerActuel) || loyerActuel <= 0) return { success: false, error: "Loyer invalide." };
+  if (!Number.isFinite(depotGarantie) || depotGarantie < 0) return { success: false, error: "Dépôt de garantie invalide." };
+
+  const session = await auth();
+  if (!session?.user?.id) return { success: false, error: "Non authentifié." };
+  const userId = parseInt(session.user.id);
+
+  const [locataire, box] = await Promise.all([
+    prisma.locataire.findUnique({ where: { id: locataireId, utilisateurId: userId } }),
+    prisma.box.findFirst({ where: { id: boxId, bien: { utilisateurId: userId } } }),
+  ]);
+  if (!locataire) return { success: false, error: "Locataire introuvable." };
+  if (!box) return { success: false, error: "Box introuvable." };
+  if (box.statut !== "vacant") return { success: false, error: `Le box ${box.numero} n'est pas vacant.` };
+
+  await prisma.$transaction(async (tx) => {
+    await tx.location.create({
+      data: {
+        boxId,
+        locataireId,
+        dateEntree: new Date(dateEntreeStr),
+        loyerActuel,
+        depotGarantie,
+        indiceRevision,
+        dateRevisionIRL: dateRevisionIRLStr ? new Date(dateRevisionIRLStr) : null,
+      },
+    });
+    await tx.box.update({ where: { id: boxId }, data: { statut: "loué" } });
+  });
+
+  revalidatePath(`/locataires/${locataireId}`);
+  revalidatePath("/locataires");
+  revalidatePath("/biens");
+  revalidatePath("/loyers");
+  return { success: true };
+}
+
 export async function changerBoxLocation(_prevState: ActionState, formData: FormData): Promise<ActionState> {
   const locationId = Number(formData.get("locationId"));
   const nouveauBoxId = Number(formData.get("boxId"));
