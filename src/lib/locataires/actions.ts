@@ -135,20 +135,24 @@ export async function ajouterBoxAuLocataire(_prevState: ActionState, formData: F
   if (!box) return { success: false, error: "Box introuvable." };
   if (box.statut !== "vacant") return { success: false, error: `Le box ${box.numero} n'est pas vacant.` };
 
-  await prisma.$transaction(async (tx) => {
-    await tx.location.create({
-      data: {
-        boxId,
-        locataireId,
-        dateEntree: new Date(dateEntreeStr),
-        loyerActuel,
-        depotGarantie,
-        indiceRevision,
-        dateRevisionIRL: dateRevisionIRLStr ? new Date(dateRevisionIRLStr) : null,
-      },
+  try {
+    await prisma.$transaction(async (tx) => {
+      await tx.location.create({
+        data: {
+          boxId,
+          locataireId,
+          dateEntree: new Date(dateEntreeStr),
+          loyerActuel,
+          depotGarantie,
+          indiceRevision,
+          dateRevisionIRL: dateRevisionIRLStr ? new Date(dateRevisionIRLStr) : null,
+        },
+      });
+      await tx.box.update({ where: { id: boxId }, data: { statut: "loué" } });
     });
-    await tx.box.update({ where: { id: boxId }, data: { statut: "loué" } });
-  });
+  } catch {
+    return { success: false, error: "Erreur lors de l'enregistrement. Vérifiez les données et réessayez." };
+  }
 
   revalidatePath(`/locataires/${locataireId}`);
   revalidatePath("/locataires");
@@ -181,11 +185,15 @@ export async function changerBoxLocation(_prevState: ActionState, formData: Form
   if (!nouveauBox) return { success: false, error: "Box introuvable." };
   if (nouveauBox.statut !== "vacant") return { success: false, error: `Le box ${nouveauBox.numero} n'est pas vacant.` };
 
-  await prisma.$transaction(async (tx) => {
-    await tx.location.update({ where: { id: locationId }, data: { boxId: nouveauBoxId } });
-    await tx.box.update({ where: { id: location.boxId }, data: { statut: "vacant" } });
-    await tx.box.update({ where: { id: nouveauBoxId }, data: { statut: "loué" } });
-  });
+  try {
+    await prisma.$transaction(async (tx) => {
+      await tx.location.update({ where: { id: locationId }, data: { boxId: nouveauBoxId } });
+      await tx.box.update({ where: { id: location.boxId }, data: { statut: "vacant" } });
+      await tx.box.update({ where: { id: nouveauBoxId }, data: { statut: "loué" } });
+    });
+  } catch {
+    return { success: false, error: "Erreur lors du changement de box. Réessayez." };
+  }
 
   revalidatePath(`/locataires/${location.locataire.id}`);
   revalidatePath("/locataires");
@@ -217,16 +225,20 @@ export async function modifierLocation(_prevState: ActionState, formData: FormDa
   });
   if (!location || location.locataire.utilisateurId !== userId) return { success: false, error: "Location introuvable." };
 
-  await prisma.location.update({
-    where: { id: locationId },
-    data: {
-      dateEntree: new Date(dateEntreeStr),
-      loyerActuel,
-      depotGarantie,
-      indiceRevision,
-      dateRevisionIRL: dateRevisionIRLStr ? new Date(dateRevisionIRLStr) : null,
-    },
-  });
+  try {
+    await prisma.location.update({
+      where: { id: locationId },
+      data: {
+        dateEntree: new Date(dateEntreeStr),
+        loyerActuel,
+        depotGarantie,
+        indiceRevision,
+        dateRevisionIRL: dateRevisionIRLStr ? new Date(dateRevisionIRLStr) : null,
+      },
+    });
+  } catch {
+    return { success: false, error: "Erreur lors de la modification. Réessayez." };
+  }
 
   revalidatePath(`/locataires/${location.locataire.id}`);
   revalidatePath("/locataires");
