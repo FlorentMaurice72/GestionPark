@@ -104,6 +104,7 @@ export interface PaiementMois {
 
 export interface LocationHistorique {
   id: number;
+  matchingInputs: string[];
   boxNumero: string;
   bienNom: string;
   bienId: number;
@@ -258,6 +259,7 @@ export async function getLocataireDetail(id: number, userId: number): Promise<Lo
 
     return {
       id: location.id,
+      matchingInputs: location.matchingInputs,
       boxNumero: location.box.numero,
       bienNom: location.box.bien.nom,
       bienId: location.box.bien.id,

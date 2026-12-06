@@ -437,3 +437,30 @@ export async function creerEtatDesLieux(_prevState: ActionState, formData: FormD
   revalidatePath(`/locataires/${location.locataireId}`);
   return { success: true };
 }
+
+export async function modifierMatchingInputs(
+  locationId: number,
+  matchingInputs: string[],
+): Promise<ActionState> {
+  const session = await auth();
+  if (!session?.user?.id) return { success: false, error: "Non authentifié." };
+  const userId = parseInt(session.user.id);
+
+  const location = await prisma.location.findUnique({
+    where: { id: locationId },
+    include: { box: { include: { bien: { select: { utilisateurId: true } } } } },
+  });
+  if (!location || location.box.bien.utilisateurId !== userId) {
+    return { success: false, error: "Location introuvable." };
+  }
+
+  const motsCles = [...new Set(matchingInputs.map((m) => m.trim()).filter(Boolean))];
+
+  await prisma.location.update({
+    where: { id: locationId },
+    data: { matchingInputs: motsCles },
+  });
+
+  revalidatePath(`/locataires/${location.locataireId}`);
+  return { success: true };
+}

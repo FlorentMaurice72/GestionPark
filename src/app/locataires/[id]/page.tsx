@@ -17,6 +17,7 @@ import { EtatDesLieuxSection } from "./_components/EtatDesLieuxSection";
 import { ModifierLocationForm } from "./_components/ModifierLocationForm";
 import { ChangerBoxForm } from "./_components/ChangerBoxForm";
 import { AjouterBoxForm } from "./_components/AjouterBoxForm";
+import { MatchingInputsForm } from "./_components/MatchingInputsForm";
 
 const TERME_LABELS: Record<string, string> = {
   a_echoir: "À échoir (début de mois)",
@@ -182,6 +183,20 @@ export default async function LocataireDetailPage({ params }: { params: Promise<
                   />
                 )}
               </div>
+
+              {/* Mots-clés de rapprochement bancaire */}
+              <MatchingInputsForm
+                locationId={loc.id}
+                matchingInputs={loc.matchingInputs}
+                suggestions={[
+                  locataire.nom,
+                  locataire.prenom,
+                  `${locataire.nom} ${locataire.prenom}`,
+                  loc.boxNumero,
+                  `Box ${loc.boxNumero}`,
+                  loc.bienNom,
+                ].filter((s, i, arr) => s.trim().length > 1 && arr.indexOf(s) === i)}
+              />
 
               {/* Bail — téléchargement et/ou signature électronique */}
               {profilBailleurIncomplet && (
