@@ -91,9 +91,13 @@ export async function creerLocataire(_prevState: ActionState, formData: FormData
       },
     });
 
+    const motsClesDefaut = [nom, prenom]
+      .map((m) => m.trim().toUpperCase())
+      .filter((m) => m.length >= 3);
+
     for (const boxId of boxIds) {
       await tx.location.create({
-        data: { boxId, locataireId: nouveauLocataire.id, ...locationData },
+        data: { boxId, locataireId: nouveauLocataire.id, ...locationData, matchingInputs: motsClesDefaut },
       });
       await tx.box.update({ where: { id: boxId }, data: { statut: "loué" } });
     }
@@ -135,6 +139,10 @@ export async function ajouterBoxAuLocataire(_prevState: ActionState, formData: F
   if (!box) return { success: false, error: "Box introuvable." };
   if (box.statut !== "vacant") return { success: false, error: `Le box ${box.numero} n'est pas vacant.` };
 
+  const motsClesDefaut = [locataire.nom, locataire.prenom]
+    .map((m) => m.trim().toUpperCase())
+    .filter((m) => m.length >= 3);
+
   try {
     await prisma.$transaction(async (tx) => {
       await tx.location.create({
@@ -146,6 +154,7 @@ export async function ajouterBoxAuLocataire(_prevState: ActionState, formData: F
           depotGarantie,
           indiceRevision,
           dateRevisionIRL: dateRevisionIRLStr ? new Date(dateRevisionIRLStr) : null,
+          matchingInputs: motsClesDefaut,
         },
       });
       await tx.box.update({ where: { id: boxId }, data: { statut: "loué" } });

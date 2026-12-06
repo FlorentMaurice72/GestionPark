@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { LocationOption } from "@/lib/import/data";
-import { suggererLocations } from "@/lib/import/matching";
+import { suggererLocations, extraireMotCleLibelle } from "@/lib/import/matching";
 import { formaterMontant } from "@/lib/format";
 import type { ErreurFormatLigne, LigneImport } from "./types";
 
@@ -41,6 +41,8 @@ export function EtapeVerification({
   onRetour,
   onConfirmer,
 }: Props) {
+  const [lignesAvecMemo, setLignesAvecMemo] = useState<Set<number>>(new Set());
+
   const locationsParId = new Map(locations.map((l) => [l.id, l]));
 
   const groupesAffectes = new Map<number, number[]>();
@@ -150,7 +152,7 @@ export function EtapeVerification({
                   </span>
                 </div>
 
-                {/* Suggestion fuzzy + dropdown */}
+                {/* Suggestion fuzzy + dropdown + mémorisation */}
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   {suggestion && (
                     <button
@@ -168,7 +170,20 @@ export function EtapeVerification({
                   )}
                   <select
                     value=""
-                    onChange={(e) => onChangeAffectation(i, e.target.value ? Number(e.target.value) : null)}
+                    onChange={(e) => {
+                      if (!e.target.value) return;
+                      const locationId = Number(e.target.value);
+                      if (lignesAvecMemo.has(i)) {
+                        const motCle = extraireMotCleLibelle(lignes[i].libelle);
+                        if (motCle) {
+                          onAccepterSuggestion(i, locationId, motCle);
+                        } else {
+                          onChangeAffectation(i, locationId);
+                        }
+                      } else {
+                        onChangeAffectation(i, locationId);
+                      }
+                    }}
                     className="rounded-md border border-neutral-300 px-2 py-1 text-xs dark:border-neutral-700 dark:bg-neutral-800"
                   >
                     <option value="">Affecter à…</option>
@@ -178,6 +193,22 @@ export function EtapeVerification({
                       </option>
                     ))}
                   </select>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-neutral-500 select-none">
+                    <input
+                      type="checkbox"
+                      checked={lignesAvecMemo.has(i)}
+                      onChange={(e) => {
+                        setLignesAvecMemo((prev) => {
+                          const next = new Set(prev);
+                          if (e.target.checked) next.add(i);
+                          else next.delete(i);
+                          return next;
+                        });
+                      }}
+                      className="h-3.5 w-3.5 accent-brand"
+                    />
+                    mémoriser
+                  </label>
                 </div>
               </li>
             );

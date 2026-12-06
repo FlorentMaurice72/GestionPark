@@ -98,6 +98,24 @@ export function suggererLocations(
   return suggestions.sort((a, b) => b.motCle.length - a.motCle.length);
 }
 
+// Extrait le mot le plus distinctif d'un libellé bancaire (pour mémorisation
+// manuelle). Retourne null si aucun token significatif n'est trouvé.
+export function extraireMotCleLibelle(libelle: string): string | null {
+  const tokens = libelle
+    .split(/[\s\-\/\\.,;:_°#@&()+]+/)
+    .filter((m) => {
+      const n = normaliser(m);
+      return (
+        n.length >= 4 &&
+        !MOTS_GENERIQUES.has(n) &&
+        !/^\d+$/.test(n) &&
+        !/^[a-z]{1,2}\d{5,}/.test(n)
+      );
+    });
+  if (tokens.length === 0) return null;
+  return tokens.reduce((a, b) => (a.length >= b.length ? a : b)).toUpperCase();
+}
+
 export function trouverLocationCorrespondante(
   libelle: string,
   locations: LocationMatchable[],
