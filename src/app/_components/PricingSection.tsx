@@ -8,14 +8,15 @@ const PLANS = [
     id: "essentiel",
     nom: "Essentiel",
     desc: "L'essentiel pour gérer vos boxs au quotidien.",
-    prixMensuel: 9.9,
+    prixMensuel: 12,
     prixAnnuel: 99,
     features: [
-      "Jusqu'à 30 boxs",
-      "Suivi des paiements",
-      "Quittances automatiques",
+      "Jusqu'à 30 boxs, places, garages",
+      "Suivi des loyers et paiements",
+      "Quittances PDF automatiques",
       "Dossiers locataires",
       "Import CSV bancaire",
+      "Révision loyer IRL / ICC",
       "Support par email",
     ],
     recommande: false,
@@ -93,14 +94,15 @@ export function PricingSection() {
                 key={plan.id}
                 className={`relative rounded-2xl border-2 p-8 ${
                   plan.recommande
-                    ? "border-neutral-900 dark:border-neutral-100"
+                    ? "border-neutral-200 dark:border-neutral-700"
                     : "border-neutral-200 dark:border-neutral-700"
                 }`}
+                style={plan.recommande ? { borderColor: '#0047AB' } : undefined}
               >
                 {plan.recommande && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="rounded-full bg-neutral-900 px-3 py-1 text-xs font-semibold text-white dark:bg-neutral-100 dark:text-neutral-900">
-                      Recommandé
+                    <span className="rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: '#0047AB' }}>
+                      Le plus populaire
                     </span>
                   </div>
                 )}
@@ -139,11 +141,12 @@ export function PricingSection() {
                   href={`/signup?plan=${plan.id}&periode=${annuel ? "annuel" : "mensuel"}`}
                   className={`block w-full rounded-md px-4 py-3 text-center text-sm font-medium transition-colors ${
                     plan.recommande
-                      ? "bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300"
+                      ? "text-white"
                       : "border border-neutral-300 hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
                   }`}
+                  style={plan.recommande ? { background: '#0047AB' } : undefined}
                 >
-                  Commencer gratuitement
+                  {plan.recommande ? "Choisir le plan Pro" : "Commencer gratuitement"}
                 </Link>
                 <p className="mt-2 text-center text-xs text-neutral-400">
                   30 jours gratuits · Sans engagement
