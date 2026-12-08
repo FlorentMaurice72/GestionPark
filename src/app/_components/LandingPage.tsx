@@ -143,10 +143,6 @@ const FAQ = [
     q: "Puis-je annuler à tout moment ?",
     a: "Oui, sans frais ni préavis. Résiliez en un clic depuis votre espace facturation. Vos données restent accessibles 30 jours après la résiliation.",
   },
-  {
-    q: "La signature YouSign est-elle incluse dans l'abonnement ?",
-    a: "GestionPark intègre YouSign pour l'envoi des baux à signer. Les signatures électroniques sont consommées selon votre usage YouSign. Les premières signatures sont incluses dans notre offre.",
-  },
 ];
 
 // ── Mockup SVGs ───────────────────────────────────────────────────────────────
@@ -660,6 +656,48 @@ export function LandingPage() {
         <PricingSection />
       </div>
 
+      {/* ── FONDATEURS ──────────────────────────────────────────────── */}
+      <section className="py-16 px-6 bg-amber-50">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-100 px-4 py-1.5 text-xs font-semibold text-amber-700 mb-6">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
+            Offre Fondateurs · 50 places disponibles
+          </span>
+          <h2 className="text-3xl font-bold text-amber-900 mb-4">
+            Rejoignez les premiers utilisateurs de GestionPark
+          </h2>
+          <p className="text-amber-800 mb-2 text-lg">
+            Accédez à toutes les fonctionnalités Pro au tarif garanti pendant 12 mois.
+          </p>
+          <p className="text-amber-700 mb-8 text-sm">
+            En échange de vos retours pour améliorer l'application avec vous.
+          </p>
+          <div className="inline-block rounded-2xl border-2 border-amber-300 bg-white px-10 py-8 shadow-sm mb-8">
+            <p className="text-5xl font-bold text-amber-800 mb-1">24,90 €<span className="text-xl font-normal text-amber-600">/mois</span></p>
+            <p className="text-amber-600 text-sm">ou 249 €/an — tarif garanti 12 mois</p>
+            <ul className="mt-6 space-y-2 text-sm text-amber-800 text-left">
+              {["Boxs illimités","Toutes les fonctionnalités Pro","Relances email automatiques","Export comptable complet","Accès prioritaire aux nouvelles fonctionnalités","Support direct fondateurs"].map(f => (
+                <li key={f} className="flex items-center gap-2">
+                  <span className="text-amber-500 font-bold">✓</span> {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <a
+              href="/signup?plan=fondateur"
+              className="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-8 py-3.5 text-white font-semibold text-sm hover:bg-amber-700 transition-colors"
+            >
+              Rejoindre les Fondateurs
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <p className="mt-3 text-xs text-amber-600">30 jours gratuits · Places limitées à 50</p>
+          </div>
+        </div>
+      </section>
+
       {/* ── FAQ ─────────────────────────────────────────────────────── */}
       <section className="py-20">
         <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
@@ -721,14 +759,16 @@ export function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
             <div className="flex items-center gap-2">
-              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-brand">
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <rect x="2" y="2" width="5" height="5" rx="1.5" fill="white" />
-                  <rect x="9" y="2" width="5" height="5" rx="1.5" fill="white" opacity=".7" />
-                  <rect x="2" y="9" width="5" height="5" rx="1.5" fill="white" opacity=".7" />
-                  <rect x="9" y="9" width="5" height="5" rx="1.5" fill="white" opacity=".45" />
-                </svg>
-              </div>
+              <svg width="26" height="20" viewBox="0 0 80 60" aria-hidden="true">
+                <polygon points="30,4 50,14 30,24 10,14" fill="#20B2AA" />
+                <polygon points="10,14 30,24 30,42 10,32" fill="#0097A7" />
+                <polygon points="30,24 50,14 50,32 30,42" fill="#0047AB" />
+                <polygon points="50,18 62,24 50,30 38,24" fill="#20B2AA" />
+                <polygon points="50,30 62,24 62,38 50,44" fill="#0047AB" />
+                <circle cx="26" cy="40" r="8" fill="#0097A7" />
+                <circle cx="26" cy="40" r="3.5" fill="white" />
+                <rect x="32" y="37" width="17" height="5" rx="2" fill="#0097A7" />
+              </svg>
               <span className="font-display text-sm font-bold text-slate-900">GestionPark</span>
             </div>
             <p className="text-sm text-slate-400">© 2026 GestionPark. Tous droits réservés.</p>
