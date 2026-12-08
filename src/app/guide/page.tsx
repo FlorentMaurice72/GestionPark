@@ -92,26 +92,24 @@ export default async function GuidePage() {
           </p>
         </div>
 
-        {/* Vidéo démo */}
-        <div className="mb-10 overflow-hidden rounded-xl shadow-xl">
-          <iframe
-            src="/videos/anim-onboarding.html"
-            className="aspect-video w-full border-0"
-            allow="autoplay"
-            title="Démo GestionPark"
-          />
-        </div>
-        <p className="mb-10 text-center text-xs text-neutral-400">
-          La vidéo ne s&apos;affiche pas ?{" "}
-          <a
-            href="/videos/anim-onboarding.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-neutral-700 dark:hover:text-neutral-200"
-          >
-            Ouvrir en plein écran
-          </a>
-        </p>
+        {/* Vidéo démo — placeholder en attendant la nouvelle version */}
+        <a
+          href="/videos/anim-onboarding.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mb-10 flex aspect-video w-full items-center justify-center rounded-xl border border-neutral-200 bg-gradient-to-br from-nuit to-brand shadow-xl transition-opacity hover:opacity-90 dark:border-neutral-700"
+          aria-label="Voir la démonstration GestionPark"
+        >
+          <div className="text-center px-6">
+            <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/10 ring-2 ring-white/20 transition-transform group-hover:scale-110">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+            <p className="text-sm font-semibold text-white">Voir la démonstration</p>
+            <p className="mt-1 text-xs text-white/60">Tutoriel · nouvelle version en préparation</p>
+          </div>
+        </a>
 
         {/* Étapes */}
         <h2 className="mb-4 text-lg font-semibold text-neutral-900 dark:text-neutral-100">

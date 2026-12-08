@@ -80,13 +80,23 @@ export default function DemoPage() {
             className="relative w-full overflow-hidden rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-700"
             style={{ aspectRatio: "16/9", background: "#0F2C59" }}
           >
-            <iframe
-              src="/videos/anim-marketing.html"
-              className="absolute inset-0 w-full h-full"
-              title="Aperçu de GestionPark"
-              loading="lazy"
-              sandbox="allow-scripts allow-same-origin"
-            />
+            <a
+              href="/videos/anim-marketing.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group absolute inset-0 flex items-center justify-center"
+              aria-label="Voir la démonstration GestionPark"
+            >
+              <div className="text-center px-6">
+                <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/10 ring-2 ring-white/20 transition-transform group-hover:scale-110">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+                <p className="text-sm font-semibold text-white">Voir la démonstration</p>
+                <p className="mt-1 text-xs text-white/60">Nouvelle version en préparation</p>
+              </div>
+            </a>
           </div>
           <p className="text-center text-xs text-neutral-400 mt-2">
             Aperçu interactif — données fictives à des fins de démonstration

@@ -70,23 +70,24 @@ export function DemoModal() {
             >
               ✕ Fermer
             </button>
-            <iframe
-              src="/videos/anim-marketing.html"
-              className="aspect-video w-full rounded-xl border-0 shadow-2xl"
-              allow="autoplay"
-              title="Démo GestionPark"
-            />
-            <p className="mt-2 text-center text-xs text-white/40">
-              L&apos;animation ne s&apos;affiche pas ?{" "}
-              <a
-                href="/videos/anim-marketing.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-white/70"
-              >
-                Ouvrir en plein écran
-              </a>
-            </p>
+            <a
+              href="/videos/anim-marketing.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex aspect-video w-full items-center justify-center rounded-xl shadow-2xl"
+              style={{ background: "linear-gradient(135deg, #0F2C59 0%, #0047AB 100%)" }}
+              aria-label="Voir la démonstration GestionPark"
+            >
+              <div className="text-center px-6">
+                <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/10 ring-2 ring-white/20 transition-transform group-hover:scale-110">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+                <p className="text-sm font-semibold text-white">Voir la démonstration</p>
+                <p className="mt-1 text-xs text-white/60">Nouvelle version en préparation · ouvre dans un nouvel onglet</p>
+              </div>
+            </a>
           </div>
         </div>
       )}
