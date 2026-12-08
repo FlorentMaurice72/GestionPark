@@ -307,14 +307,16 @@ export function LandingPage() {
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center gap-8">
               <Link href="/" className="flex items-center gap-2 group">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand transition-transform group-hover:scale-105">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <rect x="2" y="2" width="5" height="5" rx="1.5" fill="white" />
-                    <rect x="9" y="2" width="5" height="5" rx="1.5" fill="white" opacity=".7" />
-                    <rect x="2" y="9" width="5" height="5" rx="1.5" fill="white" opacity=".7" />
-                    <rect x="9" y="9" width="5" height="5" rx="1.5" fill="white" opacity=".45" />
-                  </svg>
-                </div>
+                <svg width="26" height="20" viewBox="0 0 80 60" aria-hidden="true" className="transition-transform group-hover:scale-105">
+                  <polygon points="30,4 50,14 30,24 10,14" fill="#20B2AA" />
+                  <polygon points="10,14 30,24 30,42 10,32" fill="#0097A7" />
+                  <polygon points="30,24 50,14 50,32 30,42" fill="#0047AB" />
+                  <polygon points="50,18 62,24 50,30 38,24" fill="#20B2AA" />
+                  <polygon points="50,30 62,24 62,38 50,44" fill="#0047AB" />
+                  <circle cx="26" cy="40" r="8" fill="#0097A7" />
+                  <circle cx="26" cy="40" r="3.5" fill="white" />
+                  <rect x="32" y="37" width="17" height="5" rx="2" fill="#0097A7" />
+                </svg>
                 <span className="font-display font-bold text-slate-900 tracking-tight">GestionPark</span>
               </Link>
               <div className="hidden items-center gap-6 md:flex">
