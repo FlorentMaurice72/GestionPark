@@ -333,7 +333,7 @@ export function LandingPage() {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Link href="/login" className="hidden text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors sm:block">
+              <Link href="/login" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
                 Connexion
               </Link>
               <Link href="/signup" className="inline-flex h-9 items-center justify-center rounded-lg bg-canard px-4 text-sm font-semibold text-white transition-colors hover:bg-canard-dk">
