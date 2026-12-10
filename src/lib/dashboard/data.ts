@@ -26,6 +26,16 @@ export interface Notification {
   lien: string;
 }
 
+export interface LigneImpaye {
+  locationId: number;
+  boxNumero: string;
+  locataireNom: string;
+  locatairePrenom: string;
+  loyerActuel: number;
+  montantRecu: number;
+  statut: string;
+}
+
 export interface DashboardPageData {
   aujourdHui: Date;
   mois: number;
@@ -33,6 +43,7 @@ export interface DashboardPageData {
   kpiOccupation: KPIOccupation;
   importFaitCeMois: boolean;
   kpiLoyersEncaisses: number | null;
+  kpiAttendu: number | null;
   kpiImpayes: number | null;
   kpiLocatairesActifs: number;
   dernierImport: DernierImport | null;
@@ -40,6 +51,7 @@ export interface DashboardPageData {
   historique: PointHistorique[];
   notifications: Notification[];
   rentabiliteParBien: RentabiliteItem[];
+  lignesImpayes: LigneImpaye[];
 }
 
 export async function getDashboardPageData(userId: number): Promise<DashboardPageData> {
@@ -130,6 +142,18 @@ export async function getDashboardPageData(userId: number): Promise<DashboardPag
     });
   }
 
+  const lignesImpayes: LigneImpaye[] = importFaitCeMois
+    ? loyersDuMois.lignesImpayees.map((l) => ({
+        locationId: l.locationId,
+        boxNumero: l.boxNumero,
+        locataireNom: l.locataireNom,
+        locatairePrenom: l.locatairePrenom,
+        loyerActuel: l.loyerActuel,
+        montantRecu: l.montantRecu,
+        statut: l.statut,
+      }))
+    : [];
+
   return {
     aujourdHui,
     mois,
@@ -137,6 +161,7 @@ export async function getDashboardPageData(userId: number): Promise<DashboardPag
     kpiOccupation,
     importFaitCeMois,
     kpiLoyersEncaisses: importFaitCeMois ? loyersDuMois.indicateurs.encaisse : null,
+    kpiAttendu: importFaitCeMois ? loyersDuMois.indicateurs.attendu : null,
     kpiImpayes: importFaitCeMois ? loyersDuMois.indicateurs.nombreImpayes : null,
     kpiLocatairesActifs,
     dernierImport,
@@ -144,5 +169,6 @@ export async function getDashboardPageData(userId: number): Promise<DashboardPag
     historique,
     notifications,
     rentabiliteParBien,
+    lignesImpayes,
   };
 }

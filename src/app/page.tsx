@@ -14,6 +14,7 @@ import { RentabiliteParBien } from "./_components/RentabiliteParBien";
 import { AccesRapides } from "./_components/AccesRapides";
 import { OnboardingGuide } from "./_components/OnboardingGuide";
 import { ProchainesEcheances } from "./_components/ProchainesEcheances";
+import { ImpayesDuMois } from "./_components/ImpayesDuMois";
 import { getEcheancierData } from "@/lib/echeancier/data";
 import { DemoTour } from "./_components/DemoTour";
 import { TourStarter } from "./_components/TourStarter";
@@ -111,14 +112,31 @@ export default async function DashboardPage({
           <KPICard
             label="Loyers encaissés (mois)"
             valeur={data.kpiLoyersEncaisses !== null ? formaterMontant(data.kpiLoyersEncaisses) : "—"}
+            sousLabel={
+              data.kpiAttendu !== null && data.kpiAttendu > 0
+                ? `sur ${formaterMontant(data.kpiAttendu)} attendus`
+                : undefined
+            }
+            progress={
+              data.kpiAttendu !== null && data.kpiAttendu > 0 && data.kpiLoyersEncaisses !== null
+                ? data.kpiLoyersEncaisses / data.kpiAttendu
+                : undefined
+            }
             href="/loyers"
           />
 
           <KPICard
             label="Impayés"
             valeur={data.kpiImpayes !== null ? String(data.kpiImpayes) : "—"}
+            sousLabel={
+              data.kpiAttendu !== null && data.kpiLoyersEncaisses !== null && data.kpiAttendu > data.kpiLoyersEncaisses
+                ? `−${formaterMontant(data.kpiAttendu - data.kpiLoyersEncaisses)} restants`
+                : data.kpiImpayes === 0
+                  ? "Tout encaissé ✓"
+                  : undefined
+            }
             href="/loyers?statut=impaye"
-            accent={data.kpiImpayes !== null && data.kpiImpayes > 0 ? "danger" : undefined}
+            accent={data.kpiImpayes !== null && data.kpiImpayes > 0 ? "danger" : data.kpiImpayes === 0 ? "succes" : undefined}
           />
 
           <KPICard
@@ -133,6 +151,8 @@ export default async function DashboardPage({
           nombreNonIdentifiees={data.nombreNonIdentifiees}
           nombreRevisionsDues={nombreRevisionsDues}
         />
+
+        <ImpayesDuMois lignes={data.lignesImpayes} mois={data.mois} annee={data.annee} />
 
         <ProchainesEcheances echeances={prochainesEcheances} />
 
