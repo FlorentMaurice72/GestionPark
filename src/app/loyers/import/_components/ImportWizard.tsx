@@ -179,47 +179,55 @@ export function ImportWizard({ presets: presetsProp, locations }: Props) {
     let annule = false;
 
     (async () => {
-      const entrees = lignes
-        .filter((l) => l.locationId !== null)
-        .map((l) => ({ locationId: l.locationId as number, montant: l.montant, datePaiement: toISODate(l.date) }));
+      try {
+        const entrees = lignes
+          .filter((l) => l.locationId !== null)
+          .map((l) => ({ locationId: l.locationId as number, montant: l.montant, datePaiement: toISODate(l.date) }));
 
-      const reponse = await importerPaiements({ mois, annee, entrees });
-      if (annule) return;
+        const reponse = await importerPaiements({ mois, annee, entrees });
+        if (annule) return;
 
-      if (!reponse.success) {
-        setErreurImport(reponse.error ?? "Échec de l'import.");
+        if (!reponse.success) {
+          setErreurImport(reponse.error ?? "Échec de l'import.");
+          setEnCoursImport(false);
+          setEtape("verification");
+          return;
+        }
+
+        const locationsParId = new Map(locations.map((l) => [l.id, l]));
+        const compteParBien = new Map<string, number>();
+        for (const entree of entrees) {
+          const location = locationsParId.get(entree.locationId);
+          const label = location?.bienNom ?? "Bien inconnu";
+          compteParBien.set(label, (compteParBien.get(label) ?? 0) + 1);
+        }
+
+        const nonIdentifiees = lignes
+          .filter((l) => l.locationId === null)
+          .map((l) => ({ libelle: l.libelle, montant: l.montant, datePaiement: toISODate(l.date) }));
+        await enregistrerTransactionsNonIdentifiees(mois, annee, nonIdentifiees);
+
+        // Enregistrer les mots-clés acceptés manuellement
+        for (const [locationId, nouveauxMots] of keywordsAAccepter.entries()) {
+          const loc = locations.find((l) => l.id === locationId);
+          const tous = [...new Set([...(loc?.matchingInputs ?? []), ...nouveauxMots])];
+          await modifierMatchingInputs(locationId, tous);
+        }
+
+        if (annule) return;
+        setResultat({
+          total: entrees.length,
+          parBien: Array.from(compteParBien.entries()).map(([label, count]) => ({ label, count })),
+          nonIdentifies: nonIdentifiees.length,
+        });
+        setEnCoursImport(false);
+        setEtape("termine");
+      } catch (err) {
+        if (annule) return;
+        setErreurImport(err instanceof Error ? err.message : "Une erreur inattendue s'est produite.");
         setEnCoursImport(false);
         setEtape("verification");
-        return;
       }
-
-      const locationsParId = new Map(locations.map((l) => [l.id, l]));
-      const compteParBien = new Map<string, number>();
-      for (const entree of entrees) {
-        const location = locationsParId.get(entree.locationId);
-        const label = location?.bienNom ?? "Bien inconnu";
-        compteParBien.set(label, (compteParBien.get(label) ?? 0) + 1);
-      }
-
-      const nonIdentifiees = lignes
-        .filter((l) => l.locationId === null)
-        .map((l) => ({ libelle: l.libelle, montant: l.montant, datePaiement: toISODate(l.date) }));
-      await enregistrerTransactionsNonIdentifiees(mois, annee, nonIdentifiees);
-
-      // Enregistrer les mots-clés acceptés manuellement
-      for (const [locationId, nouveauxMots] of keywordsAAccepter.entries()) {
-        const loc = locations.find((l) => l.id === locationId);
-        const tous = [...new Set([...(loc?.matchingInputs ?? []), ...nouveauxMots])];
-        await modifierMatchingInputs(locationId, tous);
-      }
-
-      setResultat({
-        total: entrees.length,
-        parBien: Array.from(compteParBien.entries()).map(([label, count]) => ({ label, count })),
-        nonIdentifies: nonIdentifiees.length,
-      });
-      setEnCoursImport(false);
-      setEtape("termine");
     })();
 
     return () => {
