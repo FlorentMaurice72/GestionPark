@@ -55,7 +55,7 @@ export async function POST(req: Request) {
     success_url: `${origin}/?abonnement=actif`,
     cancel_url: `${origin}/abonnement?canceled=1&plan=${plan}&periode=${periode}`,
     subscription_data: {
-      trial_period_days: 14,
+      trial_period_days: 30,
       metadata: { adminId: String(admin.id), plan, periode },
     },
     payment_method_collection: "always",

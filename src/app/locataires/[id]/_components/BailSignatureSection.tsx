@@ -50,7 +50,7 @@ export function BailSignatureSection({
         </span>
         {bailSigneUrl ? (
           <a
-            href={bailSigneUrl}
+            href={`/api/bail-signe/${locationId}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"

@@ -49,13 +49,15 @@ function extraireValeurEstimee(formData: FormData): number | null | { error: str
   return valeur;
 }
 
-async function verifierNumerosDisponibles(numeros: string[]): Promise<string | null> {
-  const existants = await prisma.box.findMany({
-    where: { numero: { in: numeros } },
-    select: { numero: true },
-  });
-  if (existants.length > 0) {
-    return `Numéro(s) de box déjà utilisé(s) : ${existants.map((b) => b.numero).join(", ")}.`;
+async function verifierNumerosDisponibles(numeros: string[], bienId?: number): Promise<string | null> {
+  if (bienId !== undefined) {
+    const existants = await prisma.box.findMany({
+      where: { bienId, numero: { in: numeros } },
+      select: { numero: true },
+    });
+    if (existants.length > 0) {
+      return `Numéro(s) de box déjà utilisé(s) dans ce bien : ${existants.map((b) => b.numero).join(", ")}.`;
+    }
   }
   const doublons = numeros.filter((n, i) => numeros.indexOf(n) !== i);
   if (doublons.length > 0) {
@@ -163,7 +165,7 @@ export async function ajouterBoxes(_prevState: ActionState, formData: FormData):
     return { success: false, error: parametresBoxes.error };
   }
 
-  const erreurNumeros = await verifierNumerosDisponibles(parametresBoxes.numeros);
+  const erreurNumeros = await verifierNumerosDisponibles(parametresBoxes.numeros, bienId);
   if (erreurNumeros) return { success: false, error: erreurNumeros };
 
   const session = await auth();
