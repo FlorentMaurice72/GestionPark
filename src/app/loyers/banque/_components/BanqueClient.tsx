@@ -28,6 +28,15 @@ type Location = {
   loyerActuel: number;
 };
 
+type TransactionNonIdentifiee = {
+  id: number;
+  libelle: string;
+  montant: number;
+  datePaiement: string;
+  mois: number;
+  annee: number;
+};
+
 type Bank = { id: string; name: string; logo: string };
 
 const MOIS_FR = [
@@ -144,6 +153,105 @@ function RapprochementRow({
           </button>
           <button
             onClick={ignorer}
+            disabled={loading}
+            className="rounded border border-neutral-200 px-2 py-1 text-xs text-neutral-500 hover:bg-neutral-50 disabled:opacity-40"
+          >
+            Ignorer
+          </button>
+        </div>
+        {err && <p className="mt-1 text-xs text-red-500">{err}</p>}
+      </td>
+    </tr>
+  );
+}
+
+// ── Classification row (TransactionNonIdentifiee) ─────────────────────────
+
+function ClassificationRow({
+  tx,
+  locations,
+  onDone,
+}: {
+  tx: TransactionNonIdentifiee;
+  locations: Location[];
+  onDone: (id: number) => void;
+}) {
+  const [locationId, setLocationId] = useState<string>("");
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  const suggestions = locations.filter(
+    (l) => Math.abs(l.loyerActuel - tx.montant) <= 10,
+  );
+
+  async function classer(type: "loyer" | "ignore") {
+    if (type === "loyer" && !locationId) return;
+    setLoading(true);
+    setErr(null);
+    try {
+      const res = await fetch("/api/import/classifier", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          transactionId: tx.id,
+          type,
+          locationId: type === "loyer" ? parseInt(locationId) : undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { setErr(data.error ?? "Erreur"); return; }
+      onDone(tx.id);
+    } catch {
+      setErr("Erreur réseau");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <tr className="border-t border-neutral-100">
+      <td className="py-3 pl-4 pr-3 text-sm text-neutral-500 whitespace-nowrap">{formatDate(tx.datePaiement)}</td>
+      <td className="py-3 px-3 text-sm font-semibold text-green-700 whitespace-nowrap">+{formatMontant(tx.montant)}</td>
+      <td className="py-3 px-3 text-sm text-neutral-700 max-w-xs truncate">{tx.libelle}</td>
+      <td className="py-3 px-3 text-sm text-neutral-500 whitespace-nowrap">
+        {tx.mois > 0 ? `${MOIS_FR[tx.mois]} ${tx.annee}` : "—"}
+      </td>
+      <td className="py-3 px-3">
+        <div className="flex items-center gap-2">
+          <select
+            value={locationId}
+            onChange={(e) => setLocationId(e.target.value)}
+            className="rounded border border-neutral-200 px-2 py-1 text-xs text-neutral-700 focus:outline-none focus:ring-1 focus:ring-neutral-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
+          >
+            <option value="">Associer à un locataire…</option>
+            {suggestions.length > 0 && (
+              <optgroup label="Suggestions (loyer proche)">
+                {suggestions.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    Box {l.boxNumero} · {l.locataireNom} ({formatMontant(l.loyerActuel)})
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            <optgroup label="Toutes les locations actives">
+              {locations
+                .filter((l) => !suggestions.includes(l))
+                .map((l) => (
+                  <option key={l.id} value={l.id}>
+                    Box {l.boxNumero} · {l.locataireNom} ({formatMontant(l.loyerActuel)})
+                  </option>
+                ))}
+            </optgroup>
+          </select>
+          <button
+            onClick={() => classer("loyer")}
+            disabled={!locationId || loading}
+            className="rounded bg-neutral-900 px-2 py-1 text-xs font-medium text-white disabled:opacity-40 hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900"
+          >
+            {loading ? "…" : "Enregistrer loyer"}
+          </button>
+          <button
+            onClick={() => classer("ignore")}
             disabled={loading}
             className="rounded border border-neutral-200 px-2 py-1 text-xs text-neutral-500 hover:bg-neutral-50 disabled:opacity-40"
           >
@@ -289,18 +397,21 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
 export function BanqueClient({
   connections,
   transactions,
+  transactionsNonIdentifiees,
   locations,
   estPro,
   messageInit,
 }: {
   connections: Connection[];
   transactions: Transaction[];
+  transactionsNonIdentifiees: TransactionNonIdentifiee[];
   locations: Location[];
   estPro: boolean;
   messageInit: string | null;
 }) {
   const [showModal, setShowModal] = useState(false);
   const [txList, setTxList] = useState(transactions);
+  const [niList, setNiList] = useState(transactionsNonIdentifiees);
   const [syncLoading, setSyncLoading] = useState<number | null>(null);
   const [syncMsg, setSyncMsg] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<number | null>(null);
@@ -308,6 +419,10 @@ export function BanqueClient({
 
   function removeTx(id: number) {
     setTxList((prev) => prev.filter((t) => t.id !== id));
+  }
+
+  function removeNi(id: number) {
+    setNiList((prev) => prev.filter((t) => t.id !== id));
   }
 
   async function syncConnection(connectionId: number) {
@@ -514,7 +629,51 @@ export function BanqueClient({
         </div>
       )}
 
-      {conns.length > 0 && txList.length === 0 && (
+      {/* Transactions non identifiées (import CSV) */}
+      {niList.length > 0 && (
+        <div
+          id="non-identifiees"
+          className="mt-6 rounded-xl border border-amber-200 bg-white dark:border-amber-800 dark:bg-neutral-900"
+        >
+          <div className="border-b border-amber-100 px-5 py-4 dark:border-amber-900/50">
+            <h2 className="font-semibold text-neutral-900 dark:text-neutral-100">
+              Transactions non identifiées — import CSV
+              <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-900 dark:text-amber-300">
+                {niList.length}
+              </span>
+            </h2>
+            <p className="mt-0.5 text-xs text-neutral-500">
+              Ces virements importés par CSV n'ont pas pu être associés automatiquement.
+              Associez-les à une location ou ignorez-les.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px]">
+              <thead className="bg-neutral-50 dark:bg-neutral-800/50">
+                <tr>
+                  <th className="py-2.5 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Date</th>
+                  <th className="py-2.5 px-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Montant</th>
+                  <th className="py-2.5 px-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Libellé</th>
+                  <th className="py-2.5 px-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Période</th>
+                  <th className="py-2.5 px-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Classer comme</th>
+                </tr>
+              </thead>
+              <tbody>
+                {niList.map((tx) => (
+                  <ClassificationRow
+                    key={tx.id}
+                    tx={tx}
+                    locations={locations}
+                    onDone={removeNi}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {conns.length > 0 && txList.length === 0 && niList.length === 0 && (
         <div className="rounded-xl border border-neutral-200 bg-white px-6 py-10 text-center dark:border-neutral-700 dark:bg-neutral-900">
           <p className="text-2xl mb-2">✓</p>
           <p className="font-medium text-neutral-900 dark:text-neutral-100">Tout est à jour</p>

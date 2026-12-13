@@ -18,7 +18,7 @@ export default async function BanquePage({
   const userId = parseInt(session.user!.id!);
   const params = await searchParams;
 
-  const [connections, transactionsNR, locations, adminRow] = await Promise.all([
+  const [connections, transactionsNR, transactionsNI, locations, adminRow] = await Promise.all([
     prisma.bankConnection.findMany({
       where: { adminId: userId },
       orderBy: { createdAt: "desc" },
@@ -27,6 +27,11 @@ export default async function BanquePage({
       where: { adminId: userId, statut: "non_rapproche" },
       orderBy: { date: "desc" },
       take: 100,
+    }),
+    prisma.transactionNonIdentifiee.findMany({
+      where: { utilisateurId: userId },
+      orderBy: { datePaiement: "desc" },
+      take: 200,
     }),
     prisma.location.findMany({
       where: { box: { bien: { utilisateurId: userId } }, statut: "actif" },
@@ -74,6 +79,14 @@ export default async function BanquePage({
           libelle: t.libelle,
           mois: t.mois ?? 0,
           annee: t.annee ?? 0,
+        }))}
+        transactionsNonIdentifiees={transactionsNI.map((t) => ({
+          id: t.id,
+          libelle: t.libelle,
+          montant: parseFloat(t.montant.toString()),
+          datePaiement: t.datePaiement.toISOString().slice(0, 10),
+          mois: t.mois,
+          annee: t.annee,
         }))}
         locations={locations.map((l) => ({
           id: l.id,

@@ -6,13 +6,20 @@ interface Props {
   nombreRevisionsDues?: number;
 }
 
-export function ActionsUrgentes({ nombreImpayes, nombreRevisionsDues = 0 }: Props) {
+export function ActionsUrgentes({ nombreImpayes, nombreNonIdentifiees, nombreRevisionsDues = 0 }: Props) {
   const actions = [
     nombreImpayes > 0
       ? {
           key: "impayes",
           texte: `${nombreImpayes} impayé${nombreImpayes > 1 ? "s" : ""} détecté${nombreImpayes > 1 ? "s" : ""}`,
           href: "/loyers?statut=impaye",
+        }
+      : null,
+    nombreNonIdentifiees > 0
+      ? {
+          key: "non-identifiees",
+          texte: `${nombreNonIdentifiees} virement${nombreNonIdentifiees > 1 ? "s" : ""} CSV non identifié${nombreNonIdentifiees > 1 ? "s" : ""} à classer`,
+          href: "/loyers/banque#non-identifiees",
         }
       : null,
     nombreRevisionsDues > 0
