@@ -75,7 +75,7 @@ export default async function ProfilPage({
     : null;
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
+    <div className="min-h-screen bg-neutral-50 pb-16 dark:bg-neutral-950 md:pb-0">
       <AppNavWrapper />
 
       {/* En-tête page */}

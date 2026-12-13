@@ -61,7 +61,7 @@ export default async function GuidePage() {
   const connecte = !!session?.user?.id;
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
+    <div className="min-h-screen bg-neutral-50 pb-16 dark:bg-neutral-950 md:pb-0">
       {connecte ? (
         <AppNavWrapper />
       ) : (
