@@ -29,8 +29,13 @@ export async function GET(req: Request) {
   const userId = admin.id;
 
   // Purge dans l'ordre des dépendances
+  await prisma.document.deleteMany({ where: { bien: { utilisateurId: userId } } });
+  await prisma.rappel.deleteMany({ where: { adminId: userId } });
+  await prisma.bankConnection.deleteMany({ where: { adminId: userId } }); // cascade BankTransaction
+  await prisma.transactionNonIdentifiee.deleteMany({ where: { utilisateurId: userId } });
+  await prisma.importPreset.deleteMany({ where: { utilisateurId: userId } });
   await prisma.paiement.deleteMany({ where: { location: { box: { bien: { utilisateurId: userId } } } } });
-  await prisma.location.deleteMany({ where: { box: { bien: { utilisateurId: userId } } } });
+  await prisma.location.deleteMany({ where: { box: { bien: { utilisateurId: userId } } } }); // cascade EtatDesLieux
   await prisma.box.deleteMany({ where: { bien: { utilisateurId: userId } } });
   await prisma.locataire.deleteMany({ where: { utilisateurId: userId } });
   await prisma.bien.deleteMany({ where: { utilisateurId: userId } });
