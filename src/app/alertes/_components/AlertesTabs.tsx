@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import type { AlerteItem } from "@/lib/alertes/data";
-import { traiterRappel, supprimerRappel } from "@/lib/alertes/actions";
+import { traiterRappel, supprimerRappel, marquerLoyerPaye, envoyerRelanceRapide } from "@/lib/alertes/actions";
 
 type Onglet = "dues" | "a_venir" | "traitees";
 
@@ -13,8 +13,41 @@ function icone(type: AlerteItem["type"]) {
   return "🔔";
 }
 
-function LigneAlerte({ item }: { item: AlerteItem }) {
+function LigneAlerte({
+  item,
+  onDismiss,
+}: {
+  item: AlerteItem;
+  onDismiss?: (id: string) => void;
+}) {
   const [, startTransition] = useTransition();
+  const [relanceFeedback, setRelanceFeedback] = useState<string | null>(null);
+  const [loading, setLoading] = useState<"paye" | "relance" | null>(null);
+
+  function handlePaye() {
+    if (!item.locationId) return;
+    setLoading("paye");
+    startTransition(async () => {
+      const res = await marquerLoyerPaye(item.locationId!);
+      setLoading(null);
+      if (res.success) {
+        onDismiss?.(item.id);
+      }
+    });
+  }
+
+  function handleRelance() {
+    if (!item.locationId) return;
+    setLoading("relance");
+    startTransition(async () => {
+      const res = await envoyerRelanceRapide(item.locationId!);
+      setLoading(null);
+      if (res.success) {
+        setRelanceFeedback(res.emailEnvoye ? "Email envoyé" : "Relance enregistrée");
+        setTimeout(() => onDismiss?.(item.id), 1200);
+      }
+    });
+  }
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
@@ -30,7 +63,30 @@ function LigneAlerte({ item }: { item: AlerteItem }) {
           </p>
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 flex-wrap items-center gap-2">
+        {relanceFeedback && (
+          <span className="text-xs font-medium text-green-600 dark:text-green-400">{relanceFeedback}</span>
+        )}
+        {item.locationId && item.type === "impaye" && !relanceFeedback && (
+          <>
+            <button
+              type="button"
+              disabled={loading !== null}
+              onClick={handleRelance}
+              className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800 hover:bg-amber-100 disabled:opacity-50 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-300 dark:hover:bg-amber-900"
+            >
+              {loading === "relance" ? "Envoi…" : "Envoyer relance"}
+            </button>
+            <button
+              type="button"
+              disabled={loading !== null}
+              onClick={handlePaye}
+              className="rounded-md border border-green-300 bg-green-50 px-3 py-2 text-sm font-medium text-green-800 hover:bg-green-100 disabled:opacity-50 dark:border-green-700 dark:bg-green-950 dark:text-green-300 dark:hover:bg-green-900"
+            >
+              {loading === "paye" ? "Enregistrement…" : "Marquer payé"}
+            </button>
+          </>
+        )}
         {item.lien && (
           <Link
             href={item.lien}
@@ -76,11 +132,20 @@ export function AlertesTabs({
   traitees: AlerteItem[];
 }) {
   const [onglet, setOnglet] = useState<Onglet>("dues");
+  const [dismissed, setDismissed] = useState<Set<string>>(new Set());
+
+  function dismiss(id: string) {
+    setDismissed((prev) => new Set([...prev, id]));
+  }
+
+  function filter(items: AlerteItem[]) {
+    return items.filter((i) => !dismissed.has(i.id));
+  }
 
   const tabs: { key: Onglet; label: string; items: AlerteItem[] }[] = [
-    { key: "dues", label: "Dues", items: dues },
-    { key: "a_venir", label: "À venir", items: aVenir },
-    { key: "traitees", label: "Traitées", items: traitees },
+    { key: "dues", label: "Dues", items: filter(dues) },
+    { key: "a_venir", label: "À venir", items: filter(aVenir) },
+    { key: "traitees", label: "Traitées", items: filter(traitees) },
   ];
 
   const current = tabs.find((t) => t.key === onglet)!;
@@ -122,7 +187,7 @@ export function AlertesTabs({
       ) : (
         <div className="flex flex-col gap-2">
           {current.items.map((item) => (
-            <LigneAlerte key={item.id} item={item} />
+            <LigneAlerte key={item.id} item={item} onDismiss={dismiss} />
           ))}
         </div>
       )}

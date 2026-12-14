@@ -9,6 +9,7 @@ export interface AlerteItem {
   type: "rappel" | "impaye" | "fin_bail" | "revision";
   lien?: string;
   rappelId?: number;
+  locationId?: number;
 }
 
 export async function getAlertesData(userId: number): Promise<{
@@ -88,6 +89,7 @@ export async function getAlertesData(userId: number): Promise<{
         statut: d <= aujourd ? "due" : "a_venir",
         type: "impaye",
         lien: "/loyers?statut=impaye",
+        locationId: loc.id,
       });
     }
 
