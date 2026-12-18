@@ -15,13 +15,14 @@ export function calculerRevision(
   loyerActuel: number,
   typeIndice: IndiceType,
   dateRevision: Date,
+  indicesOverride?: PointIndice[],
 ): ResultatRevision | null {
-  const indiceNouv = getIndiceAvantDate(typeIndice, dateRevision);
+  const indiceNouv = getIndiceAvantDate(typeIndice, dateRevision, indicesOverride);
   if (!indiceNouv) return null;
 
   const dateRef = new Date(dateRevision);
   dateRef.setFullYear(dateRef.getFullYear() - 1);
-  const indiceAnc = getIndiceAvantDate(typeIndice, dateRef);
+  const indiceAnc = getIndiceAvantDate(typeIndice, dateRef, indicesOverride);
   if (!indiceAnc) return null;
 
   // Avoid revision if indices are the same quarter (would give 0% change)

@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { calculerRevision } from "./calculs";
 import type { IndiceType } from "./indices";
+import { getAllIndicesFromDB } from "./indices-db";
 
 export interface RevisionState {
   success: boolean;
@@ -28,10 +29,13 @@ export async function appliquerRevision(locationId: number): Promise<RevisionSta
     return { success: false, error: "Loyer à taux fixe — pas de révision indiciaire." };
   }
 
+  const allIndices = await getAllIndicesFromDB();
+  const typeIndice = location.indiceRevision as IndiceType;
   const calcul = calculerRevision(
     Number(location.loyerActuel),
-    location.indiceRevision as IndiceType,
+    typeIndice,
     new Date(location.dateRevisionIRL),
+    allIndices[typeIndice],
   );
 
   if (!calcul) return { success: false, error: "Indices non disponibles pour cette période." };
@@ -57,6 +61,8 @@ export async function appliquerToutesRevisions(locationIds: number[]): Promise<R
   if (!session?.user?.id) return { success: false, error: "Non authentifié." };
   const userId = parseInt(session.user.id);
 
+  const allIndices = await getAllIndicesFromDB();
+
   // Collecter tous les calculs avant d'écrire en base
   const updates: Array<{ id: number; loyerActuel: number; dateRevisionIRL: Date }> = [];
 
@@ -68,10 +74,12 @@ export async function appliquerToutesRevisions(locationIds: number[]): Promise<R
     if (!location?.dateRevisionIRL) continue;
     if (!["IRL", "ICC"].includes(location.indiceRevision ?? "")) continue;
 
+    const typeIndice = location.indiceRevision as IndiceType;
     const calcul = calculerRevision(
       Number(location.loyerActuel),
-      location.indiceRevision as IndiceType,
+      typeIndice,
       new Date(location.dateRevisionIRL),
+      allIndices[typeIndice],
     );
     if (!calcul) continue;
 

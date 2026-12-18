@@ -415,6 +415,25 @@ model BankTransaction {
 }
 
 // ---------------------------------------------------------------------------
+// IndiceRevision — indices IRL / ICC publiés par l'INSEE, mis à jour via
+// l'interface admin sans redéploiement. Chaque ligne = un trimestre publié.
+// Source : https://www.insee.fr/fr/statistiques/series
+// ---------------------------------------------------------------------------
+model IndiceRevision {
+  id        Int      @id @default(autoincrement())
+  // "IRL" | "ICC"
+  type      String
+  annee     Int
+  trimestre Int
+  valeur    Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([type, annee, trimestre])
+  @@index([type, annee, trimestre])
+  @@map("indices_revision")
+}
+
+// ---------------------------------------------------------------------------
 // EtatDesLieux — état des lieux d'entrée ou de sortie, lié à une location
 // ---------------------------------------------------------------------------
 model EtatDesLieux {

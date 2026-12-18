@@ -59,9 +59,14 @@ function trimestreDuMois(mois: number): Trimestre {
   return Math.ceil(mois / 3) as Trimestre;
 }
 
-// Returns the latest published index on or before the given date
-export function getIndiceAvantDate(type: IndiceType, date: Date): PointIndice | null {
-  const table = type === "IRL" ? INDICES_IRL : INDICES_ICC;
+// Returns the latest published index on or before the given date.
+// Pass `overrideTable` to use DB-fetched indices instead of hardcoded fallback.
+export function getIndiceAvantDate(
+  type: IndiceType,
+  date: Date,
+  overrideTable?: PointIndice[],
+): PointIndice | null {
+  const table = overrideTable ?? (type === "IRL" ? INDICES_IRL : INDICES_ICC);
   const annee = date.getFullYear();
   const trimestre = trimestreDuMois(date.getMonth() + 1);
 
@@ -74,8 +79,8 @@ export function getIndiceAvantDate(type: IndiceType, date: Date): PointIndice | 
   return null;
 }
 
-export function getDernierIndice(type: IndiceType): PointIndice | null {
-  const table = type === "IRL" ? INDICES_IRL : INDICES_ICC;
+export function getDernierIndice(type: IndiceType, overrideTable?: PointIndice[]): PointIndice | null {
+  const table = overrideTable ?? (type === "IRL" ? INDICES_IRL : INDICES_ICC);
   return table[table.length - 1] ?? null;
 }
 
@@ -88,8 +93,8 @@ function finTrimestre(point: PointIndice): Date {
   return new Date(point.annee, point.trimestre * 3, 0);
 }
 
-export function dernierIndicePerime(type: IndiceType): boolean {
-  const dernier = getDernierIndice(type);
+export function dernierIndicePerime(type: IndiceType, overrideTable?: PointIndice[]): boolean {
+  const dernier = getDernierIndice(type, overrideTable);
   if (!dernier) return true;
   const expiration = finTrimestre(dernier);
   expiration.setMonth(expiration.getMonth() + 6);

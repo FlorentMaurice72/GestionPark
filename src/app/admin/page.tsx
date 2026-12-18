@@ -49,12 +49,20 @@ export default async function AdminPage() {
             </h1>
             <p className="text-xs text-neutral-500">Vue réservée — accès restreint</p>
           </div>
-          <Link
-            href="/"
-            className="text-sm text-neutral-500 underline hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200"
-          >
-            ← Retour à l&apos;application
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/admin/indices"
+              className="text-sm font-medium text-[--brand] hover:underline"
+            >
+              Indices INSEE →
+            </Link>
+            <Link
+              href="/"
+              className="text-sm text-neutral-500 underline hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200"
+            >
+              ← Retour à l&apos;application
+            </Link>
+          </div>
         </div>
       </header>
 
