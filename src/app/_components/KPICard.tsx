@@ -1,5 +1,11 @@
 import Link from "next/link";
 
+interface Tendance {
+  deltaAbsolu: number;
+  formatee: string;
+  augmentationEstBonne: boolean;
+}
+
 interface Props {
   label: string;
   valeur: string;
@@ -8,9 +14,10 @@ interface Props {
   progress?: number; // 0..1
   accent?: "danger" | "succes";
   indisponible?: { message: string; hrefAction: string; labelAction: string };
+  tendance?: Tendance;
 }
 
-export function KPICard({ label, valeur, sousLabel, href, progress, accent, indisponible }: Props) {
+export function KPICard({ label, valeur, sousLabel, href, progress, accent, indisponible, tendance }: Props) {
   if (indisponible) {
     return (
       <div className="rounded-lg border border-neutral-200 bg-white p-4 opacity-60 dark:border-neutral-800 dark:bg-neutral-900">
@@ -60,6 +67,18 @@ export function KPICard({ label, valeur, sousLabel, href, progress, accent, indi
             style={{ width: `${Math.min(progress * 100, 100)}%` }}
           />
         </div>
+      )}
+      {tendance && (
+        <p className={`mt-1.5 text-xs font-medium ${
+          tendance.deltaAbsolu === 0
+            ? "text-neutral-400"
+            : (tendance.deltaAbsolu > 0) === tendance.augmentationEstBonne
+              ? "text-green-600 dark:text-green-400"
+              : "text-red-600 dark:text-red-400"
+        }`}>
+          {tendance.deltaAbsolu > 0 ? "↑" : tendance.deltaAbsolu < 0 ? "↓" : "→"}{" "}
+          {tendance.formatee}
+        </p>
       )}
     </Link>
   );

@@ -36,6 +36,12 @@ export interface LigneImpaye {
   statut: string;
 }
 
+export interface Tendance {
+  deltaAbsolu: number;
+  formatee: string;
+  augmentationEstBonne: boolean;
+}
+
 export interface DashboardPageData {
   aujourdHui: Date;
   mois: number;
@@ -52,6 +58,9 @@ export interface DashboardPageData {
   notifications: Notification[];
   rentabiliteParBien: RentabiliteItem[];
   lignesImpayes: LigneImpaye[];
+  tendanceLoyersEncaisses: Tendance | null;
+  tendanceOccupation: Tendance | null;
+  tendanceImpayes: Tendance | null;
 }
 
 export async function getDashboardPageData(userId: number): Promise<DashboardPageData> {
@@ -154,6 +163,49 @@ export async function getDashboardPageData(userId: number): Promise<DashboardPag
       }))
     : [];
 
+  // Tendances M-1 — disponibles seulement si mois >= 2 (historique ne couvre que l'année en cours)
+  let tendanceLoyersEncaisses: Tendance | null = null;
+  let tendanceOccupation: Tendance | null = null;
+  let tendanceImpayes: Tendance | null = null;
+
+  if (mois >= 2) {
+    const pointM = historique[mois - 1]; // mois courant (index 0-based)
+    const pointM1 = historique[mois - 2]; // M-1
+
+    // Tendance loyers encaissés (seulement si import fait ce mois)
+    if (importFaitCeMois && pointM1.encaisse > 0) {
+      const delta = pointM.encaisse - pointM1.encaisse;
+      const pct = Math.round((delta / pointM1.encaisse) * 100);
+      tendanceLoyersEncaisses = {
+        deltaAbsolu: delta,
+        formatee: `${delta >= 0 ? "+" : ""}${pct}% vs M-1`,
+        augmentationEstBonne: true,
+      };
+    }
+
+    // Tendance occupation (nb de locations actives)
+    if (pointM1.locationsActivesCount > 0 || pointM.locationsActivesCount > 0) {
+      const delta = pointM.locationsActivesCount - pointM1.locationsActivesCount;
+      const abs = Math.abs(delta);
+      tendanceOccupation = {
+        deltaAbsolu: delta,
+        formatee: `${delta >= 0 ? "+" : "-"}${abs} location${abs !== 1 ? "s" : ""} vs M-1`,
+        augmentationEstBonne: true,
+      };
+    }
+
+    // Tendance impayés (seulement si import fait ce mois)
+    if (importFaitCeMois && pointM1.attendu > 0) {
+      const delta = pointM.nombreImpayes - pointM1.nombreImpayes;
+      const abs = Math.abs(delta);
+      tendanceImpayes = {
+        deltaAbsolu: delta,
+        formatee: `${delta >= 0 ? "+" : "-"}${abs} vs M-1`,
+        augmentationEstBonne: false,
+      };
+    }
+  }
+
   return {
     aujourdHui,
     mois,
@@ -170,5 +222,8 @@ export async function getDashboardPageData(userId: number): Promise<DashboardPag
     notifications,
     rentabiliteParBien,
     lignesImpayes,
+    tendanceLoyersEncaisses,
+    tendanceOccupation,
+    tendanceImpayes,
   };
 }

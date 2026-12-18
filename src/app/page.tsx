@@ -107,6 +107,7 @@ export default async function DashboardPage({
             sousLabel={`${data.kpiOccupation.boxesLoues} / ${data.kpiOccupation.boxesTotal} boxs loués`}
             href="/biens"
             progress={data.kpiOccupation.tauxOccupation ?? 0}
+            tendance={data.tendanceOccupation ?? undefined}
           />
 
           <KPICard
@@ -123,6 +124,7 @@ export default async function DashboardPage({
                 : undefined
             }
             href="/loyers"
+            tendance={data.tendanceLoyersEncaisses ?? undefined}
           />
 
           <KPICard
@@ -137,6 +139,7 @@ export default async function DashboardPage({
             }
             href="/loyers?statut=impaye"
             accent={data.kpiImpayes !== null && data.kpiImpayes > 0 ? "danger" : data.kpiImpayes === 0 ? "succes" : undefined}
+            tendance={data.tendanceImpayes ?? undefined}
           />
 
           <KPICard
