@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getBiensPageData } from "@/lib/biens/data";
+import { PlanParkingCard } from "./_components/PlanParkingCard";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 import { AppNavWrapper } from "@/components/AppNavWrapper";
@@ -35,28 +36,53 @@ export default async function BiensPage() {
       <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">
         {biens.length === 0 ? (
           <div className="rounded-xl border border-neutral-200 bg-white px-8 py-14 text-center dark:border-neutral-800 dark:bg-neutral-900">
+            {/* Plan parking vide illustré */}
             <svg
-              className="mx-auto mb-5 h-16 w-16 opacity-25"
-              viewBox="0 0 64 64"
+              className="mx-auto mb-5"
+              width="220"
+              height="118"
+              viewBox="0 0 220 118"
               fill="none"
               aria-hidden="true"
             >
-              <rect x="4" y="28" width="56" height="30" rx="3" fill="#0047AB" />
-              <rect x="4" y="28" width="56" height="6" rx="2" fill="#0097A7" />
-              <rect x="12" y="10" width="40" height="20" rx="2" fill="#20B2AA" />
-              <rect x="20" y="4" width="24" height="12" rx="2" fill="#0047AB" opacity="0.6" />
-              <rect x="26" y="38" width="12" height="10" rx="1" fill="white" opacity="0.5" />
-              <rect x="26" y="52" width="12" height="4" rx="1" fill="white" opacity="0.4" />
+              <defs>
+                <linearGradient id="empty-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#132D5E" />
+                  <stop offset="100%" stopColor="#091C3A" />
+                </linearGradient>
+              </defs>
+              <rect width="220" height="118" rx="12" fill="url(#empty-bg)" />
+              {/* Allée */}
+              <rect y="51" width="220" height="16" fill="white" fillOpacity=".04" />
+              <line x1="8" y1="59" x2="92" y2="59" stroke="#F59E0B" strokeWidth="1" strokeDasharray="8 5" strokeOpacity=".35" />
+              <circle cx="110" cy="59" r="8" fill="#F59E0B" fillOpacity=".15" />
+              <text x="110" y="63" textAnchor="middle" fontSize="9" fontWeight="800" fill="#F59E0B" fillOpacity=".55" fontFamily="Inter, system-ui">P</text>
+              <line x1="128" y1="59" x2="212" y2="59" stroke="#F59E0B" strokeWidth="1" strokeDasharray="8 5" strokeOpacity=".35" />
+              {/* 7 cases fantômes rangée nord */}
+              {[8, 39, 70, 101, 132, 163, 182].map((x, i) => (
+                <g key={`n${i}`}>
+                  <rect x={x} y="6" width={i === 6 ? 24 : 27} height="43" rx="2.5" fill="white" fillOpacity=".04" stroke="white" strokeWidth="1" strokeOpacity=".12" strokeDasharray="4 3" />
+                  {i === 0 ? (
+                    <text x={x + 13} y="31" textAnchor="middle" fontSize="14" fill="white" fillOpacity=".18" fontFamily="Inter, system-ui">+</text>
+                  ) : (
+                    <text x={x + 13} y="31" textAnchor="middle" fontSize="6.5" fill="white" fillOpacity=".1" fontWeight="600" fontFamily="Inter, system-ui">{String(i + 1).padStart(2, "0")}</text>
+                  )}
+                </g>
+              ))}
+              {/* 7 cases fantômes rangée sud */}
+              {[8, 39, 70, 101, 132, 163, 182].map((x, i) => (
+                <rect key={`s${i}`} x={x} y="69" width={i === 6 ? 24 : 27} height="43" rx="2.5" fill="white" fillOpacity=".04" stroke="white" strokeWidth="1" strokeOpacity=".12" strokeDasharray="4 3" />
+              ))}
             </svg>
             <h2 className="mb-2 text-base font-semibold text-neutral-800 dark:text-neutral-200">
               Aucun bien enregistré
             </h2>
             <p className="mx-auto mb-6 max-w-xs text-sm text-neutral-500 dark:text-neutral-400">
-              Ajoutez votre premier entrepôt ou parking pour commencer à gérer vos boxs et locataires.
+              Ajoutez votre premier site — parking, garage ou boxs — pour commencer à gérer vos locations.
             </p>
             <Link
               href="/biens/nouveau"
-              className="inline-block rounded-md px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 transition-opacity"
+              className="inline-block rounded-md px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
               style={{ backgroundColor: "#0047AB" }}
             >
               Ajouter mon premier bien →
@@ -64,23 +90,16 @@ export default async function BiensPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {biens.map((bien) => (
-              <Link
+            {biens.map((bien, i) => (
+              <PlanParkingCard
                 key={bien.id}
-                href={`/biens/${bien.id}`}
-                className="rounded-lg border border-neutral-200 bg-white p-4 transition hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-600"
-              >
-                <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">{bien.nom}</h2>
-                <p className="mt-1 text-xs text-neutral-500">{bien.adresseComplete}</p>
-                <div className="mt-3 flex gap-2 text-xs">
-                  <span className="rounded-full bg-green-100 px-2 py-0.5 font-medium text-green-700 dark:bg-green-900/40 dark:text-green-300">
-                    {bien.nombreBoxesLoues} loués
-                  </span>
-                  <span className="rounded-full bg-neutral-200 px-2 py-0.5 font-medium text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200">
-                    {bien.nombreBoxesVacants} vacants
-                  </span>
-                </div>
-              </Link>
+                id={bien.id}
+                nom={bien.nom}
+                adresseComplete={bien.adresseComplete}
+                nombreBoxesLoues={bien.nombreBoxesLoues}
+                nombreBoxesVacants={bien.nombreBoxesVacants}
+                colorIndex={i}
+              />
             ))}
           </div>
         )}
