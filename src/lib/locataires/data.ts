@@ -24,6 +24,7 @@ export interface LocatairesFiltres {
   statut: "actif" | "archivé" | "tous";
   bienId: number | null;
   recherche: string | null;
+  tri?: "nom" | "box";
 }
 
 export interface LocatairesPageData {
@@ -59,22 +60,36 @@ export async function getLocatairesPageData(filtres: LocatairesFiltres, userId: 
     prisma.bien.findMany({ where: { statut: "actif", utilisateurId: userId }, select: { id: true, nom: true }, orderBy: { nom: "asc" } }),
   ]);
 
+  const items: LocataireListItem[] = locataires.map((locataire) => {
+    const derniereLocation = locataire.locations[0];
+    return {
+      id: locataire.id,
+      nom: locataire.nom,
+      prenom: locataire.prenom,
+      statut: locataire.statut,
+      email: locataire.email,
+      telephone: locataire.telephone,
+      bienNom: derniereLocation?.box.bien.nom ?? null,
+      boxNumero: derniereLocation?.box.numero ?? null,
+      loyerActuel: derniereLocation ? derniereLocation.loyerActuel.toNumber() : null,
+      locationActive: derniereLocation?.statut === "actif",
+    };
+  });
+
+  if (filtres.tri === "box") {
+    items.sort((a, b) => {
+      // Les locataires sans box vont à la fin
+      if (!a.bienNom && !b.bienNom) return 0;
+      if (!a.bienNom) return 1;
+      if (!b.bienNom) return -1;
+      const bienCmp = (a.bienNom ?? "").localeCompare(b.bienNom ?? "", "fr");
+      if (bienCmp !== 0) return bienCmp;
+      return (a.boxNumero ?? "").localeCompare(b.boxNumero ?? "", "fr", { numeric: true, sensitivity: "base" });
+    });
+  }
+
   return {
-    locataires: locataires.map((locataire) => {
-      const derniereLocation = locataire.locations[0];
-      return {
-        id: locataire.id,
-        nom: locataire.nom,
-        prenom: locataire.prenom,
-        statut: locataire.statut,
-        email: locataire.email,
-        telephone: locataire.telephone,
-        bienNom: derniereLocation?.box.bien.nom ?? null,
-        boxNumero: derniereLocation?.box.numero ?? null,
-        loyerActuel: derniereLocation ? derniereLocation.loyerActuel.toNumber() : null,
-        locationActive: derniereLocation?.statut === "actif",
-      };
-    }),
+    locataires: items,
     biens: biens.map((b) => ({ id: b.id, label: b.nom })),
   };
 }

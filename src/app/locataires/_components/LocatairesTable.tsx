@@ -2,7 +2,30 @@ import Link from "next/link";
 import type { LocataireListItem } from "@/lib/locataires/data";
 import { formaterMontant } from "@/lib/format";
 
-export function LocatairesTable({ locataires }: { locataires: LocataireListItem[] }) {
+function triHref(base: string, tri: "nom" | "box"): string {
+  const params = new URLSearchParams(base);
+  if (tri === "nom") params.delete("tri");
+  else params.set("tri", tri);
+  const qs = params.toString();
+  return `/locataires${qs ? `?${qs}` : ""}`;
+}
+
+interface SortIconProps { actif: boolean; }
+function SortIcon({ actif }: SortIconProps) {
+  return (
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" className={`inline-block ml-1 ${actif ? "opacity-100" : "opacity-30"}`}>
+      <path d="M5 2L8 6H2L5 2Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+interface Props {
+  locataires: LocataireListItem[];
+  triActif: "nom" | "box";
+  searchParamsBase: string;
+}
+
+export function LocatairesTable({ locataires, triActif, searchParamsBase }: Props) {
   if (locataires.length === 0) {
     return (
       <div className="rounded-lg border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900">
@@ -57,8 +80,16 @@ export function LocatairesTable({ locataires }: { locataires: LocataireListItem[
         <table className="w-full min-w-[640px] text-sm">
           <thead>
             <tr className="border-b border-neutral-200 text-left text-xs font-medium text-neutral-500 dark:border-neutral-800">
-              <th scope="col" className="px-4 py-3">Nom</th>
-              <th scope="col" className="px-4 py-3">Bien / Box</th>
+              <th scope="col" className="px-4 py-3">
+                <Link href={triHref(searchParamsBase, "nom")} className={`inline-flex items-center hover:text-neutral-800 dark:hover:text-neutral-200 ${triActif === "nom" ? "text-neutral-800 dark:text-neutral-200" : ""}`}>
+                  Nom <SortIcon actif={triActif === "nom"} />
+                </Link>
+              </th>
+              <th scope="col" className="px-4 py-3">
+                <Link href={triHref(searchParamsBase, "box")} className={`inline-flex items-center hover:text-neutral-800 dark:hover:text-neutral-200 ${triActif === "box" ? "text-neutral-800 dark:text-neutral-200" : ""}`}>
+                  Bien / Box <SortIcon actif={triActif === "box"} />
+                </Link>
+              </th>
               <th scope="col" className="px-4 py-3">Loyer</th>
               <th scope="col" className="px-4 py-3">Statut</th>
               <th scope="col" className="px-4 py-3">Contact</th>

@@ -14,6 +14,7 @@ interface SearchParams {
   statut?: string;
   bien?: string;
   q?: string;
+  tri?: string;
 }
 
 function parseId(value: string | undefined): number | null {
@@ -31,8 +32,9 @@ export default async function LocatairesPage({ searchParams }: { searchParams: P
   const statut = params.statut === "archivé" || params.statut === "tous" ? params.statut : "actif";
   const bienId = parseId(params.bien);
   const recherche = params.q?.trim() ?? "";
+  const tri = params.tri === "box" ? "box" : "nom";
 
-  const data = await getLocatairesPageData({ statut, bienId, recherche: recherche || null }, userId);
+  const data = await getLocatairesPageData({ statut, bienId, recherche: recherche || null, tri }, userId);
 
   return (
     <div className="min-h-screen bg-neutral-50 pb-16 dark:bg-neutral-950 md:pb-0">
@@ -82,7 +84,7 @@ export default async function LocatairesPage({ searchParams }: { searchParams: P
             </Link>
           </div>
         ) : (
-          <LocatairesTable locataires={data.locataires} />
+          <LocatairesTable locataires={data.locataires} triActif={tri} searchParamsBase={new URLSearchParams({ ...(statut !== "actif" ? { statut } : {}), ...(bienId ? { bien: String(bienId) } : {}), ...(recherche ? { q: recherche } : {}) }).toString()} />
         )}
       </main>
     </div>
