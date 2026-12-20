@@ -93,14 +93,11 @@ export function PlanParkingCard({ id, nom, adresseComplete, nombreBoxesLoues, no
           {/* Fond */}
           <rect width="300" height="120" fill={`url(#${bgId})`} />
 
-          {/* Allée + marqueur P (seulement si 2 rangées) */}
+          {/* Allée + ligne pointillée centrale (seulement si 2 rangées) */}
           {!singleRow && (
             <>
               <rect y={ALLEY_Y} width="300" height="18" fill="white" fillOpacity=".04" />
-              <line x1="8" y1="60" x2="130" y2="60" stroke="#F59E0B" strokeWidth="1.1" strokeDasharray="10 6" strokeOpacity=".4" />
-              <circle cx="150" cy="60" r="9" fill="#F59E0B" fillOpacity=".18" />
-              <text x="150" y="64" textAnchor="middle" fontSize="10" fontWeight="800" fill="#F59E0B" fillOpacity=".75" fontFamily="Inter, system-ui">P</text>
-              <line x1="170" y1="60" x2="292" y2="60" stroke="#F59E0B" strokeWidth="1.1" strokeDasharray="10 6" strokeOpacity=".4" />
+              <line x1="8" y1="60" x2="292" y2="60" stroke="#F59E0B" strokeWidth="1.1" strokeDasharray="10 6" strokeOpacity=".4" />
             </>
           )}
 

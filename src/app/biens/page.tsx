@@ -54,10 +54,7 @@ export default async function BiensPage() {
               <rect width="220" height="118" rx="12" fill="url(#empty-bg)" />
               {/* Allée */}
               <rect y="51" width="220" height="16" fill="white" fillOpacity=".04" />
-              <line x1="8" y1="59" x2="92" y2="59" stroke="#F59E0B" strokeWidth="1" strokeDasharray="8 5" strokeOpacity=".35" />
-              <circle cx="110" cy="59" r="8" fill="#F59E0B" fillOpacity=".15" />
-              <text x="110" y="63" textAnchor="middle" fontSize="9" fontWeight="800" fill="#F59E0B" fillOpacity=".55" fontFamily="Inter, system-ui">P</text>
-              <line x1="128" y1="59" x2="212" y2="59" stroke="#F59E0B" strokeWidth="1" strokeDasharray="8 5" strokeOpacity=".35" />
+              <line x1="8" y1="59" x2="212" y2="59" stroke="#F59E0B" strokeWidth="1" strokeDasharray="8 5" strokeOpacity=".35" />
               {/* 7 cases fantômes rangée nord */}
               {[8, 39, 70, 101, 132, 163, 182].map((x, i) => (
                 <g key={`n${i}`}>
