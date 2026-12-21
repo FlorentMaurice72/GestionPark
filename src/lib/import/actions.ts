@@ -63,27 +63,35 @@ export async function importerPaiements(input: ImporterPaiementsInput): Promise<
   // Ré-import du même mois : seuls les paiements précédemment importés
   // (source = "import_csv") pour les Locations à nouveau concernées sont
   // remplacés. Les saisies manuelles ne sont jamais touchées.
-  await prisma.$transaction([
-    prisma.paiement.deleteMany({
-      where: {
-        locationId: { in: locationIds },
-        mois,
-        annee,
-        source: "import_csv",
-      },
-    }),
-    prisma.paiement.createMany({
-      data: entrees.map((entree) => ({
-        locationId: entree.locationId,
-        mois,
-        annee,
-        montant: entree.montant,
-        datePaiement: new Date(entree.datePaiement),
-        mode: "virement",
-        source: "import_csv",
-      })),
-    }),
-  ]);
+  try {
+    await prisma.$transaction([
+      prisma.paiement.deleteMany({
+        where: {
+          locationId: { in: locationIds },
+          mois,
+          annee,
+          source: "import_csv",
+        },
+      }),
+      prisma.paiement.createMany({
+        data: entrees.map((entree) => ({
+          locationId: entree.locationId,
+          mois,
+          annee,
+          montant: entree.montant,
+          datePaiement: new Date(entree.datePaiement),
+          mode: "virement",
+          source: "import_csv",
+        })),
+      }),
+    ]);
+  } catch (err) {
+    console.error("[importerPaiements] Erreur Prisma:", err);
+    return {
+      success: false,
+      error: `Erreur base de données: ${err instanceof Error ? err.message : String(err)}`,
+    };
+  }
 
   revalidatePath("/loyers");
 
@@ -112,21 +120,26 @@ export async function enregistrerTransactionsNonIdentifiees(
   if (!session?.user?.id) return;
   const userId = parseInt(session.user.id);
 
-  await prisma.$transaction([
-    prisma.transactionNonIdentifiee.deleteMany({ where: { mois, annee, utilisateurId: userId } }),
-    ...(entrees.length > 0
-      ? [
-          prisma.transactionNonIdentifiee.createMany({
-            data: entrees.map((entree) => ({
-              libelle: entree.libelle,
-              montant: entree.montant,
-              datePaiement: new Date(entree.datePaiement),
-              mois,
-              annee,
-              utilisateurId: userId,
-            })),
-          }),
-        ]
-      : []),
-  ]);
+  try {
+    await prisma.$transaction([
+      prisma.transactionNonIdentifiee.deleteMany({ where: { mois, annee, utilisateurId: userId } }),
+      ...(entrees.length > 0
+        ? [
+            prisma.transactionNonIdentifiee.createMany({
+              data: entrees.map((entree) => ({
+                libelle: entree.libelle,
+                montant: entree.montant,
+                datePaiement: new Date(entree.datePaiement),
+                mois,
+                annee,
+                utilisateurId: userId,
+              })),
+            }),
+          ]
+        : []),
+    ]);
+  } catch (err) {
+    console.error("[enregistrerTransactionsNonIdentifiees] Erreur Prisma:", err);
+    // On ne bloque pas l'import principal pour les transactions non identifiées
+  }
 }
