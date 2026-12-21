@@ -49,14 +49,17 @@ export async function getImportPageData(userId: number): Promise<ImportPageData>
       amountColumn: p.amountColumn,
       hasHeaderRow: p.hasHeaderRow,
     })),
-    locations: locations.map((l) => ({
-      id: l.id,
-      matchingInputs: l.matchingInputs,
-      boxNumero: l.box.numero,
-      bienId: l.box.bienId,
-      bienNom: l.box.bien.nom,
-      locataireNom: l.locataire.nom,
-      locatairePrenom: l.locataire.prenom,
-    })),
+    locations: locations.flatMap((l) => {
+      if (!l.locataire) return [];
+      return [{
+        id: l.id,
+        matchingInputs: l.matchingInputs,
+        boxNumero: l.box.numero,
+        bienId: l.box.bienId,
+        bienNom: l.box.bien.nom,
+        locataireNom: l.locataire.nom,
+        locatairePrenom: l.locataire.prenom,
+      }];
+    }),
   };
 }
