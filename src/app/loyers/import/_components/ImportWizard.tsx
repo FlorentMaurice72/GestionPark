@@ -214,11 +214,21 @@ export function ImportWizard({ presets: presetsProp, locations }: Props) {
           await modifierMatchingInputs(locationId, tous);
         }
 
+        const locationIdsAvecPaiement = new Set(entrees.map((e) => e.locationId));
+        const sansPaiement = locations
+          .filter((l) => !locationIdsAvecPaiement.has(l.id))
+          .map((l) => ({
+            label: `${l.locatairePrenom} ${l.locataireNom}`,
+            bienNom: l.bienNom,
+            boxNumero: l.boxNumero,
+          }));
+
         if (annule) return;
         setResultat({
           total: entrees.length,
           parBien: Array.from(compteParBien.entries()).map(([label, count]) => ({ label, count })),
           nonIdentifies: nonIdentifiees.length,
+          sansPaiement,
         });
         setEnCoursImport(false);
         setEtape("termine");

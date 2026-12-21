@@ -12,7 +12,7 @@ interface Props {
   sousLabel?: string;
   href: string;
   progress?: number; // 0..1
-  accent?: "danger" | "succes";
+  accent?: "danger" | "succes" | "avertissement";
   indisponible?: { message: string; hrefAction: string; labelAction: string };
   tendance?: Tendance;
 }
@@ -39,7 +39,9 @@ export function KPICard({ label, valeur, sousLabel, href, progress, accent, indi
       ? "text-red-700 dark:text-red-400"
       : accent === "succes"
         ? "text-green-700 dark:text-green-400"
-        : "text-neutral-900 dark:text-neutral-100";
+        : accent === "avertissement"
+          ? "text-amber-700 dark:text-amber-400"
+          : "text-neutral-900 dark:text-neutral-100";
 
   const barreClasse =
     progress !== undefined

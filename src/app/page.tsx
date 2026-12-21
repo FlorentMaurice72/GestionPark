@@ -131,14 +131,26 @@ export default async function DashboardPage({
             label="Impayés"
             valeur={data.kpiImpayes !== null ? String(data.kpiImpayes) : "—"}
             sousLabel={
-              data.kpiAttendu !== null && data.kpiLoyersEncaisses !== null && data.kpiAttendu > data.kpiLoyersEncaisses
-                ? `−${formaterMontant(data.kpiAttendu - data.kpiLoyersEncaisses)} restants`
-                : data.kpiImpayes === 0
-                  ? "Tout encaissé ✓"
+              data.kpiImpayes !== null && data.kpiImpayes > 0
+                ? data.kpiAttendu !== null && data.kpiLoyersEncaisses !== null && data.kpiAttendu > data.kpiLoyersEncaisses
+                  ? `−${formaterMontant(data.kpiAttendu - data.kpiLoyersEncaisses)} restants`
                   : undefined
+                : data.kpiImpayes === 0 && data.kpiSansPaiement !== null && data.kpiSansPaiement > 0
+                  ? `${data.kpiSansPaiement} sans paiement ce mois`
+                  : data.kpiImpayes === 0
+                    ? "Tout encaissé ✓"
+                    : undefined
             }
             href="/loyers?statut=impaye"
-            accent={data.kpiImpayes !== null && data.kpiImpayes > 0 ? "danger" : data.kpiImpayes === 0 ? "succes" : undefined}
+            accent={
+              data.kpiImpayes !== null && data.kpiImpayes > 0
+                ? "danger"
+                : data.kpiImpayes === 0 && data.kpiSansPaiement !== null && data.kpiSansPaiement > 0
+                  ? "avertissement"
+                  : data.kpiImpayes === 0
+                    ? "succes"
+                    : undefined
+            }
             tendance={data.tendanceImpayes ?? undefined}
           />
 

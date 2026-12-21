@@ -4,6 +4,7 @@ export interface ResultatImportAffichage {
   total: number;
   parBien: { label: string; count: number }[];
   nonIdentifies: number;
+  sansPaiement: { label: string; bienNom: string; boxNumero: string }[];
 }
 
 interface Props {
@@ -25,6 +26,20 @@ export function EtapeTermine({ resultat, onNouvelImport }: Props) {
           {resultat.nonIdentifies} transaction{resultat.nonIdentifies > 1 ? "s" : ""} non identifiée
           {resultat.nonIdentifies > 1 ? "s" : ""}, laissée{resultat.nonIdentifies > 1 ? "s" : ""} de côté.
         </p>
+      )}
+      {resultat.sansPaiement.length > 0 && (
+        <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-left dark:border-amber-900 dark:bg-amber-950/40">
+          <p className="text-sm font-medium text-amber-800 dark:text-amber-200">
+            {resultat.sansPaiement.length} locataire{resultat.sansPaiement.length > 1 ? "s" : ""} sans paiement ce mois :
+          </p>
+          <ul className="mt-2 space-y-1">
+            {resultat.sansPaiement.map((l) => (
+              <li key={`${l.bienNom}-${l.boxNumero}`} className="text-sm text-amber-700 dark:text-amber-300">
+                {l.label} — {l.bienNom} box {l.boxNumero}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       <div className="mt-6 flex justify-center gap-3">

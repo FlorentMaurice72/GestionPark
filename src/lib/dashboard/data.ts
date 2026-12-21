@@ -51,6 +51,7 @@ export interface DashboardPageData {
   kpiLoyersEncaisses: number | null;
   kpiAttendu: number | null;
   kpiImpayes: number | null;
+  kpiSansPaiement: number | null;
   kpiLocatairesActifs: number;
   dernierImport: DernierImport | null;
   nombreNonIdentifiees: number;
@@ -215,6 +216,7 @@ export async function getDashboardPageData(userId: number): Promise<DashboardPag
     kpiLoyersEncaisses: importFaitCeMois ? loyersDuMois.indicateurs.encaisse : null,
     kpiAttendu: importFaitCeMois ? loyersDuMois.indicateurs.attendu : null,
     kpiImpayes: importFaitCeMois ? loyersDuMois.indicateurs.nombreImpayes : null,
+    kpiSansPaiement: importFaitCeMois ? loyersDuMois.indicateurs.sansPaiementCeMois : null,
     kpiLocatairesActifs,
     dernierImport,
     nombreNonIdentifiees,

@@ -28,6 +28,7 @@ export interface Indicateurs {
   attendu: number;
   tauxRecouvrement: number | null;
   nombreImpayes: number;
+  sansPaiementCeMois: number;
 }
 
 export interface OptionSimple {
@@ -167,11 +168,14 @@ export async function getLoyersPageData(filtres: LoyersFiltres, userId: number):
     (l) => l.statut === "impaye" || l.statut === "impaye_partiel",
   ).length;
 
+  const sansPaiementCeMois = toutesLesLignes.filter((l) => l.montantRecu === 0).length;
+
   const indicateurs: Indicateurs = {
     encaisse,
     attendu,
     tauxRecouvrement: attendu > 0 ? encaisse / attendu : null,
     nombreImpayes,
+    sansPaiementCeMois,
   };
 
   const locatairesDisponibles = uniqueOptions(
