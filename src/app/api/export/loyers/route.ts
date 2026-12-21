@@ -97,13 +97,23 @@ export async function GET(req: Request) {
       : currentMonth;
     const lastMonth = Math.min(rawLastMonth, currentMonth);
 
-    const paiementByMois = new Map(loc.paiements.map((p) => [p.mois, p]));
+    const paiementByMois = new Map<number, { montant: number; datePaiement: Date; mode: string }>();
+    for (const p of loc.paiements) {
+      const existing = paiementByMois.get(p.mois);
+      if (existing) {
+        existing.montant += p.montant.toNumber();
+        if (p.datePaiement > existing.datePaiement) existing.datePaiement = p.datePaiement;
+        if (existing.mode !== p.mode) existing.mode = "multiple";
+      } else {
+        paiementByMois.set(p.mois, { montant: p.montant.toNumber(), datePaiement: p.datePaiement, mode: p.mode });
+      }
+    }
     const loyerActuel = loc.loyerActuel.toNumber();
     const locataireLabel = `${loc.locataire.prenom} ${loc.locataire.nom}`;
 
     for (let mois = firstMonth; mois <= lastMonth; mois++) {
       const paiement = paiementByMois.get(mois);
-      const montantRecu = paiement ? paiement.montant.toNumber() : 0;
+      const montantRecu = paiement ? paiement.montant : 0;
       const solde = loyerActuel - montantRecu;
 
       let statut: string;
@@ -126,7 +136,9 @@ export async function GET(req: Request) {
         : "";
 
       const modeLabel = paiement
-        ? (MODE_LABELS[paiement.mode] ?? paiement.mode)
+        ? paiement.mode === "multiple"
+          ? "Multiple"
+          : (MODE_LABELS[paiement.mode] ?? paiement.mode)
         : "";
 
       sumDu += loyerActuel;
