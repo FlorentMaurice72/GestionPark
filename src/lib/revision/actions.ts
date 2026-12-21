@@ -63,14 +63,15 @@ export async function appliquerToutesRevisions(locationIds: number[]): Promise<R
 
   const allIndices = await getAllIndicesFromDB();
 
+  const toutesLesLocations = await prisma.location.findMany({
+    where: { id: { in: locationIds }, statut: "actif", box: { bien: { utilisateurId: userId } } },
+    select: { id: true, loyerActuel: true, indiceRevision: true, dateRevisionIRL: true },
+  });
+
   // Collecter tous les calculs avant d'écrire en base
   const updates: Array<{ id: number; loyerActuel: number; dateRevisionIRL: Date }> = [];
 
-  for (const id of locationIds) {
-    const location = await prisma.location.findFirst({
-      where: { id, statut: "actif", box: { bien: { utilisateurId: userId } } },
-      select: { id: true, loyerActuel: true, indiceRevision: true, dateRevisionIRL: true },
-    });
+  for (const location of toutesLesLocations) {
     if (!location?.dateRevisionIRL) continue;
     if (!["IRL", "ICC"].includes(location.indiceRevision ?? "")) continue;
 
@@ -85,7 +86,7 @@ export async function appliquerToutesRevisions(locationIds: number[]): Promise<R
 
     const nouvelleDate = new Date(location.dateRevisionIRL);
     nouvelleDate.setFullYear(nouvelleDate.getFullYear() + 1);
-    updates.push({ id, loyerActuel: calcul.loyerRevise, dateRevisionIRL: nouvelleDate });
+    updates.push({ id: location.id, loyerActuel: calcul.loyerRevise, dateRevisionIRL: nouvelleDate });
   }
 
   if (updates.length === 0) return { success: true, applied: 0 };

@@ -159,7 +159,7 @@ export async function genererDemandeConge(_prevState: ActionState, formData: For
   if (!Number.isInteger(locataireId) || locataireId <= 0) {
     return { success: false, error: "Locataire invalide." };
   }
-  if (typeof dateFin !== "string" || !dateFin) {
+  if (typeof dateFin !== "string" || !dateFin || isNaN(new Date(dateFin).getTime())) {
     return { success: false, error: "Date de fin invalide." };
   }
 
