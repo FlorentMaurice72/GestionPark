@@ -171,10 +171,14 @@ function ClassificationRow({
   tx,
   locations,
   onDone,
+  checked,
+  onToggle,
 }: {
   tx: TransactionNonIdentifiee;
   locations: Location[];
   onDone: (id: number) => void;
+  checked: boolean;
+  onToggle: () => void;
 }) {
   const [locationId, setLocationId] = useState<string>("");
   const [loading, setLoading] = useState(false);
@@ -209,8 +213,16 @@ function ClassificationRow({
   }
 
   return (
-    <tr className="border-t border-neutral-100">
-      <td className="py-3 pl-4 pr-3 text-sm text-neutral-500 whitespace-nowrap">{formatDate(tx.datePaiement)}</td>
+    <tr className={`border-t border-neutral-100 ${checked ? "bg-amber-50 dark:bg-amber-950/20" : ""}`}>
+      <td className="py-3 pl-4 pr-2">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={onToggle}
+          className="h-4 w-4 cursor-pointer rounded border-neutral-300 accent-amber-600"
+        />
+      </td>
+      <td className="py-3 pr-3 text-sm text-neutral-500 whitespace-nowrap">{formatDate(tx.datePaiement)}</td>
       <td className="py-3 px-3 text-sm font-semibold text-green-700 whitespace-nowrap">+{formatMontant(tx.montant)}</td>
       <td className="py-3 px-3 text-sm text-neutral-700 max-w-xs truncate">{tx.libelle}</td>
       <td className="py-3 px-3 text-sm text-neutral-500 whitespace-nowrap">
@@ -416,6 +428,16 @@ export function BanqueClient({
   const [syncMsg, setSyncMsg] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<number | null>(null);
   const [conns, setConns] = useState(connections);
+  const [niFiltre, setNiFiltre] = useState("");
+  const [niSelected, setNiSelected] = useState<Set<number>>(new Set());
+  const [bulkLoading, setBulkLoading] = useState(false);
+
+  const niFiltrees = niList.filter((tx) =>
+    tx.libelle.toLowerCase().includes(niFiltre.toLowerCase()),
+  );
+  const nbSelected = [...niSelected].filter((id) => niList.some((t) => t.id === id)).length;
+  const allFiltreesSelected =
+    niFiltrees.length > 0 && niFiltrees.every((tx) => niSelected.has(tx.id));
 
   function removeTx(id: number) {
     setTxList((prev) => prev.filter((t) => t.id !== id));
@@ -423,6 +445,51 @@ export function BanqueClient({
 
   function removeNi(id: number) {
     setNiList((prev) => prev.filter((t) => t.id !== id));
+    setNiSelected((prev) => { const n = new Set(prev); n.delete(id); return n; });
+  }
+
+  function toggleNi(id: number) {
+    setNiSelected((prev) => {
+      const n = new Set(prev);
+      if (n.has(id)) n.delete(id); else n.add(id);
+      return n;
+    });
+  }
+
+  function toggleAllFiltrees() {
+    if (allFiltreesSelected) {
+      setNiSelected((prev) => {
+        const n = new Set(prev);
+        niFiltrees.forEach((tx) => n.delete(tx.id));
+        return n;
+      });
+    } else {
+      setNiSelected((prev) => {
+        const n = new Set(prev);
+        niFiltrees.forEach((tx) => n.add(tx.id));
+        return n;
+      });
+    }
+  }
+
+  async function ignorerSelection() {
+    const ids = [...niSelected].filter((id) => niList.some((t) => t.id === id));
+    if (ids.length === 0) return;
+    setBulkLoading(true);
+    try {
+      await Promise.all(
+        ids.map((id) =>
+          fetch("/api/import/classifier", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ transactionId: id, type: "ignore" }),
+          }),
+        ),
+      );
+      ids.forEach(removeNi);
+    } finally {
+      setBulkLoading(false);
+    }
   }
 
   async function syncConnection(connectionId: number) {
@@ -636,22 +703,53 @@ export function BanqueClient({
           className="mt-6 rounded-xl border border-amber-200 bg-white dark:border-amber-800 dark:bg-neutral-900"
         >
           <div className="border-b border-amber-100 px-5 py-4 dark:border-amber-900/50">
-            <h2 className="font-semibold text-neutral-900 dark:text-neutral-100">
-              Transactions non identifiées — import CSV
-              <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-900 dark:text-amber-300">
-                {niList.length}
-              </span>
-            </h2>
-            <p className="mt-0.5 text-xs text-neutral-500">
-              Ces virements importés par CSV n'ont pas pu être associés automatiquement.
-              Associez-les à une location ou ignorez-les.
-            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h2 className="font-semibold text-neutral-900 dark:text-neutral-100">
+                  Transactions non identifiées — import CSV
+                  <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-900 dark:text-amber-300">
+                    {niList.length}
+                  </span>
+                </h2>
+                <p className="mt-0.5 text-xs text-neutral-500">
+                  Ces virements importés par CSV n'ont pas pu être associés automatiquement.
+                  Associez-les à une location ou ignorez-les.
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <input
+                  type="text"
+                  value={niFiltre}
+                  onChange={(e) => setNiFiltre(e.target.value)}
+                  placeholder="Filtrer par libellé…"
+                  className="w-48 rounded-md border border-neutral-200 px-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-amber-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100"
+                />
+                {nbSelected > 0 && (
+                  <button
+                    onClick={ignorerSelection}
+                    disabled={bulkLoading}
+                    className="rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-100 disabled:opacity-50 dark:border-red-800 dark:bg-red-950 dark:text-red-400"
+                  >
+                    {bulkLoading ? "…" : `Ignorer la sélection (${nbSelected})`}
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px]">
               <thead className="bg-neutral-50 dark:bg-neutral-800/50">
                 <tr>
-                  <th className="py-2.5 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Date</th>
+                  <th className="py-2.5 pl-4 pr-2">
+                    <input
+                      type="checkbox"
+                      checked={allFiltreesSelected}
+                      onChange={toggleAllFiltrees}
+                      className="h-4 w-4 cursor-pointer rounded border-neutral-300 accent-amber-600"
+                      title={allFiltreesSelected ? "Tout décocher" : "Tout cocher"}
+                    />
+                  </th>
+                  <th className="py-2.5 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Date</th>
                   <th className="py-2.5 px-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Montant</th>
                   <th className="py-2.5 px-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Libellé</th>
                   <th className="py-2.5 px-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-400">Période</th>
@@ -659,14 +757,24 @@ export function BanqueClient({
                 </tr>
               </thead>
               <tbody>
-                {niList.map((tx) => (
-                  <ClassificationRow
-                    key={tx.id}
-                    tx={tx}
-                    locations={locations}
-                    onDone={removeNi}
-                  />
-                ))}
+                {niFiltrees.length === 0 && niFiltre ? (
+                  <tr>
+                    <td colSpan={6} className="py-8 text-center text-sm text-neutral-400">
+                      Aucune transaction ne correspond à « {niFiltre} »
+                    </td>
+                  </tr>
+                ) : (
+                  niFiltrees.map((tx) => (
+                    <ClassificationRow
+                      key={tx.id}
+                      tx={tx}
+                      locations={locations}
+                      onDone={removeNi}
+                      checked={niSelected.has(tx.id)}
+                      onToggle={() => toggleNi(tx.id)}
+                    />
+                  ))
+                )}
               </tbody>
             </table>
           </div>
