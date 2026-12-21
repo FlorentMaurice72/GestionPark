@@ -141,7 +141,11 @@ export default async function DashboardPage({
                     ? "Tout encaissé ✓"
                     : undefined
             }
-            href="/loyers?statut=impaye"
+            href={
+              data.kpiImpayes === 0 && data.kpiSansPaiement !== null && data.kpiSansPaiement > 0
+                ? "/alertes"
+                : "/loyers?statut=impaye"
+            }
             accent={
               data.kpiImpayes !== null && data.kpiImpayes > 0
                 ? "danger"
