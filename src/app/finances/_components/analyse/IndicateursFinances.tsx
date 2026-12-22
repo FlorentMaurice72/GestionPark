@@ -38,14 +38,16 @@ function GroupeIndicateurs({ titre, indicateurs }: { titre: string; indicateurs:
 export function IndicateursFinances({
   indicateursMois,
   indicateursAnnee,
+  periode,
 }: {
   indicateursMois: IndicateursPeriode;
   indicateursAnnee: IndicateursPeriode;
+  periode: "mois" | "annee";
 }) {
   return (
-    <div className="flex flex-col gap-4">
-      <GroupeIndicateurs titre="Ce mois-ci" indicateurs={indicateursMois} />
-      <GroupeIndicateurs titre="Cette année" indicateurs={indicateursAnnee} />
-    </div>
+    <GroupeIndicateurs
+      titre={periode === "mois" ? "Ce mois-ci" : "Cette année"}
+      indicateurs={periode === "mois" ? indicateursMois : indicateursAnnee}
+    />
   );
 }

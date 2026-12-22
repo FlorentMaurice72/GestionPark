@@ -16,6 +16,7 @@ interface SearchParams {
   mois?: string;
   annee?: string;
   bien?: string;
+  periode?: string;
   locataire?: string;
   categorie?: string;
 }
@@ -34,7 +35,8 @@ export default async function FinancesPage({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const today = new Date();
 
-  const vue = params.vue === "documents" ? "documents" : "analyse";
+  const vue     = params.vue === "documents" ? "documents" : "analyse";
+  const periode = params.periode === "annee" ? "annee" : "mois";
   const mois = (() => {
     const parsed = Number(params.mois);
     return Number.isInteger(parsed) && parsed >= 1 && parsed <= 12 ? parsed : today.getUTCMonth() + 1;
@@ -57,7 +59,7 @@ export default async function FinancesPage({ searchParams }: { searchParams: Pro
         <OngletsFinances vue={vue} />
 
         {vue === "analyse" ? (
-          <AnalyseFinancierePane mois={mois} annee={annee} bienId={bienId} userId={userId} />
+          <AnalyseFinancierePane mois={mois} annee={annee} bienId={bienId} userId={userId} periode={periode} />
         ) : (
           <DocumentsFacturesPane
             categorie={params.categorie ?? null}
@@ -74,9 +76,9 @@ export default async function FinancesPage({ searchParams }: { searchParams: Pro
   );
 }
 
-async function AnalyseFinancierePane({ mois, annee, bienId, userId }: { mois: number; annee: number; bienId: number | null; userId: number }) {
+async function AnalyseFinancierePane({ mois, annee, bienId, userId, periode }: { mois: number; annee: number; bienId: number | null; userId: number; periode: "mois" | "annee" }) {
   const data = await getFinancesPageData({ mois, annee, bienId }, userId);
-  return <AnalyseFinanciere data={data} mois={mois} annee={annee} bienId={bienId} />;
+  return <AnalyseFinanciere data={data} mois={mois} annee={annee} bienId={bienId} periode={periode} />;
 }
 
 async function DocumentsFacturesPane({

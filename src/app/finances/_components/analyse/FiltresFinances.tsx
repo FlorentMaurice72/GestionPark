@@ -9,9 +9,10 @@ interface Props {
   bienId: number | null;
   mois: number;
   annee: number;
+  periode: "mois" | "annee";
 }
 
-export function FiltresFinances({ biens, bienId, mois, annee }: Props) {
+export function FiltresFinances({ biens, bienId, mois, annee, periode }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -41,6 +42,26 @@ export function FiltresFinances({ biens, bienId, mois, annee }: Props) {
   return (
     <div className="flex flex-wrap items-end gap-4 rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
       <div>
+        <label className="mb-1 block text-xs font-medium text-neutral-500">Vue</label>
+        <div className="flex overflow-hidden rounded-md border border-neutral-300 text-sm dark:border-neutral-700">
+          <button
+            type="button"
+            onClick={() => navigate({ periode: "mois" })}
+            className={`px-3 py-1.5 ${periode === "mois" ? "bg-neutral-900 font-semibold text-white dark:bg-neutral-100 dark:text-neutral-900" : "bg-white text-neutral-600 hover:bg-neutral-50 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"}`}
+          >
+            Mois
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate({ periode: "annee" })}
+            className={`border-l border-neutral-300 px-3 py-1.5 dark:border-neutral-700 ${periode === "annee" ? "bg-neutral-900 font-semibold text-white dark:bg-neutral-100 dark:text-neutral-900" : "bg-white text-neutral-600 hover:bg-neutral-50 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"}`}
+          >
+            Année
+          </button>
+        </div>
+      </div>
+
+      <div>
         <label className="mb-1 block text-xs font-medium text-neutral-500">Bien</label>
         <select
           value={bienId ?? "all"}
@@ -56,30 +77,32 @@ export function FiltresFinances({ biens, bienId, mois, annee }: Props) {
         </select>
       </div>
 
-      <div>
-        <label className="mb-1 block text-xs font-medium text-neutral-500">Période</label>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={allerMoisPrecedent}
-            aria-label="Mois précédent"
-            className="rounded-md border border-neutral-300 px-2 py-1.5 text-sm hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
-          >
-            ←
-          </button>
-          <span className="min-w-[9rem] text-center text-sm font-medium">
-            {NOMS_MOIS[mois - 1]} {annee}
-          </span>
-          <button
-            type="button"
-            onClick={allerMoisSuivant}
-            aria-label="Mois suivant"
-            className="rounded-md border border-neutral-300 px-2 py-1.5 text-sm hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
-          >
-            →
-          </button>
+      {periode === "mois" && (
+        <div>
+          <label className="mb-1 block text-xs font-medium text-neutral-500">Période</label>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={allerMoisPrecedent}
+              aria-label="Mois précédent"
+              className="rounded-md border border-neutral-300 px-2 py-1.5 text-sm hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            >
+              ←
+            </button>
+            <span className="min-w-[9rem] text-center text-sm font-medium">
+              {NOMS_MOIS[mois - 1]} {annee}
+            </span>
+            <button
+              type="button"
+              onClick={allerMoisSuivant}
+              aria-label="Mois suivant"
+              className="rounded-md border border-neutral-300 px-2 py-1.5 text-sm hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            >
+              →
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

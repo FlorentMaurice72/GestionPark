@@ -11,14 +11,15 @@ interface Props {
   mois: number;
   annee: number;
   bienId: number | null;
+  periode: "mois" | "annee";
 }
 
-export function AnalyseFinanciere({ data, mois, annee, bienId }: Props) {
+export function AnalyseFinanciere({ data, mois, annee, bienId, periode }: Props) {
   return (
     <div className="flex flex-col gap-6">
-      <FiltresFinances biens={data.biens} bienId={bienId} mois={mois} annee={annee} />
+      <FiltresFinances biens={data.biens} bienId={bienId} mois={mois} annee={annee} periode={periode} />
 
-      <IndicateursFinances indicateursMois={data.indicateursMois} indicateursAnnee={data.indicateursAnnee} />
+      <IndicateursFinances indicateursMois={data.indicateursMois} indicateursAnnee={data.indicateursAnnee} periode={periode} />
 
       <div>
         <h2 className="mb-3 text-sm font-semibold text-neutral-900 dark:text-neutral-100">Détail par bien</h2>
