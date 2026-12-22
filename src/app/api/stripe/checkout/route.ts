@@ -5,10 +5,12 @@ import { stripe } from "@/lib/stripe";
 import { headers } from "next/headers";
 
 const PRICE_IDS: Record<string, string | undefined> = {
-  "essentiel-mensuel": process.env.STRIPE_PRICE_ID_ESSENTIEL_MONTHLY,
-  "essentiel-annuel":  process.env.STRIPE_PRICE_ID_ESSENTIEL_ANNUAL,
-  "pro-mensuel":       process.env.STRIPE_PRICE_ID_PRO_MONTHLY,
-  "pro-annuel":        process.env.STRIPE_PRICE_ID_PRO_ANNUAL,
+  "essentiel-mensuel":  process.env.STRIPE_PRICE_ID_ESSENTIEL_MONTHLY,
+  "essentiel-annuel":   process.env.STRIPE_PRICE_ID_ESSENTIEL_ANNUAL,
+  "pro-mensuel":        process.env.STRIPE_PRICE_ID_PRO_MONTHLY,
+  "pro-annuel":         process.env.STRIPE_PRICE_ID_PRO_ANNUAL,
+  "fondateur-mensuel":  process.env.STRIPE_PRICE_ID_FONDATEURS_MONTHLY,
+  "fondateur-annuel":   process.env.STRIPE_PRICE_ID_FONDATEURS_ANNUAL,
 };
 
 export async function POST(req: Request) {

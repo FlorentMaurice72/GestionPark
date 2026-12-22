@@ -356,7 +356,7 @@ export function LandingPage() {
               </span>
 
               <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.25rem] mb-6">
-                Votre parc de box.{" "}
+                Votre parc de boxs.{" "}
                 <span className="text-canard">Enfin sous contrôle.</span>
               </h1>
 
@@ -675,8 +675,8 @@ export function LandingPage() {
             En échange de vos retours pour améliorer l'application avec vous.
           </p>
           <div className="inline-block rounded-2xl border-2 border-amber-300 bg-white px-10 py-8 shadow-sm mb-8">
-            <p className="text-5xl font-bold text-amber-800 mb-1">24,90 €<span className="text-xl font-normal text-amber-600">/mois</span></p>
-            <p className="text-amber-600 text-sm">ou 249 €/an — tarif garanti 12 mois</p>
+            <p className="text-5xl font-bold text-amber-800 mb-1">18,50 €<span className="text-xl font-normal text-amber-600">/mois</span></p>
+            <p className="text-amber-600 text-sm">ou 185 €/an · <strong>−25 % vs Pro</strong> · tarif garanti 24 mois</p>
             <ul className="mt-6 space-y-2 text-sm text-amber-800 text-left">
               {["Boxs illimités","Toutes les fonctionnalités Pro","Relances email automatiques","Export comptable complet","Accès prioritaire aux nouvelles fonctionnalités","Support direct fondateurs"].map(f => (
                 <li key={f} className="flex items-center gap-2">

@@ -28,21 +28,24 @@ import { ToastProvider } from "@/components/Toast";
 import { SpotlightTour } from "./_components/SpotlightTour";
 import { TourResumeBar } from "./_components/TourResumeBar";
 
-const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "GestionPark — Application de gestion de boxs de stockage",
+    default: "GestionPark — Gestion locative de boxs, garages et parkings",
     template: "%s | GestionPark",
   },
   description:
-    "GestionPark simplifie la gestion locative de vos boxs de stockage : suivi des paiements, import CSV bancaire, relances automatiques, quittances PDF et tableau de bord multi-biens.",
+    "Logiciel de gestion locative pour boxs, garages et parkings : suivi des loyers, relances et quittances automatiques. Essai gratuit 30 jours sans CB.",
   keywords: [
     "gestion box stockage",
     "application gestion box",
     "gestion locative box",
-    "application garde-meuble",
+    "gestion garage",
+    "gestion parking",
+    "gestion locative garage",
+    "gestion locative parking",
     "suivi loyers box",
     "import csv bancaire",
     "quittance box stockage",
@@ -54,15 +57,15 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: SITE_URL,
     siteName: "GestionPark",
-    title: "GestionPark — Gérez vos boxs de stockage en toute autonomie",
+    title: "GestionPark — Gestion locative de boxs, garages et parkings",
     description:
-      "Suivi des locations, paiements et locataires depuis un seul tableau de bord. Sans agence, sans Excel.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GestionPark — Application de gestion de boxs de stockage" }],
+      "Boxs, garages, parkings : loyers, locataires et relances depuis un seul tableau de bord. Sans agence, sans Excel.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GestionPark — Gestion locative de boxs, garages et parkings" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GestionPark — Application de gestion de boxs de stockage",
-    description: "Suivi des loyers, import CSV bancaire, relances automatiques. Essai gratuit 30 jours.",
+    title: "GestionPark — Gestion locative de boxs, garages et parkings",
+    description: "Boxs, garages, parkings : loyers, locataires et relances depuis un seul tableau de bord. Sans agence, sans Excel.",
     images: ["/opengraph-image"],
   },
   robots: {
