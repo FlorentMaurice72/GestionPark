@@ -669,7 +669,7 @@ export function LandingPage() {
             Rejoignez les premiers utilisateurs de GestionPark
           </h2>
           <p className="text-amber-800 mb-2 text-lg">
-            Accédez à toutes les fonctionnalités Pro au tarif garanti pendant 12 mois.
+            Accédez à toutes les fonctionnalités Pro au tarif garanti pendant 24 mois.
           </p>
           <p className="text-amber-700 mb-8 text-sm">
             En échange de vos retours pour améliorer l'application avec vous.

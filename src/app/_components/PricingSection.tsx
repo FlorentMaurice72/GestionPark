@@ -8,7 +8,7 @@ const PLANS = [
     id: "essentiel",
     nom: "Essentiel",
     desc: "L'essentiel pour gérer vos boxs au quotidien.",
-    prixMensuel: 12,
+    prixMensuel: 9.9,
     prixAnnuel: 99,
     features: [
       "Jusqu'à 30 boxs, places, garages",

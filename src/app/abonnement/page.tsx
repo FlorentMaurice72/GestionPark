@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-type Plan = "essentiel" | "pro";
+type Plan = "essentiel" | "pro" | "fondateur";
 type Periode = "mensuel" | "annuel";
 
 const PLANS = {
@@ -12,7 +12,7 @@ const PLANS = {
     prixMensuel: 9.9,
     prixAnnuel: 99,
     features: [
-      "Jusqu'à 30 boxes",
+      "Jusqu'à 30 boxs",
       "Suivi des paiements",
       "Quittances automatiques",
       "Dossiers locataires",
@@ -31,6 +31,18 @@ const PLANS = {
       "Support prioritaire",
     ],
   },
+  fondateur: {
+    nom: "Fondateurs",
+    prixMensuel: 18.5,
+    prixAnnuel: 185,
+    features: [
+      "Boxs illimités",
+      "Toutes les fonctionnalités Pro",
+      "Tarif garanti 24 mois",
+      "Accès prioritaire aux nouvelles fonctionnalités",
+      "Support direct fondateurs",
+    ],
+  },
 };
 
 export default function AbonnementPage() {
@@ -44,7 +56,7 @@ export default function AbonnementPage() {
     if (params.get("success") === "1") setMsg("Abonnement activé. Bienvenue !");
     if (params.get("canceled") === "1") setMsg("Paiement annulé.");
     const p = params.get("plan");
-    if (p === "essentiel" || p === "pro") setPlan(p);
+    if (p === "essentiel" || p === "pro" || p === "fondateur") setPlan(p);
     const per = params.get("periode");
     if (per === "mensuel") setPeriode("mensuel");
   }, []);
@@ -141,7 +153,7 @@ export default function AbonnementPage() {
         </div>
 
         {/* Cartes formules */}
-        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {(Object.entries(PLANS) as [Plan, typeof PLANS[Plan]][]).map(([id, p]) => {
             const prixCarte = periode === "annuel" ? p.prixAnnuel : p.prixMensuel;
             const selected = plan === id;
