@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PricingSection } from "@/app/_components/PricingSection";
 
-const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
 
 export const metadata: Metadata = {
   title: "Tarifs — GestionPark",

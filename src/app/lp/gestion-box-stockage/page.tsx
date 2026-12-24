@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
 
 export const metadata: Metadata = {
   title: "Application de gestion de boxs de stockage — GestionPark",

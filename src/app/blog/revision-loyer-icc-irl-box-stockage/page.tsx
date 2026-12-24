@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 
-const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
 const SLUG = "revision-loyer-icc-irl-box-stockage";
 
 export const metadata: Metadata = {

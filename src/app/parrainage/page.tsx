@@ -20,7 +20,7 @@ export default async function ParrainagePage() {
     });
     referralCode = admin?.referralCode ?? null;
   }
-  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
   const lienParrainage = referralCode ? `${siteUrl}/signup?ref=${referralCode}` : null;
 
   return (

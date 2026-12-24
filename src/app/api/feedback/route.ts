@@ -11,11 +11,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
   }
 
+  const TYPES_AUTORISES = ["bug", "suggestion", "question", "autre"];
+
   const body = await req.json() as { type?: string; message?: string };
   const { type, message } = body;
 
-  if (!message || message.trim().length < 5) {
-    return NextResponse.json({ error: "Message trop court" }, { status: 400 });
+  if (!message || message.trim().length < 5 || message.trim().length > 2000) {
+    return NextResponse.json({ error: "Message invalide (5–2000 caractères)" }, { status: 400 });
   }
 
   if (!process.env.RESEND_API_KEY) {
@@ -24,7 +26,7 @@ export async function POST(req: Request) {
 
   const resend = new Resend(process.env.RESEND_API_KEY);
   const userEmail = session.user.email ?? "inconnu";
-  const typeLabel = type ?? "Autre";
+  const typeLabel = TYPES_AUTORISES.includes(type ?? "") ? type! : "Autre";
 
   await resend.emails.send({
     from: EMAIL_FROM,

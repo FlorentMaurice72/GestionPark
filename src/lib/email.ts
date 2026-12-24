@@ -65,7 +65,7 @@ export async function envoyerEmailBienvenue(destinataire: string): Promise<void>
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) return; /* non-bloquant si pas configuré */
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
   await resend.emails.send({
     from: EMAIL_FROM,
     to: destinataire,
@@ -182,7 +182,7 @@ export async function envoyerEmailRappelEssai(
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) return;
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
   const j = opts.joursRestants;
   await resend.emails.send({
     from: EMAIL_FROM,
@@ -284,7 +284,7 @@ export async function envoyerEmailBailSigne(
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) return;
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const siteUrl = opts.siteUrl ?? process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+  const siteUrl = opts.siteUrl ?? process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
   const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#F4F8FF;font-family:Arial,sans-serif">
@@ -341,7 +341,7 @@ export async function envoyerEmailPaiementEchoue(destinataire: string): Promise<
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) return;
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
   await resend.emails.send({
     from: EMAIL_FROM,
     to: destinataire,
@@ -388,7 +388,7 @@ export async function envoyerEmailAlerteFinContrat(
   if (isDemoAddress(destinataire)) return;
   if (!process.env.RESEND_API_KEY) return;
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://gestionpark.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
   const dateLabel = opts.dateFin.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
   const j = opts.joursRestants;
   const subject = `⏰ Contrat expire dans ${j} jour${j > 1 ? "s" : ""} — ${opts.locatairePrenom} ${opts.locataireNom}`;
