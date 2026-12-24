@@ -16,7 +16,7 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
-  preload: false,
+  preload: true,
 });
 
 import { headers } from "next/headers";

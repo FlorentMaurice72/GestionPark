@@ -28,7 +28,8 @@ async function inscrire(formData: FormData) {
   const confirmation = String(formData.get("confirmation") ?? "");
   const refCode = String(formData.get("ref") ?? "").trim().toUpperCase() || null;
 
-  if (!email) redirect("/signup?error=email-requis");
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!email || !emailRegex.test(email)) redirect("/signup?error=email-requis");
   if (password.length < 8) redirect("/signup?error=mdp-trop-court");
   if (password !== confirmation) redirect("/signup?error=mdp-different");
 

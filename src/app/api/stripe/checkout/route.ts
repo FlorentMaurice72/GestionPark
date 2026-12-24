@@ -4,6 +4,11 @@ import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 import { headers } from "next/headers";
 
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
+const ALLOWED_ORIGINS = new Set(
+  [SITE_URL, process.env.NEXTAUTH_URL ?? "", "http://localhost:3000"].filter(Boolean)
+);
+
 const PRICE_IDS: Record<string, string | undefined> = {
   "essentiel-mensuel":  process.env.STRIPE_PRICE_ID_ESSENTIEL_MONTHLY,
   "essentiel-annuel":   process.env.STRIPE_PRICE_ID_ESSENTIEL_ANNUAL,
@@ -35,7 +40,8 @@ export async function POST(req: Request) {
   if (!admin) return NextResponse.json({ error: "Introuvable" }, { status: 404 });
 
   const hdrs = await headers();
-  const origin = hdrs.get("origin") ?? process.env.NEXTAUTH_URL ?? "";
+  const rawOrigin = hdrs.get("origin") ?? "";
+  const origin = ALLOWED_ORIGINS.has(rawOrigin) ? rawOrigin : (process.env.NEXTAUTH_URL ?? SITE_URL);
 
   let customerId = admin.stripeCustomerId ?? undefined;
   if (!customerId) {
