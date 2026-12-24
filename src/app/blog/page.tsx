@@ -1,10 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
+
+const DESCRIPTION = "Conseils pratiques, guides et astuces pour gérer vos boxs de stockage en libre-service : loyers, locataires, comptabilité simplifiée.";
+
 export const metadata: Metadata = {
   title: "Blog — Conseils gestion de boxs de stockage",
-  description:
-    "Conseils pratiques, guides et astuces pour gérer vos boxs de stockage en libre-service : loyers, locataires, comptabilité simplifiée.",
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/blog` },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/blog`,
+    siteName: "GestionPark",
+    locale: "fr_FR",
+    title: "Blog GestionPark — Conseils gestion de boxs de stockage",
+    description: DESCRIPTION,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Blog GestionPark" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog GestionPark — Conseils gestion de boxs de stockage",
+    description: DESCRIPTION,
+    images: ["/opengraph-image"],
+  },
 };
 
 const ARTICLES = [

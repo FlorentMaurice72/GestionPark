@@ -4,11 +4,27 @@ import { PricingSection } from "@/app/_components/PricingSection";
 
 const SITE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.gestion-park.fr";
 
+const TARIFS_DESC = "Plans Essentiel (9,90 €/mois) et Pro (24,90 €/mois). 30 jours d'essai gratuit sans carte bancaire. Gestion de boxs de stockage, places de parking et garages.";
+
 export const metadata: Metadata = {
   title: "Tarifs — GestionPark",
-  description:
-    "Plans Essentiel (9,90 €/mois) et Pro (24,90 €/mois). 30 jours d'essai gratuit sans carte bancaire. Gestion de boxs de stockage, places de parking et garages.",
+  description: TARIFS_DESC,
   alternates: { canonical: `${SITE_URL}/tarifs` },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/tarifs`,
+    siteName: "GestionPark",
+    locale: "fr_FR",
+    title: "Tarifs GestionPark — Essentiel & Pro",
+    description: TARIFS_DESC,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Tarifs GestionPark" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tarifs GestionPark — Essentiel & Pro",
+    description: TARIFS_DESC,
+    images: ["/opengraph-image"],
+  },
 };
 
 function Nav() {
@@ -320,7 +336,7 @@ export default function TarifsPage() {
       <section className="px-6 py-12 text-center">
         <p className="mb-4 text-neutral-500 text-sm">
           Des questions ?{" "}
-          <a href="mailto:contact@gestionpark.fr" className="underline hover:text-neutral-700">
+          <a href="mailto:contact@gestion-park.fr" className="underline hover:text-neutral-700">
             Contactez-nous
           </a>{" "}
           — nous répondons sous 24h.
