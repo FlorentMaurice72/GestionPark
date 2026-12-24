@@ -101,7 +101,7 @@ export default function AbonnementPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-neutral-50 px-4 py-12 dark:bg-neutral-950">
-      <div className="w-full max-w-2xl">
+      <div className="w-full max-w-3xl">
         <h1 className="mb-1 text-center text-2xl font-bold text-neutral-900 dark:text-neutral-100">
           Choisissez votre formule
         </h1>
@@ -161,12 +161,17 @@ export default function AbonnementPage() {
               <button
                 key={id}
                 onClick={() => setPlan(id)}
-                className={`rounded-xl border-2 p-6 text-left transition-all ${
+                className={`relative rounded-xl border-2 p-6 text-left transition-all ${
                   selected
                     ? "border-neutral-900 dark:border-neutral-100"
                     : "border-neutral-200 hover:border-neutral-400 dark:border-neutral-700"
                 }`}
               >
+                {id === "fondateur" && (
+                  <span className="absolute -top-2.5 left-4 rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                    Offre limitée
+                  </span>
+                )}
                 <div className="mb-3 flex items-start justify-between">
                   <div>
                     <p className="font-semibold text-neutral-900 dark:text-neutral-100">{p.nom}</p>
